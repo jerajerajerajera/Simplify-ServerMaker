@@ -48,6 +48,16 @@ final class MinecraftVersions
         return Cache::get('simplify-servermaker.mojang.releases') !== null;
     }
 
+    /**
+     * The versions the Server Maker knows without asking: offered while Mojang's list is on its way.
+     *
+     * @return array<string, string> newest first, version => version
+     */
+    public static function builtIn(): array
+    {
+        return array_combine(self::FALLBACK, self::FALLBACK);
+    }
+
     public static function newest(): string
     {
         return array_key_first(self::releases());

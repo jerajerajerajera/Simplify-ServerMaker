@@ -175,8 +175,8 @@ step('a click on a Minecraft type does not wait for Mojang: the versions come af
     $keys = ['releases', 'manifest', 'java.1.99.1'];
     $kept = [];
     foreach ($keys as $key) {
-        $kept[$key] = Illuminate\Support\Facades\Cache::get('simplify-servermaker.mojang.'.$key);
-        Illuminate\Support\Facades\Cache::forget('simplify-servermaker.mojang.'.$key);
+        $kept[$key] = Cache::get('simplify-servermaker.mojang.'.$key);
+        Cache::forget('simplify-servermaker.mojang.'.$key);
     }
     $asked = 0;
     Http::fake(function (Request $request) use (&$asked) {
@@ -207,15 +207,15 @@ step('a click on a Minecraft type does not wait for Mojang: the versions come af
             throw new RuntimeException('a known list was not used at once');
         }
         // A type without a version of its own (a modpack decides it) never asks.
-        Illuminate\Support\Facades\Cache::forget('simplify-servermaker.mojang.releases');
+        Cache::forget('simplify-servermaker.mojang.releases');
         if (str_contains(Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)->call('pickGame', 'minecraft', 'modpack')->html(), 'wire:init="loadVersions"')) {
             throw new RuntimeException('a modpack waits for the Minecraft versions');
         }
     } finally {
         foreach ($keys as $key) {
-            Illuminate\Support\Facades\Cache::forget('simplify-servermaker.mojang.'.$key);
+            Cache::forget('simplify-servermaker.mojang.'.$key);
             if ($kept[$key] !== null) {
-                Illuminate\Support\Facades\Cache::put('simplify-servermaker.mojang.'.$key, $kept[$key], 21600);
+                Cache::put('simplify-servermaker.mojang.'.$key, $kept[$key], 21600);
             }
         }
     }

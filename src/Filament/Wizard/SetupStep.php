@@ -157,7 +157,8 @@ final class SetupStep
                     default => $t('minecraft.version_help'),
                 })
                 // In the Server Maker the list comes after the step when Mojang has to be asked; no click waits for it.
-                ->options(fn (mixed $livewire) => self::awaitsVersions($livewire) ? [] : MinecraftVersions::releases())
+                // Until then the versions it knows by itself are offered, so a picked version is never refused.
+                ->options(fn (mixed $livewire) => self::awaitsVersions($livewire) ? MinecraftVersions::builtIn() : MinecraftVersions::releases())
                 ->default(fn () => MinecraftVersions::newest())
                 ->searchable()
                 ->native(false)
