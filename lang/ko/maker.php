@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft 버전',
         'version_help' => '이 버전은 설치 중에 다운로드됩니다.',
         'version_help_mods' => '이 버전용 최신 로더가 설치됩니다. 모드는 나중에 서버 페이지에서 추가합니다.',
+        'version_loading' => '버전을 가져오는 중…',
         'version_required' => 'Minecraft 버전을 선택하세요.',
         'bedrock_help' => '최신 Bedrock 서버가 설치됩니다. 휴대폰, 콘솔, Windows 플레이어는 주소와 포트로 접속합니다. Java 플레이어는 Bedrock 서버에 접속할 수 없습니다.',
         'proxy_help' => '최신 버전이 설치됩니다. 설치 후 설정에 서버를 추가하세요.',

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A click on a Minecraft type in the Server Maker answers at once. The list of Minecraft versions, which comes from Mojang, is asked after the step shows ("Getting the versions…") instead of holding the click; the newest version is picked when it arrives.
+
 ## 2.0.0-beta.15
 
 - Create on the Review step says why it stopped when the reason is a field of an earlier step: no room on the node, a port that was just taken, or an allowance that is used up. Before, nothing visible happened.

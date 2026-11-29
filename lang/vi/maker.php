@@ -88,6 +88,7 @@ return [
         'version' => 'Phiên bản Minecraft',
         'version_help' => 'Phiên bản này được tải về khi cài đặt.',
         'version_help_mods' => 'Trình tải mới nhất cho phiên bản này sẽ được cài. Bạn thêm mod sau ở trang máy chủ.',
+        'version_loading' => 'Đang lấy danh sách phiên bản…',
         'version_required' => 'Chọn một phiên bản Minecraft.',
         'bedrock_help' => 'Máy chủ Bedrock mới nhất sẽ được cài. Người chơi trên điện thoại, máy chơi game và Windows vào bằng địa chỉ và cổng. Người chơi Java không thể vào máy chủ Bedrock.',
         'proxy_help' => 'Phiên bản mới nhất sẽ được cài. Sau khi cài, hãy thêm các máy chủ của bạn vào cấu hình của nó.',

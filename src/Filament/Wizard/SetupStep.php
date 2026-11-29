@@ -151,8 +151,13 @@ final class SetupStep
                 ->live(),
             Select::make('version')
                 ->label($t('minecraft.version'))
-                ->helperText(fn (Get $get) => $get('type') === 'mods' ? $t('minecraft.version_help_mods') : $t('minecraft.version_help'))
-                ->options(fn () => MinecraftVersions::releases())
+                ->helperText(fn (Get $get, mixed $livewire) => match (true) {
+                    self::awaitsVersions($livewire) => $t('minecraft.version_loading'),
+                    $get('type') === 'mods' => $t('minecraft.version_help_mods'),
+                    default => $t('minecraft.version_help'),
+                })
+                // In the Server Maker the list comes after the step when Mojang has to be asked; no click waits for it.
+                ->options(fn (mixed $livewire) => self::awaitsVersions($livewire) ? [] : MinecraftVersions::releases())
                 ->default(fn () => MinecraftVersions::newest())
                 ->searchable()
                 ->native(false)
@@ -190,6 +195,11 @@ final class SetupStep
             Text::make($t('modpack.curseforge_off'))
                 ->visible(fn (Get $get) => $get('type') === 'modpack' && ! Sources::get('curseforge')),
         ];
+    }
+
+    private static function awaitsVersions(mixed $livewire): bool
+    {
+        return $livewire instanceof ServerMaker && $livewire->awaitsVersions();
     }
 
     /** The Toolkit's MOTD maker (as on the server page) when it is installed, otherwise a plain text field. */

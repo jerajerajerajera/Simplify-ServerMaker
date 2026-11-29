@@ -39,6 +39,15 @@ final class MinecraftVersions
         return array_combine($list, $list);
     }
 
+    /**
+     * True when releases() answers from memory. The Server Maker then shows the list at once; else it shows the step
+     * first and asks Mojang after it (ServerMaker::loadVersions), so a click never waits for Mojang.
+     */
+    public static function known(): bool
+    {
+        return Cache::get('simplify-servermaker.mojang.releases') !== null;
+    }
+
     public static function newest(): string
     {
         return array_key_first(self::releases());

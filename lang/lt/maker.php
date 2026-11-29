@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft versija',
         'version_help' => 'Ši versija atsisiunčiama diegimo metu.',
         'version_help_mods' => 'Įdiegiamas naujausias šios versijos įkėliklis. Modus pridėsite vėliau serverio puslapyje.',
+        'version_loading' => 'Gaunamos versijos…',
         'version_required' => 'Pasirinkite Minecraft versiją.',
         'bedrock_help' => 'Įdiegiamas naujausias Bedrock serveris. Žaidėjai telefonuose, konsolėse ir Windows jungiasi naudodami adresą ir prievadą. Java žaidėjai negali prisijungti prie Bedrock serverio.',
         'proxy_help' => 'Įdiegiama naujausia versija. Po diegimo pridėkite savo serverius į jos konfigūraciją.',

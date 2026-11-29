@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft 版本',
         'version_help' => '此版本会在安装时下载。',
         'version_help_mods' => '将安装此版本的最新加载器。模组稍后在服务器页面添加。',
+        'version_loading' => '正在获取版本…',
         'version_required' => '请选择一个 Minecraft 版本。',
         'bedrock_help' => '将安装最新的 Bedrock 服务器。手机、主机和 Windows 玩家通过地址和端口加入。Java 玩家无法加入 Bedrock 服务器。',
         'proxy_help' => '将安装最新版本。安装完成后，把你的服务器添加到它的配置中。',

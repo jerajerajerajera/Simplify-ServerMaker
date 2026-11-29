@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft sürümü',
         'version_help' => 'Bu sürüm kurulum sırasında indirilir.',
         'version_help_mods' => 'Bu sürüm için en yeni yükleyici kurulur. Modları daha sonra sunucu sayfasında eklersiniz.',
+        'version_loading' => 'Sürümler alınıyor…',
         'version_required' => 'Bir Minecraft sürümü seçin.',
         'bedrock_help' => 'En yeni Bedrock sunucusu kurulur. Telefon, konsol ve Windows oyuncuları adres ve portla bağlanır. Java oyuncuları bir Bedrock sunucusuna katılamaz.',
         'proxy_help' => 'En yeni sürüm kurulur. Kurulumdan sonra sunucularınızı yapılandırmasına ekleyin.',

@@ -88,6 +88,7 @@ return [
         'version' => 'Versi Minecraft',
         'version_help' => 'Versi ini diunduh saat instalasi.',
         'version_help_mods' => 'Loader terbaru untuk versi ini dipasang. Kamu menambahkan mod nanti di halaman server.',
+        'version_loading' => 'Mengambil daftar versi…',
         'version_required' => 'Pilih versi Minecraft.',
         'bedrock_help' => 'Server Bedrock terbaru dipasang. Pemain di ponsel, konsol, dan Windows bergabung dengan alamat dan port. Pemain Java tidak bisa bergabung ke server Bedrock.',
         'proxy_help' => 'Versi terbaru dipasang. Tambahkan server-servermu ke konfigurasinya setelah instalasi.',

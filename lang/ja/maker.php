@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft バージョン',
         'version_help' => 'このバージョンはインストール時にダウンロードされます。',
         'version_help_mods' => 'このバージョン用の最新ローダーがインストールされます。Mod は後でサーバーページから追加します。',
+        'version_loading' => 'バージョンを取得しています…',
         'version_required' => 'Minecraft のバージョンを選んでください。',
         'bedrock_help' => '最新の Bedrock サーバーがインストールされます。スマホ、ゲーム機、Windows のプレイヤーはアドレスとポートで参加します。Java のプレイヤーは Bedrock サーバーに参加できません。',
         'proxy_help' => '最新バージョンがインストールされます。インストール後、設定にサーバーを追加してください。',

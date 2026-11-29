@@ -170,6 +170,57 @@ foreach ([25565, 25566] as $port) {
     Allocation::query()->firstOrCreate(['node_id' => $node->id, 'ip' => '127.0.0.1', 'port' => $port]);
 }
 
+step('a click on a Minecraft type does not wait for Mojang: the versions come after the step', function () use ($admin) {
+    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+    $keys = ['releases', 'manifest', 'java.1.99.1'];
+    $kept = [];
+    foreach ($keys as $key) {
+        $kept[$key] = Illuminate\Support\Facades\Cache::get('simplify-servermaker.mojang.'.$key);
+        Illuminate\Support\Facades\Cache::forget('simplify-servermaker.mojang.'.$key);
+    }
+    $asked = 0;
+    Http::fake(function (Request $request) use (&$asked) {
+        if (str_contains($request->url(), 'piston-meta.mojang.com')) {
+            $asked++;
+        }
+
+        return Http::response(['versions' => [
+            ['id' => '1.99.1', 'type' => 'release', 'url' => 'https://piston-meta.mojang.com/v1/packages/x/1.99.1.json'],
+            ['id' => '99w01a', 'type' => 'snapshot', 'url' => 'https://piston-meta.mojang.com/v1/packages/x/99w01a.json'],
+            ['id' => '1.99', 'type' => 'release', 'url' => 'https://piston-meta.mojang.com/v1/packages/x/1.99.json'],
+        ]]);
+    });
+    try {
+        $test = Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)->call('pickGame', 'minecraft', 'vanilla');
+        $html = $test->html();
+        if ($asked !== 0 || $test->get('data.version') !== null || ! str_contains($html, 'wire:init="loadVersions"') || ! str_contains($html, 'Getting the versions')) {
+            throw new RuntimeException('the click asked Mojang or the step does not ask after it: '.json_encode([$asked, $test->get('data.version')]));
+        }
+        $test->call('loadVersions');
+        $html = $test->html();
+        if ($asked === 0 || $test->get('data.version') !== '1.99.1' || str_contains($html, 'wire:init="loadVersions"') || str_contains($html, 'Getting the versions')) {
+            throw new RuntimeException('the versions did not come after the step: '.json_encode([$asked, $test->get('data.version')]));
+        }
+        // With the list known, a click picks the newest at once, as before.
+        $again = Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)->call('pickGame', 'minecraft', 'plugins');
+        if ($again->get('data.version') !== '1.99.1' || str_contains($again->html(), 'wire:init="loadVersions"')) {
+            throw new RuntimeException('a known list was not used at once');
+        }
+        // A type without a version of its own (a modpack decides it) never asks.
+        Illuminate\Support\Facades\Cache::forget('simplify-servermaker.mojang.releases');
+        if (str_contains(Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)->call('pickGame', 'minecraft', 'modpack')->html(), 'wire:init="loadVersions"')) {
+            throw new RuntimeException('a modpack waits for the Minecraft versions');
+        }
+    } finally {
+        foreach ($keys as $key) {
+            Illuminate\Support\Facades\Cache::forget('simplify-servermaker.mojang.'.$key);
+            if ($kept[$key] !== null) {
+                Illuminate\Support\Facades\Cache::put('simplify-servermaker.mojang.'.$key, $kept[$key], 21600);
+            }
+        }
+    }
+});
+
 step('a Minecraft server goes through every step and imports its egg', function () use ($admin, $node) {
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     $test = Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)

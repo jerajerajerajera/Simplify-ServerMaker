@@ -6,6 +6,11 @@
     @endphp
     {{-- The steps in the bar follow Filament's wizard (its Alpine data on .fi-sc-wizard): read on clicks and every second,
          as Livewire may replace the wizard element. Inline, so it works after wire:navigate too. --}}
+    {{-- The Minecraft versions come from Mojang (kept six hours). When they have to be asked, the step shows first and
+         the page asks from here, so a click on a game never waits for Mojang. --}}
+    @if ($this->awaitsVersions())
+        <span hidden wire:key="smk-versions" wire:init="loadVersions"></span>
+    @endif
     <div class="smk" x-data="{
             step: {{ $this->step }},
             furthest: {{ $this->step }},

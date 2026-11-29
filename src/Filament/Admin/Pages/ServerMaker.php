@@ -281,7 +281,8 @@ class ServerMaker extends Page implements HasForms
                 'game' => 'minecraft',
                 'type' => $choice,
                 'software' => $software,
-                'version' => $this->data['version'] ?? MinecraftVersions::newest(),
+                // A list Mojang still has to give comes after this click (loadVersions), with the newest picked then.
+                'version' => $this->data['version'] ?? (MinecraftVersions::known() ? MinecraftVersions::newest() : null),
                 'egg_id' => null,
                 'game_index' => null,
                 'variables' => [],
@@ -320,6 +321,27 @@ class ServerMaker extends Page implements HasForms
             'variables' => GameVariables::defaults($egg, $this->isAdmin()),
             ...$this->resourceDefaults(null),
         ]);
+    }
+
+    /**
+     * True while the list of Minecraft versions still has to come from Mojang (kept six hours) for a type that picks
+     * a version. The step shows at once and the page then calls loadVersions (pages/server-maker.blade.php).
+     */
+    public function awaitsVersions(): bool
+    {
+        return ($this->data['game'] ?? null) === 'minecraft'
+            && Minecraft::usesVersion((string) ($this->data['type'] ?? ''))
+            && ! MinecraftVersions::known();
+    }
+
+    /** Asks Mojang for the versions once the step shows, and picks the newest when none was picked yet. */
+    public function loadVersions(): void
+    {
+        abort_unless(static::canAccess(), 403);
+        $newest = MinecraftVersions::newest();
+        if (($this->data['game'] ?? null) === 'minecraft' && blank($this->data['version'] ?? null)) {
+            $this->data['version'] = $newest;
+        }
     }
 
     /** @return array<string, int|string> the resource fields for a Minecraft type, or for other games */

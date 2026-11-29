@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft version',
         'version_help' => 'This version is downloaded during installation.',
         'version_help_mods' => 'The newest loader for this version is installed. You add mods on the server page later.',
+        'version_loading' => 'Getting the versions…',
         'version_required' => 'Choose a Minecraft version.',
         'bedrock_help' => 'The newest Bedrock server is installed. Players on phones, consoles and Windows join with the address and port. Java players cannot join a Bedrock server.',
         'proxy_help' => 'The newest version is installed. Add your servers to its configuration after installation.',

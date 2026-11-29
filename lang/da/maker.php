@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft-version',
         'version_help' => 'Denne version hentes under installationen.',
         'version_help_mods' => 'Den nyeste loader til denne version installeres. Du tilføjer mods på serversiden senere.',
+        'version_loading' => 'Henter versionerne…',
         'version_required' => 'Vælg en Minecraft-version.',
         'bedrock_help' => 'Den nyeste Bedrock-server installeres. Spillere på telefoner, konsoller og Windows tilslutter med adressen og porten. Java-spillere kan ikke tilslutte en Bedrock-server.',
         'proxy_help' => 'Den nyeste version installeres. Tilføj dine servere til dens konfiguration efter installationen.',
