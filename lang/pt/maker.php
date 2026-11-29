@@ -88,6 +88,7 @@ return [
         'version' => 'Versão do Minecraft',
         'version_help' => 'Esta versão é transferida durante a instalação.',
         'version_help_mods' => 'É instalado o carregador mais recente para esta versão. Os mods são adicionados depois na página do servidor.',
+        'version_loading' => 'A obter as versões…',
         'version_required' => 'Escolha uma versão do Minecraft.',
         'bedrock_help' => 'É instalado o servidor Bedrock mais recente. Os jogadores em telemóveis, consolas e Windows entram com o endereço e a porta. Os jogadores de Java não podem entrar num servidor Bedrock.',
         'proxy_help' => 'É instalada a versão mais recente. Adicione os seus servidores à configuração depois da instalação.',

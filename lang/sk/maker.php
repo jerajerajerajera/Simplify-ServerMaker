@@ -88,6 +88,7 @@ return [
         'version' => 'Verzia Minecraftu',
         'version_help' => 'Táto verzia sa stiahne počas inštalácie.',
         'version_help_mods' => 'Nainštaluje sa najnovší loader pre túto verziu. Mody pridáš neskôr na stránke servera.',
+        'version_loading' => 'Načítavajú sa verzie…',
         'version_required' => 'Vyber verziu Minecraftu.',
         'bedrock_help' => 'Nainštaluje sa najnovší Bedrock server. Hráči na telefónoch, konzolách a Windows sa pripoja pomocou adresy a portu. Hráči Java sa na Bedrock server pripojiť nemôžu.',
         'proxy_help' => 'Nainštaluje sa najnovšia verzia. Po inštalácii pridaj svoje servery do jej konfigurácie.',

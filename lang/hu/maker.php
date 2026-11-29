@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft-verzió',
         'version_help' => 'Ez a verzió a telepítés során töltődik le.',
         'version_help_mods' => 'A verzióhoz tartozó legújabb betöltő települ. A modokat később a szerver oldalán adod hozzá.',
+        'version_loading' => 'Verziók lekérése…',
         'version_required' => 'Válassz egy Minecraft-verziót.',
         'bedrock_help' => 'A legújabb Bedrock szerver települ. A telefonos, konzolos és Windowsos játékosok a címmel és a porttal csatlakoznak. Java-játékosok nem tudnak Bedrock szerverre csatlakozni.',
         'proxy_help' => 'A legújabb verzió települ. A telepítés után add hozzá a szervereidet a konfigurációjához.',

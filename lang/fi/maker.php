@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft-versio',
         'version_help' => 'Tämä versio ladataan asennuksen aikana.',
         'version_help_mods' => 'Tämän version uusin lataaja asennetaan. Lisäät modit myöhemmin palvelimen sivulla.',
+        'version_loading' => 'Haetaan versioita…',
         'version_required' => 'Valitse Minecraft-versio.',
         'bedrock_help' => 'Uusin Bedrock-palvelin asennetaan. Puhelimilla, konsoleilla ja Windowsilla pelaavat liittyvät osoitteella ja portilla. Java-pelaajat eivät voi liittyä Bedrock-palvelimelle.',
         'proxy_help' => 'Uusin versio asennetaan. Lisää palvelimesi sen asetuksiin asennuksen jälkeen.',

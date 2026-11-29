@@ -88,6 +88,7 @@ return [
         'version' => 'Versiune Minecraft',
         'version_help' => 'Această versiune se descarcă în timpul instalării.',
         'version_help_mods' => 'Se instalează cel mai nou loader pentru această versiune. Modurile le adaugi mai târziu pe pagina serverului.',
+        'version_loading' => 'Se preiau versiunile…',
         'version_required' => 'Alege o versiune Minecraft.',
         'bedrock_help' => 'Se instalează cel mai nou server Bedrock. Jucătorii de pe telefoane, console și Windows intră cu adresa și portul. Jucătorii Java nu pot intra pe un server Bedrock.',
         'proxy_help' => 'Se instalează cea mai nouă versiune. După instalare, adaugă serverele tale în configurația lui.',

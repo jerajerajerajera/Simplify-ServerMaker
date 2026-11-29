@@ -88,6 +88,7 @@ return [
         'version' => 'Minecraft-versie',
         'version_help' => 'Deze versie wordt gedownload tijdens de installatie.',
         'version_help_mods' => 'De nieuwste loader voor deze versie wordt geïnstalleerd. Mods voeg je later toe op de serverpagina.',
+        'version_loading' => 'Versies worden opgehaald…',
         'version_required' => 'Kies een Minecraft-versie.',
         'bedrock_help' => 'De nieuwste Bedrock-server wordt geïnstalleerd. Spelers op telefoons, consoles en Windows verbinden met het adres en de poort. Java-spelers kunnen niet op een Bedrock-server.',
         'proxy_help' => 'De nieuwste versie wordt geïnstalleerd. Voeg na de installatie je servers toe aan de configuratie.',
