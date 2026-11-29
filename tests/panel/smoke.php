@@ -883,6 +883,11 @@ step('a user makes a server within their allowance, in the normal panel', functi
         ->set('data.ram_custom', 16)
         ->call('create')
         ->assertHasErrors(['data.ram_custom']);
+    // SM-B11: the message names the field as the page does (RAM), not by its internal name ("The ram custom may not be greater than 8.").
+    $message = (string) $test->errors()->first('data.ram_custom');
+    if (! str_contains($message, 'RAM') || str_contains(strtolower($message), 'ram custom')) {
+        throw new RuntimeException('the message for too much RAM does not name the field as the page does: '.$message);
+    }
     $test->set('data.ram', '4')->call('create')->assertHasNoErrors();
     Server::query()->where('name', 'smoke-user')->delete();
 });

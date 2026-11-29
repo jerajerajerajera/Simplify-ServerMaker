@@ -85,6 +85,8 @@ final class ResourcesStep
                 ->live();
             $fields[] = TextInput::make($resource.'_custom')
                 ->hiddenLabel()
+                // SM-B11: a message about this field names it as the page does ("The RAM may not be greater than 8.").
+                ->validationAttribute($t('resources.'.$resource))
                 ->integer()
                 ->minValue(1)
                 ->maxValue(fn () => Resources::custom($resource, $limit($resource) ?? Resources::MAX[$resource]))
