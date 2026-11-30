@@ -50,6 +50,7 @@ use Simplify\ServerMaker\Games\SteamArt;
 use Simplify\ServerMaker\Models\Draft;
 use Simplify\ServerMaker\Modpacks\Sources;
 use Simplify\ServerMaker\Problems\ProblemLog;
+use Simplify\ServerMaker\ServerSettings\PerformanceSection;
 use Simplify\ServerMaker\Steam\SteamKeys;
 use Throwable;
 
@@ -482,7 +483,8 @@ class ServerMaker extends Page implements HasForms
         );
 
         try {
-            $server = Creator::create($payload, $admin ? null : fn () => Access::check($payload, Access::remaining(user())));
+            $extraPorts = min(max(0, (int) ($state['extra_ports'] ?? 0)), PerformanceSection::maxPorts());
+            $server = Creator::create($payload, $admin ? null : fn () => Access::check($payload, Access::remaining(user())), $extraPorts);
         } catch (ValidationException $exception) {
             // Pelican's own check of the egg's variables names no field of this form: show its message, not nothing.
             $variables = array_filter($exception->errors(), fn ($key) => str_starts_with((string) $key, 'environment.'), ARRAY_FILTER_USE_KEY);

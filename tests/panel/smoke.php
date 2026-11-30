@@ -34,7 +34,9 @@ use Simplify\ServerMaker\Access;
 use Simplify\ServerMaker\CoreApi;
 use Simplify\ServerMaker\Creation\ApplyFirstSettings;
 use Simplify\ServerMaker\Creation\ApplySteamArt;
+use Simplify\ServerMaker\Creation\Creator;
 use Simplify\ServerMaker\Creation\ExtraPorts;
+use Simplify\ServerMaker\Creation\NewPorts;
 use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\Resources;
 use Simplify\ServerMaker\Filament\Admin\Pages\MakerSettings;
@@ -751,6 +753,43 @@ step('Performance gives a server extra ports from the free ports of its node, an
     Settings::put(['max_ports' => 0]);
     $server->delete();
     Allocation::withoutGlobalScopes()->where('node_id', $node->id)->whereBetween('port', [29999, 30002])->delete();
+});
+
+step('making a server: an admin adds ports to the node, and extra ports come right after the main port (tester, rc.1)', function () use ($admin, $node) {
+    $range = fn () => Allocation::withoutGlobalScopes()->where('node_id', $node->id)->where('ip', '127.0.0.1')->whereBetween('port', [31000, 31005]);
+    $range()->delete();
+    try {
+        if (NewPorts::add($node, '127.0.0.1', [31000, 31001, 31002]) !== 3) {
+            throw new RuntimeException('three new ports were not added: '.json_encode($range()->pluck('port')));
+        }
+        // A port the node already has is skipped, the new one is added.
+        if (NewPorts::add($node, '127.0.0.1', [31001, 31003]) !== 1 || $range()->count() !== 4) {
+            throw new RuntimeException('an existing port was added again or the new one was not: '.json_encode($range()->pluck('port')));
+        }
+        if (! array_key_exists('127.0.0.1', NewPorts::ips($node)) || NewPorts::add($node, 'not-an-ip', [31004]) !== 0) {
+            throw new RuntimeException('the addresses to offer are wrong: '.json_encode(NewPorts::ips($node)));
+        }
+        $main = $range()->where('port', 31000)->firstOrFail();
+        $picked = DB::transaction(fn () => Creator::extraPorts($main, 2));
+        $ports = Allocation::withoutGlobalScopes()->whereKey($picked)->orderBy('port')->pluck('port')->map(fn ($port) => (int) $port)->all();
+        if ($ports !== [31001, 31002]) {
+            throw new RuntimeException('the extra ports are not the ones right after the main port: '.json_encode($ports));
+        }
+        try {
+            DB::transaction(fn () => Creator::extraPorts($main, 9));
+            throw new LogicException('more extra ports than are free were accepted');
+        } catch (ValidationException $exception) {
+            if (! array_key_exists('data.extra_ports', $exception->errors())) {
+                throw new RuntimeException('too few free ports names another field: '.json_encode($exception->errors()));
+            }
+        }
+        // An admin sees both on the Server step.
+        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+        Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)->set('data.node_id', $node->id)
+            ->assertSee(['Add ports', 'Extra ports']);
+    } finally {
+        $range()->delete();
+    }
 });
 
 step('a Steam key is checked, stored encrypted, never shown again, and makes login tokens', function () use ($admin) {

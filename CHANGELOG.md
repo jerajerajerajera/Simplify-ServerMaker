@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Making a server: on the Server step you can ask for extra ports (for a query port, a web map or an API such as a player count). They are picked right after the main port and given to the server when it is made, within the same limit as on the Performance page. Administrators can also add new ports to the node right there with **Add ports**, without going to Nodes first.
+
 ## 2.0.0-rc.2
 
 - Minecraft › Vanilla or Mods no longer fails with "Error while loading page" on a panel whose cache is Redis (usual on a panel that came from Pterodactyl). Redis gives the cached Java version back as text; the Server Maker now reads it as a number, and a broken cached value falls back to the known Java table.
