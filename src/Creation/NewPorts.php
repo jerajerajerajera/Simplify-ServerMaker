@@ -57,18 +57,42 @@ final class NewPorts
     }
 
     /**
-     * The addresses to offer: the ones the node already has ports on, then the node's own (Pelican asks Wings; that
-     * may fail or be slow, and then only the first list counts).
+     * The addresses to offer, the first one preselected. A node that already has ports keeps to the addresses of those
+     * ports, the one with the most first, so new ports land next to the others (pc-lab: they came out as 0.0.0.0 next
+     * to 127.0.0.1). Only a node without any ports offers the addresses Pelican knows for it (it asks Wings; that may
+     * fail or be slow).
      *
      * @return array<string, string>
      */
     public static function ips(Node $node): array
     {
-        $ips = Allocation::withoutGlobalScopes()->where('node_id', $node->id)->distinct()->orderBy('ip')->pluck('ip')->all();
-        if (method_exists($node, 'ipAddresses')) {
-            $ips = [...$ips, ...(array) rescue(fn () => $node->ipAddresses(), [], false)];
+        $used = Allocation::withoutGlobalScopes()->where('node_id', $node->id)->groupBy('ip')->orderBy('ip')
+            ->selectRaw('ip, count(*) as total')->pluck('total', 'ip')->all();
+        $known = $used === [] && method_exists($node, 'ipAddresses') ? (array) rescue(fn () => $node->ipAddresses(), [], false) : [];
+
+        return self::order($used, $known);
+    }
+
+    /**
+     * Pure: the addresses to offer. $used holds the addresses the node has ports on, with how many; they come first,
+     * most used first. $known (Wings) only counts when there are none. The address that means "every address"
+     * (0.0.0.0, ::) goes last, invalid ones are left out.
+     *
+     * @param  array<string, int|string>  $used
+     * @param  array<int, mixed>  $known
+     * @return array<string, string>
+     */
+    public static function order(array $used, array $known): array
+    {
+        $counts = [];
+        foreach ($used as $ip => $total) {
+            $counts[(string) $ip] = (int) $total;
         }
-        $ips = array_values(array_unique(array_filter(array_map('strval', $ips), fn (string $ip) => filter_var($ip, FILTER_VALIDATE_IP) !== false)));
+        arsort($counts);
+        $ips = $counts !== [] ? array_keys($counts) : array_map('strval', array_filter($known, 'is_scalar'));
+        $ips = array_values(array_unique(array_filter($ips, fn (string $ip) => filter_var($ip, FILTER_VALIDATE_IP) !== false)));
+        $any = array_values(array_filter($ips, fn (string $ip) => in_array($ip, ['0.0.0.0', '::'], true)));
+        $ips = [...array_values(array_diff($ips, $any)), ...$any];
 
         return array_combine($ips, $ips) ?: [];
     }
