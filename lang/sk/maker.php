@@ -106,6 +106,7 @@ return [
         'version_help' => 'Balík určuje verziu Minecraftu a mod loader.',
         'version_required' => 'Vyber verziu modpacku.',
         'curseforge_off' => 'Balíky z CurseForge sa tu zobrazia, keď administrátor pridá CurseForge API kľúč v nastaveniach Server Maker.',
+        'curseforge_own' => 'Balíky z CurseForge potrebujú váš vlastný kľúč CurseForge. Pridajte ho v časti Prepojenia v ponuke účtu.',
         'invalid' => 'Vyber modpack a jednu z jeho verzií.',
         'wrong_egg' => 'Eggu pre tento modpack chýba premenná :name. Použi egg, ktorý je súčasťou Server Maker.',
     ],

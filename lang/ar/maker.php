@@ -106,6 +106,7 @@ return [
         'version_help' => 'تحدد الحزمة إصدار Minecraft ومحمّل المودات.',
         'version_required' => 'اختر إصدارًا من حزمة المودات.',
         'curseforge_off' => 'تظهر حزم CurseForge هنا بعد أن يضيف مسؤول مفتاح API لـ CurseForge في إعدادات Server Maker.',
+        'curseforge_own' => 'تحتاج حزم CurseForge إلى مفتاح CurseForge خاص بك. أضفه ضمن «الاتصالات» في قائمة حسابك.',
         'invalid' => 'اختر حزمة مودات وأحد إصداراتها.',
         'wrong_egg' => 'يفتقد الـ egg الخاص بحزمة المودات هذه المتغير :name. استخدم الـ egg المرفق مع Server Maker.',
     ],

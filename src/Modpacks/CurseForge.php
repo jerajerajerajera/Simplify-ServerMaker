@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace Simplify\ServerMaker\Modpacks;
 
+use Simplify\ServerMaker\Access;
+use Simplify\ServerMaker\CoreApi;
 use Simplify\ServerMaker\Settings;
 
-/** CurseForge (api.curseforge.com): only with an API key, set in the Server Maker settings. */
+/**
+ * CurseForge (api.curseforge.com): only with an API key. The key goes into the server as its variable API_KEY, where
+ * the server's owner can read it: an administrator gets the panel's key, anyone else only a key of their own.
+ */
 final class CurseForge implements Source
 {
     private const TOOLKIT_KEYS = 'Simplify\\Toolkit\\Services\\Keys';
@@ -25,6 +30,23 @@ final class CurseForge implements Source
     public function available(): bool
     {
         return $this->key() !== '';
+    }
+
+    /**
+     * The line (maker.modpack.<line>) that says why there are no CurseForge packs: an administrator adds the panel's
+     * key, anyone else their own on Simplify's Connections page (add-on API 6). Null with a key, and when the person
+     * has no place to add one.
+     */
+    public static function missingKeyLine(): ?string
+    {
+        if ((new self)->available()) {
+            return null;
+        }
+        if (Access::admin()) {
+            return 'curseforge_off';
+        }
+
+        return self::hasOwnKeys() && CoreApi::atLeast(6) ? 'curseforge_own' : null;
     }
 
     public function search(string $query): array
@@ -104,15 +126,26 @@ final class CurseForge implements Source
     }
 
     /**
-     * With Simplify Toolkit its key (the person's own, else the panel's; Toolkit's README, "For other Simplify
-     * add-ons"), so there is one CurseForge key on the panel. The Server Maker's own key from before stays as a fallback.
+     * An administrator: with Simplify Toolkit its key (their own, else the panel's; Toolkit's README, "For other
+     * Simplify add-ons"), so there is one CurseForge key on the panel; the Server Maker's own key from before stays as
+     * a fallback. Anyone else: only their own key, never the panel's, because their server can read it.
      */
     private function key(): string
     {
+        $user = user();
         $toolkit = self::TOOLKIT_KEYS;
-        $key = class_exists($toolkit) ? (string) $toolkit::curseForge(user()) : '';
+        if (! Access::admin($user)) {
+            return $user !== null && self::hasOwnKeys() ? (string) $toolkit::get($toolkit::CURSEFORGE, $user) : '';
+        }
+        $key = class_exists($toolkit) ? (string) $toolkit::curseForge($user) : '';
 
         return $key !== '' ? $key : (string) Settings::get('curseforge_key', '');
+    }
+
+    /** Whether people can save a CurseForge key of their own: only with Simplify Toolkit. */
+    private static function hasOwnKeys(): bool
+    {
+        return class_exists(self::TOOLKIT_KEYS) && method_exists(self::TOOLKIT_KEYS, 'get');
     }
 
     private function get(string $path, array $query = []): array

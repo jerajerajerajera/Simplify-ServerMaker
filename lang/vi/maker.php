@@ -106,6 +106,7 @@ return [
         'version_help' => 'Gói quyết định phiên bản Minecraft và trình tải mod.',
         'version_required' => 'Chọn một phiên bản của modpack.',
         'curseforge_off' => 'Các gói CurseForge sẽ hiện ở đây khi quản trị viên thêm khóa API CurseForge trong cài đặt Server Maker.',
+        'curseforge_own' => 'Các gói CurseForge cần khóa CurseForge của riêng bạn. Hãy thêm khóa trong mục Kết nối ở menu tài khoản.',
         'invalid' => 'Chọn một modpack và một phiên bản của nó.',
         'wrong_egg' => 'Egg của modpack này thiếu biến :name. Hãy dùng egg đi kèm với Server Maker.',
     ],

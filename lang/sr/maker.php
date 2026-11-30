@@ -106,6 +106,7 @@ return [
         'version_help' => 'Пакет одређује верзију Minecraft-а и учитавач модова.',
         'version_required' => 'Изаберите верзију модпака.',
         'curseforge_off' => 'CurseForge пакети ће се појавити овде када администратор дода CurseForge API кључ у подешавањима Server Maker-а.',
+        'curseforge_own' => 'CurseForge пакетима је потребан ваш сопствени CurseForge кључ. Додајте га у одељку „Повезивања“ у менију налога.',
         'invalid' => 'Изаберите модпак и једну од његових верзија.',
         'wrong_egg' => 'Egg-у за овај модпак недостаје променљива :name. Користите egg који долази уз Server Maker.',
     ],

@@ -106,6 +106,7 @@ return [
         'version_help' => 'Зборка вызначае версію Minecraft і загрузчык модаў.',
         'version_required' => 'Выберыце версію модпака.',
         'curseforge_off' => 'Зборкі CurseForge з’явяцца тут, калі адміністратар дадасць ключ API CurseForge у наладах Server Maker.',
+        'curseforge_own' => 'Для зборак CurseForge патрэбны ваш уласны ключ CurseForge. Дадайце яго ў раздзеле «Падключэнні» ў меню ўліковага запісу.',
         'invalid' => 'Выберыце модпак і адну з яго версій.',
         'wrong_egg' => 'У egg для гэтага модпака няма зменнай :name. Выкарыстоўвайце egg, які пастаўляецца з Server Maker.',
     ],

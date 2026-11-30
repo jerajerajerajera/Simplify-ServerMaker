@@ -55,6 +55,7 @@ use Simplify\ServerMaker\Livewire\SteamConnection;
 use Simplify\ServerMaker\Models\Draft;
 use Simplify\ServerMaker\Models\WaitingSettings;
 use Simplify\ServerMaker\Modpacks\Remote;
+use Simplify\ServerMaker\Modpacks\Sources;
 use Simplify\ServerMaker\Problems\ProblemLog;
 use Simplify\ServerMaker\Problems\ServerMakerProblems;
 use Simplify\ServerMaker\ServerMakerAddon;
@@ -892,6 +893,38 @@ step('a user makes a server within their allowance, in the normal panel', functi
     }
     $test->set('data.ram', '4')->call('create')->assertHasNoErrors();
     Server::query()->where('name', 'smoke-user')->delete();
+});
+
+step("a CurseForge modpack gets the panel's key only when an administrator makes the server; anyone else needs a key of their own", function () use ($admin, $user) {
+    // The key goes into the server as its variable API_KEY, where the server's owner can read it.
+    Remote::$transport = fn (string $url) => str_ends_with($url, '/mods/4711/files')
+        ? ['data' => [['id' => 99, 'displayName' => 'Smoke 1.0', 'isServerPack' => true]]]
+        : [];
+    Cache::forget('simplify-servermaker.modpack-versions.curseforge:4711');
+    $variables = ['PROJECT_ID' => '', 'VERSION_ID' => '', 'API_KEY' => ''];
+    try {
+        auth()->setUser($admin);
+        if (Sources::environment('curseforge:4711', '99', $variables)['API_KEY'] !== 'smoke-secret-key') {
+            throw new RuntimeException("an administrator's CurseForge server does not get the panel's key");
+        }
+        auth()->setUser($user);
+        if (Sources::get('curseforge') !== null) {
+            throw new RuntimeException("someone who is no administrator is offered CurseForge packs with the panel's key");
+        }
+        try {
+            Sources::environment('curseforge:4711', '99', $variables);
+            throw new LogicException("the server of someone who is no administrator got the panel's key");
+        } catch (ValidationException) {
+            // Refused on the server, whatever the browser sends.
+        }
+        // Without Simplify Toolkit nobody can save a key of their own, so no line promises them CurseForge packs.
+        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('app'));
+        Livewire\Livewire::actingAs($user)->test(AppServerMaker::class)
+            ->call('pickGame', 'minecraft', 'modpack')
+            ->assertDontSee('CurseForge packs');
+    } finally {
+        Remote::$transport = null;
+    }
 });
 
 step('a user without servers left is stopped, and the Review step says why (SM-B4)', function () use ($user, $node) {

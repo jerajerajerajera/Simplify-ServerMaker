@@ -106,6 +106,7 @@ return [
         'version_help' => 'Paket, Minecraft sürümünü ve mod yükleyiciyi belirler.',
         'version_required' => 'Mod paketinin bir sürümünü seçin.',
         'curseforge_off' => 'CurseForge paketleri, bir yönetici Server Maker ayarlarına bir CurseForge API anahtarı eklediğinde burada görünür.',
+        'curseforge_own' => 'CurseForge paketleri için kendi CurseForge anahtarın gerekir. Hesap menündeki Bağlantılar bölümünden ekle.',
         'invalid' => 'Bir mod paketi ve onun sürümlerinden birini seçin.',
         'wrong_egg' => 'Bu mod paketinin egg\'inde :name değişkeni eksik. Server Maker ile gelen egg\'i kullanın.',
     ],

@@ -106,6 +106,7 @@ return [
         'version_help' => 'Minecraft のバージョンと Mod ローダーはパックによって決まります。',
         'version_required' => 'Modpack のバージョンを選んでください。',
         'curseforge_off' => '管理者が Server Maker の設定で CurseForge API キーを追加すると、CurseForge のパックがここに表示されます。',
+        'curseforge_own' => 'CurseForge のパックには、あなた自身の CurseForge キーが必要です。アカウントメニューの「接続」で追加してください。',
         'invalid' => 'Modpack とそのバージョンを選んでください。',
         'wrong_egg' => 'この Modpack の egg には変数 :name がありません。Server Maker に付属の egg を使ってください。',
     ],

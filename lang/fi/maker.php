@@ -106,6 +106,7 @@ return [
         'version_help' => 'Paketti määrää Minecraft-version ja modilataajan.',
         'version_required' => 'Valitse modipaketin versio.',
         'curseforge_off' => 'CurseForge-paketit näkyvät tässä, kun ylläpitäjä lisää CurseForge-API-avaimen Server Makerin asetuksiin.',
+        'curseforge_own' => 'CurseForge-paketit tarvitsevat oman CurseForge-avaimesi. Lisää se tilivalikon kohdassa Yhteydet.',
         'invalid' => 'Valitse modipaketti ja jokin sen versioista.',
         'wrong_egg' => 'Tämän modipaketin eggistä puuttuu muuttuja :name. Käytä Server Makerin mukana tulevaa eggiä.',
     ],

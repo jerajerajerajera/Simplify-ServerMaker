@@ -106,6 +106,7 @@ return [
         'version_help' => 'Het pakket bepaalt de Minecraft-versie en de modloader.',
         'version_required' => 'Kies een versie van de modpack.',
         'curseforge_off' => 'CurseForge-pakketten verschijnen hier zodra een beheerder een CurseForge-API-sleutel toevoegt in de instellingen van Server Maker.',
+        'curseforge_own' => 'CurseForge-pakketten hebben je eigen CurseForge-sleutel nodig. Voeg die toe onder Koppelingen in je accountmenu.',
         'invalid' => 'Kies een modpack en een van de versies.',
         'wrong_egg' => 'De egg voor deze modpack mist de variabele :name. Gebruik de egg die bij Server Maker hoort.',
     ],

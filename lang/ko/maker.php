@@ -106,6 +106,7 @@ return [
         'version_help' => '팩에 따라 Minecraft 버전과 모드 로더가 정해집니다.',
         'version_required' => '모드팩 버전을 선택하세요.',
         'curseforge_off' => '관리자가 Server Maker 설정에서 CurseForge API 키를 추가하면 CurseForge 팩이 여기에 표시됩니다.',
+        'curseforge_own' => 'CurseForge 팩에는 본인의 CurseForge 키가 필요합니다. 계정 메뉴의 연결에서 추가하세요.',
         'invalid' => '모드팩과 그 버전 중 하나를 선택하세요.',
         'wrong_egg' => '이 모드팩의 egg에 :name 변수가 없습니다. Server Maker에 포함된 egg를 사용하세요.',
     ],

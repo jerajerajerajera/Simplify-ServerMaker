@@ -106,6 +106,7 @@ return [
         'version_help' => 'Pakken bestemmer Minecraft-versjonen og mod-lasteren.',
         'version_required' => 'Velg en versjon av modpacken.',
         'curseforge_off' => 'CurseForge-pakker vises her når en administrator har lagt til en CurseForge-API-nøkkel i innstillingene for Server Maker.',
+        'curseforge_own' => 'CurseForge-pakker krever din egen CurseForge-nøkkel. Legg den til under Tilkoblinger i kontomenyen din.',
         'invalid' => 'Velg en modpack og en av versjonene.',
         'wrong_egg' => 'Egget for denne modpacken mangler variabelen :name. Bruk egget som følger med Server Maker.',
     ],
