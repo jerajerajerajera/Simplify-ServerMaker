@@ -188,12 +188,15 @@ class MakerSettings extends Page
     public static function startingSection(): Section
     {
         $t = fn (string $key) => __('simplify-servermaker::maker.'.$key);
-        $cells = [Text::make('')];
+        // On a phone the name of a type gets a row of its own above its three fields: a long name ("Speicherplatz",
+        // "Modipaketti") does not fit a quarter of the screen (SM-B11).
+        $cells = [Text::make('')->columnSpan(['default' => 'full', 'sm' => 1])];
         foreach (['cpu', 'ram', 'disk'] as $resource) {
             $cells[] = Text::make($t('resources.'.$resource))->color('gray');
         }
         foreach (Minecraft::TYPES as $type) {
-            $cells[] = Text::make($t('minecraft.types.'.$type.'.label'))->weight(FontWeight::SemiBold);
+            $cells[] = Text::make($t('minecraft.types.'.$type.'.label'))->weight(FontWeight::SemiBold)
+                ->columnSpan(['default' => 'full', 'sm' => 1]);
             foreach (['cpu' => '%', 'ram' => 'GB', 'disk' => 'GB'] as $resource => $unit) {
                 [$min, $max] = StartingResources::RANGE[$resource];
                 $cells[] = TextInput::make('starting.'.$type.'.'.$resource)
@@ -208,7 +211,7 @@ class MakerSettings extends Page
 
         return Section::make($t('settings.starting'))
             ->description($t('settings.starting_help'))
-            ->schema([Grid::make(['default' => 4])->schema($cells)]);
+            ->schema([Grid::make(['default' => 3, 'sm' => 4])->schema($cells)]);
     }
 
     protected function getHeaderActions(): array

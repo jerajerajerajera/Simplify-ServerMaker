@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: on a phone, the names in the Starting resources table of the Server Maker settings no longer stick out of their column in languages with longer words. The name of each type now has its own row above its three fields.
 - A click on a Minecraft type in the Server Maker answers at once. The list of Minecraft versions, which comes from Mojang, is asked after the step shows ("Getting the versions…") instead of holding the click; the newest version is picked when it arrives.
 
 ## 2.0.0-beta.15

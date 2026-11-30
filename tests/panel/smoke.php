@@ -615,6 +615,8 @@ step('the starting resources per Minecraft type are saved and used by the wizard
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     Livewire\Livewire::actingAs($admin)->test(MakerSettingsForm::class)
         ->assertSee('Starting resources')
+        // SM-B11: three fields beside each other on a phone, the name of the type on a row of its own above them.
+        ->assertSeeHtml('--cols-default: repeat(3,')
         ->assertSet('data.starting.modpack.ram', 6)
         ->set('data.starting.mods.cpu', 300)
         ->set('data.starting.mods.ram', 8)
