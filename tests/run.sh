@@ -8,6 +8,7 @@ for test in tests/unit/*.php; do
     php "$test"
 done
 php tests/lang.php
+php tests/koppelingen.php
 python3 tests/hub-check.py
 bash tests/secrets.sh
 node tests/steps.cjs
