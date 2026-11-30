@@ -53,6 +53,9 @@ final class Summary
         }
         $allocation = Allocation::query()->find((int) ($data['allocation_id'] ?? 0));
         $rows[$t('review.address')] = $allocation->address ?? '—';
+        if (($extra = (int) ($data['extra_ports'] ?? 0)) > 0) {
+            $rows[$t('performance.extra_ports')] = (string) $extra;
+        }
         $subdomain = trim((string) ($data['subdomain'] ?? ''));
         if ($subdomain !== '' && Subdomain::available()) {
             $rows[$t('server.subdomain')] = $subdomain.'.'.Subdomain::domain();

@@ -25,6 +25,7 @@ use Simplify\ServerMaker\Creation\ApplyFirstSettings;
 use Simplify\ServerMaker\Creation\ApplySteamArt;
 use Simplify\ServerMaker\Creation\BackupSchedule;
 use Simplify\ServerMaker\Creation\Creator;
+use Simplify\ServerMaker\ServerSettings\PerformanceSection;
 use Simplify\ServerMaker\Creation\EggData;
 use Simplify\ServerMaker\Creation\FirstSettings;
 use Simplify\ServerMaker\Creation\Payload;
@@ -482,7 +483,8 @@ class ServerMaker extends Page implements HasForms
         );
 
         try {
-            $server = Creator::create($payload, $admin ? null : fn () => Access::check($payload, Access::remaining(user())));
+            $extraPorts = min(max(0, (int) ($state['extra_ports'] ?? 0)), PerformanceSection::maxPorts());
+            $server = Creator::create($payload, $admin ? null : fn () => Access::check($payload, Access::remaining(user())), $extraPorts);
         } catch (ValidationException $exception) {
             // Pelican's own check of the egg's variables names no field of this form: show its message, not nothing.
             $variables = array_filter($exception->errors(), fn ($key) => str_starts_with((string) $key, 'environment.'), ARRAY_FILTER_USE_KEY);

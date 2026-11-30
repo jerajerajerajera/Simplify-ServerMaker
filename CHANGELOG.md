@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Making a server: on the Server step you can ask for extra ports (for a query port, a web map or an API such as a player count). They are picked right after the main port and given to the server when it is made, within the same limit as on the Performance page. Administrators can also add new ports to the node right there with **Add ports**, without going to Nodes first.
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.

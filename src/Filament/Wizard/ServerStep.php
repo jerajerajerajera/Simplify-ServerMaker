@@ -4,22 +4,29 @@ declare(strict_types=1);
 
 namespace Simplify\ServerMaker\Filament\Wizard;
 
+use App\Models\Allocation;
 use Filament\Actions\Action;
+use Filament\Notifications\Notification;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Components\Wizard\Step;
 use Illuminate\Validation\ValidationException;
+use Simplify\ServerMaker\Access;
+use Simplify\ServerMaker\Creation\NewPorts;
 use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\ServerColor;
 use Simplify\ServerMaker\Creation\Subdomain;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
+use Simplify\ServerMaker\ServerSettings\PerformanceSection;
+use Throwable;
 
-/** Step 3: the name, and the node and port when there is something to choose. */
+/** Step 3: the name, the node and port when there is something to choose, extra ports, and new ports for admins. */
 final class ServerStep
 {
     public static function make(ServerMaker $page): Step
@@ -90,6 +97,15 @@ final class ServerStep
                 View::make('simplify-servermaker::wizard.no-port')
                     ->viewData(fn (Get $get) => self::noPort((int) $get('node_id')))
                     ->visible(fn (Get $get) => Ports::first((int) $get('node_id')) === null),
+                Actions::make([self::addPorts($t)])->visible(fn () => self::canAddPorts()),
+                TextInput::make('extra_ports')
+                    ->label($t('performance.extra_ports'))
+                    ->helperText(fn () => $t('server.extra_ports_help', ['count' => PerformanceSection::maxPorts()]))
+                    ->integer()
+                    ->minValue(0)
+                    ->maxValue(fn () => PerformanceSection::maxPorts())
+                    ->default(0)
+                    ->visible(fn (Get $get) => PerformanceSection::maxPorts() > 0 && Ports::first((int) $get('node_id')) !== null),
             ])
             ->afterValidation(function () use ($page, $t): void {
                 $nodeId = (int) ($page->data['node_id'] ?? 0);
@@ -108,7 +124,77 @@ final class ServerStep
                 if ($page->data['allocation_id'] === null) {
                     throw ValidationException::withMessages(['data.allocation_id' => $t('server.no_port_short')]);
                 }
+                $extra = min(max(0, (int) ($page->data['extra_ports'] ?? 0)), PerformanceSection::maxPorts());
+                $page->data['extra_ports'] = $extra;
+                $main = Ports::free($nodeId)->whereKey((int) $page->data['allocation_id'])->first();
+                if ($extra > 0 && $main && Ports::free($nodeId)->where('ip', $main->ip)->whereKeyNot($main->id)->count() < $extra) {
+                    throw ValidationException::withMessages(['data.extra_ports' => $t('server.extra_ports_none')]);
+                }
                 $page->stepDone(3);
+            });
+    }
+
+    /** Administrators who may add ports to a node, as on Pelican's own Create server page. */
+    private static function canAddPorts(): bool
+    {
+        return Access::admin() && (bool) user()?->can('create', Allocation::class);
+    }
+
+    /** New ports on the chosen node, without leaving for Nodes › Allocations (tester, rc.1). */
+    private static function addPorts(callable $t): Action
+    {
+        return Action::make('add_ports')
+            ->label($t('server.add_ports'))
+            ->icon('tabler-plus')
+            ->color('gray')
+            ->authorize(fn () => self::canAddPorts())
+            ->modalHeading(fn (Get $get) => $t('server.add_ports_to', ['node' => (string) Ports::nodes()->find((int) $get('node_id'))?->name]))
+            ->modalSubmitActionLabel($t('server.add'))
+            ->schema(fn (Get $get) => [
+                Select::make('ip')
+                    ->label($t('server.ip'))
+                    ->options(fn () => ($node = Ports::nodes()->find((int) $get('node_id'))) ? NewPorts::ips($node) : [])
+                    ->default(fn () => array_key_first(($node = Ports::nodes()->find((int) $get('node_id'))) ? NewPorts::ips($node) : []))
+                    ->required()
+                    ->native(false),
+                TextInput::make('ports')
+                    ->label($t('server.ports'))
+                    ->helperText($t('server.ports_help'))
+                    ->placeholder('27015-27020, 8211')
+                    ->required()
+                    ->rule(fn () => function (string $attribute, mixed $value, \Closure $fail) use ($t): void {
+                        if (NewPorts::parse((string) $value) === null) {
+                            $fail($t('server.ports_invalid'));
+                        }
+                    }),
+            ])
+            ->action(function (array $data, Get $get, Set $set) use ($t): void {
+                $nodeId = (int) $get('node_id');
+                $node = Ports::nodes()->find($nodeId);
+                $ports = NewPorts::parse((string) ($data['ports'] ?? ''));
+                $ip = (string) ($data['ip'] ?? '');
+                if (! $node || $ports === null || ! array_key_exists($ip, NewPorts::ips($node))) {
+                    Notification::make()->title($t('server.ports_invalid'))->danger()->send();
+
+                    return;
+                }
+                try {
+                    $added = NewPorts::add($node, $ip, $ports);
+                } catch (Throwable $exception) {
+                    report($exception);
+                    Notification::make()->title($t('server.ports_failed'))->body($exception->getMessage())->danger()->send();
+
+                    return;
+                }
+                if ($added === 0) {
+                    Notification::make()->title($t('server.ports_none'))->warning()->send();
+
+                    return;
+                }
+                if (! Ports::free($nodeId)->whereKey((int) $get('allocation_id'))->exists()) {
+                    $set('allocation_id', Ports::preferred($nodeId));
+                }
+                Notification::make()->title($t('server.ports_added', ['count' => $added]))->success()->send();
             });
     }
 
