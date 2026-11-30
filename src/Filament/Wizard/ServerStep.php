@@ -152,10 +152,13 @@ final class ServerStep
             ->modalHeading(fn (Get $get) => $t('server.add_ports_to', ['node' => (string) Ports::nodes()->find((int) $get('node_id'))?->name]))
             ->modalSubmitActionLabel($t('server.add'))
             ->schema(fn (Get $get) => [
+                // Only a choice when the node has ports on more than one address; else the new ports simply go next
+                // to the others.
                 Select::make('ip')
                     ->label($t('server.ip'))
-                    ->options(fn () => ($node = Ports::nodes()->find((int) $get('node_id'))) ? NewPorts::ips($node) : [])
-                    ->default(fn () => array_key_first(($node = Ports::nodes()->find((int) $get('node_id'))) ? NewPorts::ips($node) : []))
+                    ->options(fn () => self::portIps((int) $get('node_id')))
+                    ->default(fn () => array_key_first(self::portIps((int) $get('node_id'))))
+                    ->visible(fn () => count(self::portIps((int) $get('node_id'))) > 1)
                     ->required()
                     ->native(false),
                 TextInput::make('ports')
@@ -173,8 +176,9 @@ final class ServerStep
                 $nodeId = (int) $get('node_id');
                 $node = Ports::nodes()->find($nodeId);
                 $ports = NewPorts::parse((string) ($data['ports'] ?? ''));
-                $ip = (string) ($data['ip'] ?? '');
-                if (! $node || $ports === null || ! array_key_exists($ip, NewPorts::ips($node))) {
+                $ips = $node ? NewPorts::ips($node) : [];
+                $ip = (string) (($data['ip'] ?? null) ?: array_key_first($ips));
+                if (! $node || $ports === null || ! array_key_exists($ip, $ips)) {
                     Notification::make()->title($t('server.ports_invalid'))->danger()->send();
 
                     return;
@@ -197,6 +201,14 @@ final class ServerStep
                 }
                 Notification::make()->title($t('server.ports_added', ['count' => $added]))->success()->send();
             });
+    }
+
+    /** @return array<string, string> the addresses new ports on this node can get, the preselected one first */
+    private static function portIps(int $nodeId): array
+    {
+        $node = Ports::nodes()->find($nodeId);
+
+        return $node ? NewPorts::ips($node) : [];
     }
 
     /** Fills in a subdomain from the name, unless someone typed their own. */
