@@ -25,7 +25,6 @@ use Simplify\ServerMaker\Creation\ApplyFirstSettings;
 use Simplify\ServerMaker\Creation\ApplySteamArt;
 use Simplify\ServerMaker\Creation\BackupSchedule;
 use Simplify\ServerMaker\Creation\Creator;
-use Simplify\ServerMaker\ServerSettings\PerformanceSection;
 use Simplify\ServerMaker\Creation\EggData;
 use Simplify\ServerMaker\Creation\FirstSettings;
 use Simplify\ServerMaker\Creation\Payload;
@@ -51,6 +50,7 @@ use Simplify\ServerMaker\Games\SteamArt;
 use Simplify\ServerMaker\Models\Draft;
 use Simplify\ServerMaker\Modpacks\Sources;
 use Simplify\ServerMaker\Problems\ProblemLog;
+use Simplify\ServerMaker\ServerSettings\PerformanceSection;
 use Simplify\ServerMaker\Steam\SteamKeys;
 use Throwable;
 
