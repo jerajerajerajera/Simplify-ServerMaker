@@ -189,7 +189,7 @@ class MakerSettings extends Page
     {
         $t = fn (string $key) => __('simplify-servermaker::maker.'.$key);
         // On a phone the name of a type gets a row of its own above its three fields: a long name ("Speicherplatz",
-        // "Modipaketti") does not fit a quarter of the screen (SM-B11).
+        // "Modipaketti") does not fit a quarter of the screen (SM-B12).
         $cells = [Text::make('')->columnSpan(['default' => 'full', 'sm' => 1])];
         foreach (['cpu', 'ram', 'disk'] as $resource) {
             $cells[] = Text::make($t('resources.'.$resource))->color('gray');

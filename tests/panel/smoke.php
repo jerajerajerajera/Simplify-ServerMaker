@@ -615,7 +615,7 @@ step('the starting resources per Minecraft type are saved and used by the wizard
     Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
     Livewire\Livewire::actingAs($admin)->test(MakerSettingsForm::class)
         ->assertSee('Starting resources')
-        // SM-B11: three fields beside each other on a phone, the name of the type on a row of its own above them.
+        // SM-B12: three fields beside each other on a phone, the name of the type on a row of its own above them.
         ->assertSeeHtml('--cols-default: repeat(3,')
         ->assertSet('data.starting.modpack.ram', 6)
         ->set('data.starting.mods.cpu', 300)
@@ -885,6 +885,11 @@ step('a user makes a server within their allowance, in the normal panel', functi
         ->set('data.ram_custom', 16)
         ->call('create')
         ->assertHasErrors(['data.ram_custom']);
+    // SM-B11: the message names the field as the page does (RAM), not by its internal name ("The ram custom may not be greater than 8.").
+    $message = (string) $test->errors()->first('data.ram_custom');
+    if (! str_contains($message, 'RAM') || str_contains(strtolower($message), 'ram custom')) {
+        throw new RuntimeException('the message for too much RAM does not name the field as the page does: '.$message);
+    }
     $test->set('data.ram', '4')->call('create')->assertHasNoErrors();
     Server::query()->where('name', 'smoke-user')->delete();
 });

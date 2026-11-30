@@ -50,6 +50,20 @@ settings. It is stored encrypted and never shown again.
   API key in the settings, **CurseForge** (`api.curseforge.com`): searching modpacks and listing their versions, when
   someone picks Modpack. Only the search words are sent. The browser shows the packs' icons from those sites.
   Technic packs come from a list in the plugin.
+- A server made from a **CurseForge** modpack gets the API key as its egg variable `API_KEY`, because the egg's
+  install script downloads the pack with it: the person's own key when they have one, otherwise the panel's key.
+  The Startup page does not show that variable, but the server itself can read it, like every egg variable. On a
+  panel where people make their own servers, set a key for the whole panel only if those people may use it.
+- **Steam** (`store.steampowered.com`, pictures from `cdn.cloudflare.steamstatic.com`): for a game that is not
+  Minecraft, the game's name (from the egg's name) is looked up in Steam's public store search, to offer its banner
+  and icon for the new server. No key is sent; an answer is kept a week. A root admin can turn this off in the
+  settings ("Offer Steam banners and icons").
+- **Steam Web API** (`api.steampowered.com`), only for someone who added their own Steam Web API key under
+  Connections: it makes a Game Server Login Token for their own new server of a game that needs one. The key is
+  stored encrypted and goes to Steam only.
+- **GitHub** (`raw.githubusercontent.com/pelican-eggs`): when someone who may add eggs picks a game that is not on
+  the panel yet, its egg is downloaded from the official Pelican egg repositories, from a pinned address, and
+  checked against the checksum that comes with the plugin.
 
 ## Bundled eggs
 
