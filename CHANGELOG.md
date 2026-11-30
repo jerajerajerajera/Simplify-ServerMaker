@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed: on a phone, the names in the Starting resources table of the Server Maker settings no longer stick out of their column in languages with longer words. The name of each type now has its own row above its three fields.
 - A click on a Minecraft type in the Server Maker answers at once. The list of Minecraft versions, which comes from Mojang, is asked after the step shows ("Getting the versions…") instead of holding the click; the newest version is picked when it arrives.
 - An own amount of RAM, CPU or disk that is more than you may use says so with the name on the page ("The RAM may not be greater than 8."). Before, the message named the field "ram custom".
 - README: "What it sends where" now also lists Steam's store search and pictures, the Steam Web API for a person's own key, the egg downloads from the Pelican egg repositories, and that a CurseForge modpack server gets the API key as an egg variable.
