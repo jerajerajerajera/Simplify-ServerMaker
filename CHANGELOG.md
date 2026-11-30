@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A CurseForge modpack server made by someone who is no administrator gets only that person's own CurseForge key, never the panel's key: the key goes into the server, where its owner can read it. Without a key of their own they are not offered CurseForge packs; with Simplify and Simplify Toolkit the Modpack step says where to add one ("CurseForge packs need your own CurseForge key. Add it under Connections in your account menu."). Servers an administrator makes get the panel's key as before. A server made earlier keeps the key it got: replace the panel's key at console.curseforge.com if the owner of such a server should not have it.
 - Fixed: on a phone, the names in the Starting resources table of the Server Maker settings no longer stick out of their column in languages with longer words. The name of each type now has its own row above its three fields.
 - A click on a Minecraft type in the Server Maker answers at once. The list of Minecraft versions, which comes from Mojang, is asked after the step shows ("Getting the versions…") instead of holding the click; the newest version is picked when it arrives.
 - An own amount of RAM, CPU or disk that is more than you may use says so with the name on the page ("The RAM may not be greater than 8."). Before, the message named the field "ram custom".

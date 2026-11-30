@@ -106,6 +106,7 @@ return [
         'version_help' => 'Paket menentukan versi Minecraft dan mod loader.',
         'version_required' => 'Pilih versi modpack.',
         'curseforge_off' => 'Paket CurseForge muncul di sini setelah administrator menambahkan kunci API CurseForge di pengaturan Server Maker.',
+        'curseforge_own' => 'Paket CurseForge memerlukan kunci CurseForge milik Anda sendiri. Tambahkan di Koneksi pada menu akun Anda.',
         'invalid' => 'Pilih modpack dan salah satu versinya.',
         'wrong_egg' => 'Egg untuk modpack ini tidak punya variabel :name. Gunakan egg yang disertakan dengan Server Maker.',
     ],

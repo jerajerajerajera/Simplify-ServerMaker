@@ -106,6 +106,7 @@ return [
         'version_help' => 'Le pack détermine la version de Minecraft et le chargeur de mods.',
         'version_required' => 'Choisissez une version du modpack.',
         'curseforge_off' => 'Les packs CurseForge apparaissent ici dès qu\'un administrateur ajoute une clé API CurseForge dans les paramètres de Server Maker.',
+        'curseforge_own' => 'Les packs CurseForge nécessitent votre propre clé CurseForge. Ajoutez-la sous Connexions dans le menu de votre compte.',
         'invalid' => 'Choisissez un modpack et l\'une de ses versions.',
         'wrong_egg' => 'L\'egg de ce modpack n\'a pas la variable :name. Utilisez l\'egg fourni avec Server Maker.',
     ],

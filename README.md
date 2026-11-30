@@ -42,6 +42,10 @@ their allowance. Administrators who may create servers in Pelican can always use
 CurseForge modpacks need an API key from [console.curseforge.com](https://console.curseforge.com). Paste it in the
 settings. It is stored encrypted and never shown again.
 
+That key is for the servers administrators make. Someone who makes their own server needs a CurseForge key of their
+own, because the key goes into the server, where its owner can read it. They save it with Simplify Toolkit, under
+Connections in their account menu. Without Simplify Toolkit only administrators make CurseForge servers.
+
 ## What it sends where
 
 - **Mojang** (`piston-meta.mojang.com`): the list of Minecraft releases and the Java version each one needs. No
@@ -51,9 +55,9 @@ settings. It is stored encrypted and never shown again.
   someone picks Modpack. Only the search words are sent. The browser shows the packs' icons from those sites.
   Technic packs come from a list in the plugin.
 - A server made from a **CurseForge** modpack gets the API key as its egg variable `API_KEY`, because the egg's
-  install script downloads the pack with it: the person's own key when they have one, otherwise the panel's key.
-  The Startup page does not show that variable, but the server itself can read it, like every egg variable. On a
-  panel where people make their own servers, set a key for the whole panel only if those people may use it.
+  install script downloads the pack with it. The Startup page does not show that variable, but the server itself can
+  read it, like every egg variable. So a server an administrator makes gets the panel's key (or the administrator's
+  own), and a server someone else makes gets only that person's own key, never the panel's.
 - **Steam** (`store.steampowered.com`, pictures from `cdn.cloudflare.steamstatic.com`): for a game that is not
   Minecraft, the game's name (from the egg's name) is looked up in Steam's public store search, to offer its banner
   and icon for the new server. No key is sent; an answer is kept a week. A root admin can turn this off in the

@@ -106,6 +106,7 @@ return [
         'version_help' => 'Il pacchetto determina la versione di Minecraft e il mod loader.',
         'version_required' => 'Scegli una versione del modpack.',
         'curseforge_off' => 'I pacchetti CurseForge compaiono qui quando un amministratore aggiunge una chiave API di CurseForge nelle impostazioni di Server Maker.',
+        'curseforge_own' => 'I pacchetti CurseForge richiedono la tua chiave CurseForge. Aggiungila in Connessioni, nel menu del tuo account.',
         'invalid' => 'Scegli un modpack e una delle sue versioni.',
         'wrong_egg' => 'All\'egg di questo modpack manca la variabile :name. Usa l\'egg incluso in Server Maker.',
     ],

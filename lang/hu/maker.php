@@ -106,6 +106,7 @@ return [
         'version_help' => 'A csomag határozza meg a Minecraft-verziót és a modbetöltőt.',
         'version_required' => 'Válassz egy verziót a modpackből.',
         'curseforge_off' => 'A CurseForge-csomagok akkor jelennek meg itt, ha egy adminisztrátor megad egy CurseForge API-kulcsot a Server Maker beállításaiban.',
+        'curseforge_own' => 'A CurseForge-csomagokhoz saját CurseForge-kulcs kell. Add meg a fiókmenü Kapcsolatok pontjában.',
         'invalid' => 'Válassz egy modpacket és annak egyik verzióját.',
         'wrong_egg' => 'A modpackhez tartozó eggből hiányzik a :name változó. Használd a Server Makerrel érkező egget.',
     ],

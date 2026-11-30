@@ -106,6 +106,7 @@ return [
         'version_help' => 'Pachetul stabilește versiunea Minecraft și mod loader-ul.',
         'version_required' => 'Alege o versiune a modpack-ului.',
         'curseforge_off' => 'Pachetele CurseForge apar aici după ce un administrator adaugă o cheie API CurseForge în setările Server Maker.',
+        'curseforge_own' => 'Pachetele CurseForge au nevoie de propria ta cheie CurseForge. Adaug-o la Conexiuni, în meniul contului tău.',
         'invalid' => 'Alege un modpack și una dintre versiunile lui.',
         'wrong_egg' => 'Egg-ului pentru acest modpack îi lipsește variabila :name. Folosește egg-ul care vine cu Server Maker.',
     ],

@@ -106,6 +106,7 @@ return [
         'version_help' => '模組包決定 Minecraft 版本和模組載入器。',
         'version_required' => '請選擇模組包的一個版本。',
         'curseforge_off' => '管理員在 Server Maker 設定中新增 CurseForge API 金鑰後,CurseForge 模組包會顯示在這裡。',
+        'curseforge_own' => 'CurseForge 模組包需要你自己的 CurseForge 金鑰。請在帳號選單的「連結」中新增。',
         'invalid' => '請選擇一個模組包及其一個版本。',
         'wrong_egg' => '此模組包的 egg 缺少變數 :name。請使用 Server Maker 隨附的 egg。',
     ],

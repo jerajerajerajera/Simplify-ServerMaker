@@ -106,6 +106,7 @@ return [
         'version_help' => 'Το πακέτο καθορίζει την έκδοση Minecraft και τον mod loader.',
         'version_required' => 'Διάλεξε μια έκδοση του modpack.',
         'curseforge_off' => 'Τα πακέτα CurseForge εμφανίζονται εδώ μόλις ένας διαχειριστής προσθέσει ένα κλειδί API του CurseForge στις ρυθμίσεις του Server Maker.',
+        'curseforge_own' => 'Τα πακέτα CurseForge χρειάζονται το δικό σας κλειδί CurseForge. Προσθέστε το στις Συνδέσεις στο μενού του λογαριασμού σας.',
         'invalid' => 'Διάλεξε ένα modpack και μία από τις εκδόσεις του.',
         'wrong_egg' => 'Στο egg αυτού του modpack λείπει η μεταβλητή :name. Χρησιμοποίησε το egg που συνοδεύει το Server Maker.',
     ],

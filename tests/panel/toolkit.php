@@ -12,12 +12,16 @@ use Filament\Facades\Filament;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
+use Simplify\ServerMaker\CoreApi;
 use Simplify\ServerMaker\Creation\BackupSchedule;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
+use Simplify\ServerMaker\Filament\App\Pages\ServerMaker as AppServerMaker;
 use Simplify\ServerMaker\Filament\Server\Pages\Performance;
 use Simplify\ServerMaker\Filament\Server\Pages\ServerSoftware;
 use Simplify\ServerMaker\Modpacks\CurseForge;
+use Simplify\ServerMaker\Modpacks\Remote;
 use Simplify\ServerMaker\ServerSettings\ToolkitSections;
+use Simplify\ServerMaker\Settings;
 use Simplify\ServerMaker\Software\Startup;
 use Simplify\Toolkit\Filament\Server\Pages\ServerSettings;
 use Simplify\Toolkit\Services\AutomaticBackups;
@@ -111,12 +115,45 @@ step('Server software and Performance are sections of Toolkit\'s server settings
     $server->delete();
 });
 
-step('CurseForge modpacks use Toolkit\'s CurseForge key, so the panel has one key', function () {
+step('CurseForge modpacks use Toolkit\'s CurseForge key, so the panel has one key', function () use ($admin) {
     Keys::save(Keys::CURSEFORGE, null, 'ci-toolkit-curseforge-key');
+    auth()->setUser($admin);
     $key = (new ReflectionMethod(CurseForge::class, 'key'))->invoke(new CurseForge);
     Keys::forget(Keys::CURSEFORGE, null);
     if ($key !== 'ci-toolkit-curseforge-key') {
         throw new RuntimeException('the Server Maker does not use Toolkit\'s key');
+    }
+});
+
+step("someone who is no administrator makes a CurseForge server only with a key of their own, never with the panel's", function () use ($admin) {
+    $person = User::where('email', 'smoke-maker-user@example.com')->firstOrFail();
+    $person->syncRoles([]);
+    $key = new ReflectionMethod(CurseForge::class, 'key');
+    $line = 'CurseForge packs need your own CurseForge key. Add it under Connections in your account menu.';
+    $modpackStep = fn () => Livewire::actingAs($person)->test(AppServerMaker::class)->call('pickGame', 'minecraft', 'modpack');
+    Settings::put(['self_service' => true, 'curseforge_key' => 'ci-maker-curseforge-key']);
+    Keys::save(Keys::CURSEFORGE, null, 'ci-toolkit-curseforge-key');
+    Remote::$transport = fn () => [];
+    Filament::setCurrentPanel(Filament::getPanel('app'));
+    try {
+        auth()->setUser($person);
+        if ($key->invoke(new CurseForge) !== '') {
+            throw new RuntimeException("their server would get the panel's key as API_KEY, where they can read it");
+        }
+        // The line names Connections, so it shows only where that page is: with Simplify.
+        CoreApi::atLeast(6) ? $modpackStep()->assertSee($line) : $modpackStep()->assertDontSee('CurseForge packs');
+        Keys::save(Keys::CURSEFORGE, $person, 'ci-own-curseforge-key');
+        if ($key->invoke(new CurseForge) !== 'ci-own-curseforge-key') {
+            throw new RuntimeException('their own key is not used');
+        }
+        $modpackStep()->assertDontSee('CurseForge packs');
+    } finally {
+        Remote::$transport = null;
+        Keys::forget(Keys::CURSEFORGE, $person);
+        Keys::forget(Keys::CURSEFORGE, null);
+        Settings::put(['self_service' => false, 'curseforge_key' => null]);
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        auth()->setUser($admin);
     }
 });
 

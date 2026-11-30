@@ -106,6 +106,7 @@ return [
         'version_help' => 'Paketas nustato Minecraft versiją ir modų įkėliklį.',
         'version_required' => 'Pasirinkite modpack versiją.',
         'curseforge_off' => 'CurseForge paketai atsiras čia, kai administratorius Server Maker nustatymuose pridės CurseForge API raktą.',
+        'curseforge_own' => 'CurseForge paketams reikia jūsų paties CurseForge rakto. Pridėkite jį paskyros meniu skiltyje „Ryšiai“.',
         'invalid' => 'Pasirinkite modpack ir vieną iš jo versijų.',
         'wrong_egg' => 'Šio modpack egg trūksta kintamojo :name. Naudokite egg, kuris pateikiamas su Server Maker.',
     ],

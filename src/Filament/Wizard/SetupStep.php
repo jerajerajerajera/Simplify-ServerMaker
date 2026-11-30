@@ -24,6 +24,7 @@ use Simplify\ServerMaker\Creation\FirstSettings;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
 use Simplify\ServerMaker\Games\Minecraft;
 use Simplify\ServerMaker\Games\MinecraftVersions;
+use Simplify\ServerMaker\Modpacks\CurseForge;
 use Simplify\ServerMaker\Modpacks\Sources;
 use Simplify\Toolkit\Filament\Components\MotdEditor;
 
@@ -193,8 +194,8 @@ final class SetupStep
                 ->native(false)
                 ->visible(fn (Get $get) => $get('type') === 'modpack' && filled($get('modpack')))
                 ->required(fn (Get $get) => $get('type') === 'modpack'),
-            Text::make($t('modpack.curseforge_off'))
-                ->visible(fn (Get $get) => $get('type') === 'modpack' && ! Sources::get('curseforge')),
+            Text::make(fn () => $t('modpack.'.CurseForge::missingKeyLine()))
+                ->visible(fn (Get $get) => $get('type') === 'modpack' && CurseForge::missingKeyLine() !== null),
         ];
     }
 
