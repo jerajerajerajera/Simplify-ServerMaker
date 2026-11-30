@@ -766,8 +766,17 @@ step('making a server: an admin adds ports to the node, and extra ports come rig
         if (NewPorts::add($node, '127.0.0.1', [31001, 31003]) !== 1 || $range()->count() !== 4) {
             throw new RuntimeException('an existing port was added again or the new one was not: '.json_encode($range()->pluck('port')));
         }
-        if (! array_key_exists('127.0.0.1', NewPorts::ips($node)) || NewPorts::add($node, 'not-an-ip', [31004]) !== 0) {
-            throw new RuntimeException('the addresses to offer are wrong: '.json_encode(NewPorts::ips($node)));
+        // SM-B14: most of the node's ports are on 127.0.0.1, so new ones go there too, not on 0.0.0.0 (one stray port
+        // there, as on pc-lab, sorted first before).
+        Allocation::withoutGlobalScopes()->where('node_id', $node->id)->where('ip', '0.0.0.0')->where('port', 31005)->delete();
+        Allocation::query()->create(['node_id' => $node->id, 'ip' => '0.0.0.0', 'port' => 31005]);
+        try {
+            $offered = NewPorts::ips($node);
+        } finally {
+            Allocation::withoutGlobalScopes()->where('node_id', $node->id)->where('ip', '0.0.0.0')->where('port', 31005)->delete();
+        }
+        if (array_key_first($offered) !== '127.0.0.1' || NewPorts::add($node, 'not-an-ip', [31004]) !== 0) {
+            throw new RuntimeException('the addresses to offer are wrong: '.json_encode($offered));
         }
         $main = $range()->where('port', 31000)->firstOrFail();
         $picked = DB::transaction(fn () => Creator::extraPorts($main, 2));

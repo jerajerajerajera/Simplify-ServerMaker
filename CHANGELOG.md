@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Add ports** on the Server step puts new ports on the address the node's other ports use, not on 0.0.0.0. The address is only a choice when the node has ports on more than one; the one with the most ports is preselected, and 0.0.0.0 comes last.
+
 - Making a server: on the Server step you can ask for extra ports (for a query port, a web map or an API such as a player count). They are picked right after the main port and given to the server when it is made, within the same limit as on the Performance page. Administrators can also add new ports to the node right there with **Add ports**, without going to Nodes first.
 
 ## 2.0.0-rc.2
