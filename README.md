@@ -24,6 +24,10 @@ It works on its own. With [Simplify](https://github.com/jerajerajerajera/Simplif
 Install the plugin from the [Pelican Hub](https://hub.pelican.dev). Administrators find **Server Maker** in the
 admin area. The gear button on that page opens the settings; with Simplify installed they open from Simplify's add-on list.
 
+On the Server step you can ask for extra ports, for example for a query port, a web map or an API. They are picked
+right after the main port, within the same limit as on the Performance page. Administrators can add new ports to the
+node right there with **Add ports**.
+
 ### Letting people make their own servers
 
 Turn on **Users can make servers** in the settings and choose:
