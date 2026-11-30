@@ -5,10 +5,13 @@
 declare(strict_types=1);
 
 require __DIR__.'/../bootstrap.php';
+require __DIR__.'/../stubs/cache.php';
 
+use Illuminate\Support\Facades\Cache;
 use Simplify\ServerMaker\Games\BundledEggs;
 use Simplify\ServerMaker\Games\Java;
 use Simplify\ServerMaker\Games\Minecraft;
+use Simplify\ServerMaker\Games\MinecraftVersions;
 use Simplify\ServerMaker\Games\OtherGames;
 use Simplify\ServerMaker\Games\SteamArt;
 
@@ -71,3 +74,14 @@ check('Steam prefers the exact name', SteamArt::pick($items, 'Valheim')['appid']
 check('Steam art comes from the CDN', str_starts_with(SteamArt::pick($items, 'Valheim')['header'], SteamArt::CDN));
 check('no Steam match is no art', SteamArt::pick([['id' => 5, 'name' => 'Rust']], 'Valheim') === null && SteamArt::pick([['id' => 'x', 'name' => 'Valheim']], 'Valheim') === null);
 echo "PASS games\n";
+
+// SM-B13: Redis, the usual cache on a panel that came from Pterodactyl, gives a cached number back as a string. Vanilla
+// and Mods then failed with "Error while loading page".
+Cache::put('simplify-servermaker.mojang.java.1.21.1', '21');
+check('a Java version the cache gives back as a string is a number', MinecraftVersions::java('1.21.1', 'vanilla') === 21);
+Cache::put('simplify-servermaker.mojang.java.1.18.2', 17);
+check('a Java version the cache gives back as a number is kept', MinecraftVersions::java('1.18.2', 'mods') === 17);
+foreach (['abc', '999', '7', '21.5', ' 21', true, []] as $broken) {
+    Cache::put('simplify-servermaker.mojang.java.1.20.1', $broken);
+    check('a broken cached Java version ('.json_encode($broken).') falls back to the known table', MinecraftVersions::java('1.20.1', 'vanilla') === Java::forMinecraft('1.20.1', 'vanilla'));
+}
