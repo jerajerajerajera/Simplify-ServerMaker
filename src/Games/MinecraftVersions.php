@@ -79,15 +79,27 @@ final class MinecraftVersions
                 if (parse_url($url, PHP_URL_SCHEME) !== 'https' || parse_url($url, PHP_URL_HOST) !== 'piston-meta.mojang.com') {
                     return null;
                 }
-                $value = Http::timeout(4)->connectTimeout(2)->get($url)->json('javaVersion.majorVersion');
 
-                return is_numeric($value) && (int) $value >= 8 && (int) $value <= 99 ? (int) $value : null;
+                return self::major(Http::timeout(4)->connectTimeout(2)->get($url)->json('javaVersion.majorVersion'));
             }
 
             return null;
         });
 
-        return $major ?? Java::forMinecraft($minecraft, $type);
+        // Checked again after the cache: Redis (the usual cache on a panel that came from Pterodactyl) gives a number
+        // back as a string, and a cache can hold anything an older version wrote there.
+        return self::major($major) ?? Java::forMinecraft($minecraft, $type);
+    }
+
+    /** A Java major version from Mojang or the cache, as a whole number, else null. */
+    private static function major(mixed $value): ?int
+    {
+        if (! is_int($value) && ! (is_string($value) && ctype_digit($value))) {
+            return null;
+        }
+        $major = (int) $value;
+
+        return $major >= 8 && $major <= 99 ? $major : null;
     }
 
     private static function manifest(): array

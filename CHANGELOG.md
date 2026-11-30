@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Minecraft › Vanilla or Mods no longer fails with "Error while loading page" on a panel whose cache is Redis (usual on a panel that came from Pterodactyl). Redis gives the cached Java version back as text; the Server Maker now reads it as a number, and a broken cached value falls back to the known Java table.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.
