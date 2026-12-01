@@ -1,32 +1,64 @@
 # Simplify Server Maker
 
 A [Pelican](https://pelican.dev) plugin to create a game server in a few clear steps: pick Minecraft or another game,
-give it a name, choose the resources and press Create. The Server Maker picks the egg, the port and the Docker image.
+give it a name, choose the resources and press Create. It works on its own, and inside Simplify when both are installed.
 
-For Minecraft you pick the server type (Vanilla, Paper, Purpur, Fabric, Forge, NeoForge, Quilt, a modpack, Bedrock or
-a proxy) and the version, and set the first settings: maximum players, game mode, difficulty and, for Java, the MOTD,
-view distance, spawn protection, PvP, whitelist, allow flight and a server icon. Tick
-the Minecraft EULA on the last step and you can start the server as soon as it is installed; leave it and it asks for
-the EULA at its first start. Other games found in the Steam store can take their Steam banner and icon along.
-Administrators can also pick any game from the official Pelican egg index. A draft is kept, so you can carry on later.
+## Highlights
 
-It works on its own. With [Simplify](https://github.com/jerajerajerajera/Simplify) installed you also get:
+- Make a server in a few clear steps: game, name, resources, Create. The Server Maker picks the egg, the port and the
+  Docker image.
+- Every Minecraft type and version, and modpacks from Modrinth, CurseForge, FTB and Technic.
+- Any game from the official Pelican egg index, installed on the panel when you pick it.
+- Let people make their own servers within an allowance you set.
+- Change a server's software, resources and ports later, from its own page.
 
-- Create server in Simplify opens the Server Maker inside Simplify, and its settings are linked from the add-on list;
-- a colour for the new server, from the same colours as Simplify's colour menu;
-- with [Simplify Toolkit](https://github.com/jerajerajerajera/Simplify-Toolkit) also installed, the MOTD maker with
-  colours and a preview, and the new server's own automatic backup schedule;
-- a subdomain for the new server, suggested from its name, on a port that is forwarded, when Simplify's subdomains
-  are set up.
+## All features
+
+### Making a server
+
+- Steps: Game, Minecraft (type, version or modpack), Game settings, Server, Resources and Review. A draft is kept, so you can
+  carry on later, and Create says why it stopped when a field of an earlier step is the reason.
+- Games: Minecraft, the games already on the panel, and (for administrators) every game in the official Pelican egg
+  index. A missing egg is downloaded, checked against its published checksum and added to the panel.
+- Minecraft: Vanilla, Paper, Purpur, Fabric, Forge, NeoForge, Quilt, a modpack, Bedrock or a proxy, with the version
+  list from Mojang and the right Java version.
+- Modpacks from Modrinth, CurseForge (with an API key), FTB and Technic, with the pack's release.
+- Server step: a name (or a random one), the node and the port, extra ports for a query port, a web map or an API, and
+  for administrators Add ports to put new ports on the node right there.
+- Resources: starting amounts per Minecraft type that an administrator sets, or your own RAM, CPU and disk within the
+  limits.
+- First settings for Minecraft: maximum players, game mode, difficulty and, for Java, the MOTD, view distance, spawn
+  protection, PvP, whitelist, allow flight and a server icon. They are written once the server is installed.
+- The Minecraft EULA: tick it on the last step and the first start does not ask again; leave it and the first start
+  asks.
+- Steam games can take their Steam banner and icon along. Games such as CS2, Unturned and Insurgency: Sandstorm get
+  their login token from your own Steam Web API key, by themselves if you like.
+
+### After a server is made
+
+- Server software: switch the Minecraft type, version or modpack. It needs a recent backup and the server's name to
+  confirm, and the old settings come back when it fails.
+- Performance: change CPU, RAM and disk within the limits, and the number of extra ports.
+
+### Servers made by users
+
+- Choose which roles, nodes and eggs may be used, whether missing eggs may be added, and an allowance per person
+  (servers, RAM and disk over all their servers, CPU and backups per server).
+- Those people find Create server in the normal panel and cannot go over their allowance.
+
+### With Simplify
+
+- Create server opens the Server Maker in a Simplify popup from every entry point: the overview, the server menu and
+  Admin › Servers. Its settings are in Simplify settings › Add-ons.
+- A colour for the new server, from Simplify's colours.
+- A subdomain for the new server, suggested from its name, when Simplify's subdomains are set up.
+- With Simplify Toolkit also installed: the MOTD maker with colours and a preview, and the new server's own automatic
+  backup schedule.
 
 ## Use
 
 Install the plugin from the [Pelican Hub](https://hub.pelican.dev). Administrators find **Server Maker** in the
 admin area. The gear button on that page opens the settings; with Simplify installed they open from Simplify's add-on list.
-
-On the Server step you can ask for extra ports, for example for a query port, a web map or an API. They are picked
-right after the main port, within the same limit as on the Performance page. Administrators can add new ports to the
-node right there with **Add ports**.
 
 ### Letting people make their own servers
 
