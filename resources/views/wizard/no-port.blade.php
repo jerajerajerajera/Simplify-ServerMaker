@@ -3,6 +3,10 @@
     <x-tabler-plug-x class="smk-notice-icon" aria-hidden="true" />
     <div>
         <strong>{{ __('simplify-servermaker::maker.server.no_port', ['node' => $node]) }}</strong>
+        {{-- Explain's button (Simplify's ADDONS.md, Errors); nothing without Explain. --}}
+        @if ($problem ?? null)
+            {{ \Filament\Support\Facades\FilamentView::renderHook('simplify::problem.actions', scopes: ['simplify-problem', 'simplify-problem:'.$problem]) }}
+        @endif
         <p>
             @if ($url)
                 {{ __('simplify-servermaker::maker.server.no_port_admin') }}

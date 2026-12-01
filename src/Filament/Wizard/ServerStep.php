@@ -23,6 +23,7 @@ use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\ServerColor;
 use Simplify\ServerMaker\Creation\Subdomain;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
+use Simplify\ServerMaker\Problems\ServerMakerProblems;
 use Simplify\ServerMaker\ServerSettings\PerformanceSection;
 use Throwable;
 
@@ -227,6 +228,6 @@ final class ServerStep
             ? rescue(fn () => route('filament.admin.resources.nodes.edit', ['record' => $node, 'tab' => 'allocations::data::tab']), null, false)
             : null;
 
-        return ['node' => (string) ($node->name ?? ''), 'url' => $url];
+        return ['node' => (string) ($node->name ?? ''), 'url' => $url, 'problem' => $node ? ServerMakerProblems::noPortId((int) $node->id) : null];
     }
 }
