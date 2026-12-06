@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 - "This node has no free port" in the server step gets Explain's button when Simplify Explain is installed: Explain says why and how to add ports. Without Explain nothing changes.
 - For developers: the list of connections between Simplify's plugins (`docs/koppelingen.md`) and its check are in this repository too.
 - **Add ports** on the Server step puts new ports on the address the node's other ports use, not on 0.0.0.0. The address is only a choice when the node has ports on more than one; the one with the most ports is preselected, and 0.0.0.0 comes last.
