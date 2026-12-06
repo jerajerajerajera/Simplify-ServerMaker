@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Simplify\ServerMaker\Providers;
 
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
+use Simplify\ServerMaker\Creation\ApplyFirstSettings;
 use Simplify\ServerMaker\Livewire\MakerSettingsForm;
 use Simplify\ServerMaker\Livewire\SteamConnection;
 use Simplify\ServerMaker\Problems\ServerMakerProblems;
@@ -32,6 +34,14 @@ final class ServerMakerProvider extends ServiceProvider
         // The first settings of a new server are written by Pelican's scheduler, so they need no queue worker.
         $this->app->booted(function () {
             Schedule::command('simplify-servermaker:first-settings')->everyMinute()->withoutOverlapping(10);
+        });
+        // And straight after Wings reports a finished installation (SM-B15), so the EULA ticked in the Server Maker is
+        // there before anyone presses First start. After the answer to Wings, which waits for it.
+        Event::listen('App\\Events\\Server\\Installed', function (object $event): void {
+            if (($event->successful ?? false) && isset($event->server)) {
+                $serverId = (int) $event->server->id;
+                $this->app->terminating(fn () => ApplyFirstSettings::writeSoon($serverId));
+            }
         });
     }
 }

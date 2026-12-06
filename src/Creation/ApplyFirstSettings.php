@@ -19,7 +19,8 @@ use Throwable;
  * Writes the first settings of a new server (server.properties values, server-icon.png and the EULA the user accepted)
  * once Pelican has installed it. The settings wait in the database and Pelican's scheduler writes them: it runs every
  * minute in a fresh process, so this needs no queue worker, and a worker that was started before the plugin was
- * installed cannot get in the way. After two hours without a finished installation the settings are dropped.
+ * installed cannot get in the way. As soon as Pelican hears that the installation finished they are written straight
+ * away too (writeFor), so they are there before anyone presses First start. After two hours without a finished installation the settings are dropped.
  *
  * Still a job, only for the ones 2.0.0-beta.10 and older left in the queue: such a job hands its settings over.
  */
@@ -65,29 +66,65 @@ final class ApplyFirstSettings implements ShouldQueue
     {
         $written = 0;
         foreach (WaitingSettings::query()->get() as $waiting) {
-            $server = Server::query()->find($waiting->server_id);
-            if ($server === null || $waiting->created_at->lt(now()->subHours(self::HOURS))) {
-                if ($server !== null) {
-                    report(new RuntimeException('The first settings of server '.$server->uuid.' were not written: it was not installed and reachable within two hours.'));
-                }
-                $waiting->delete();
-
-                continue;
-            }
-            // Only a finished installation has installed_at and no status; anything else waits for the next minute.
-            if (! $server->installed_at || $server->status !== null) {
-                continue;
-            }
-            try {
-                self::write($server, $waiting->settings);
-                $waiting->delete();
-                $written++;
-            } catch (Throwable) {
-                // Wings did not take the files: the next minute tries again, until the two hours are over.
-            }
+            $written += self::writeWaiting($waiting) ? 1 : 0;
         }
 
         return $written;
+    }
+
+    /**
+     * Writes the settings of one server right after Pelican hears that its installation finished (SM-B15). Without
+     * this the EULA could still be missing when someone pressed First start before the scheduler's next minute, so
+     * Simplify asked for it again. When Wings does not take the files yet, the scheduler tries again.
+     */
+    public static function writeFor(int $serverId): bool
+    {
+        $waiting = WaitingSettings::query()->where('server_id', $serverId)->first();
+
+        return $waiting !== null && self::writeWaiting($waiting);
+    }
+
+    /**
+     * writeFor() a few times in a row, as Wings may still be closing the installation for a moment after its report.
+     * Runs after the answer to Wings, so nobody waits for it; what does not work out is left to the scheduler.
+     */
+    public static function writeSoon(int $serverId, int $tries = 3, int $pause = 2): void
+    {
+        for ($try = 1; $try <= $tries; $try++) {
+            if (self::writeFor($serverId) || ! WaitingSettings::query()->where('server_id', $serverId)->exists()) {
+                return;
+            }
+            if ($try < $tries) {
+                sleep($pause);
+            }
+        }
+    }
+
+    /** True when the settings were written; false when they still wait or were dropped. */
+    private static function writeWaiting(WaitingSettings $waiting): bool
+    {
+        $server = Server::query()->find($waiting->server_id);
+        if ($server === null || $waiting->created_at->lt(now()->subHours(self::HOURS))) {
+            if ($server !== null) {
+                report(new RuntimeException('The first settings of server '.$server->uuid.' were not written: it was not installed and reachable within two hours.'));
+            }
+            $waiting->delete();
+
+            return false;
+        }
+        // Only a finished installation has installed_at and no status; anything else waits for the next minute.
+        if (! $server->installed_at || $server->status !== null) {
+            return false;
+        }
+        try {
+            self::write($server, $waiting->settings);
+        } catch (Throwable) {
+            // Wings did not take the files: the next minute tries again, until the two hours are over.
+            return false;
+        }
+        $waiting->delete();
+
+        return true;
     }
 
     /** @param  array{properties?: array<string, string>, icon?: string, eula?: bool}  $settings */

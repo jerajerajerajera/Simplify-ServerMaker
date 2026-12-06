@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A server whose EULA was ticked in the Server Maker no longer asks for it again at **First start**. The first settings (EULA, server.properties, icon) are now written as soon as Pelican hears that the installation finished, not only at the scheduler's next minute.
+
 ## 2.0.0-rc.3
 
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
