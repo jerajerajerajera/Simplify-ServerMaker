@@ -57,7 +57,7 @@ give it a name, choose the resources and press Create. It works on its own, and 
 
 ## Use
 
-Install the plugin from the [Pelican Hub](https://hub.pelican.dev). Administrators find **Server Maker** in the
+Install the plugin from the [Pelican Hub](https://pelican.dev). Administrators find **Server Maker** in the
 admin area. The gear button on that page opens the settings; with Simplify installed they open from Simplify's add-on list.
 
 ### Letting people make their own servers
