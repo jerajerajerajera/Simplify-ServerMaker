@@ -6,6 +6,7 @@
 
 use App\Enums\EggFormat;
 use App\Enums\ServerState;
+use App\Events\Server\Installed;
 use App\Models\Allocation;
 use App\Models\Egg;
 use App\Models\Node;
@@ -334,7 +335,7 @@ step('the first settings wait for the installation and Pelican\'s scheduler writ
         $server->forceFill(['installed_at' => null, 'status' => ServerState::Installing])->save();
         ApplyFirstSettings::afterInstall($server, ['eula' => true]);
         $server->forceFill(['installed_at' => now(), 'status' => null])->save();
-        event(new App\Events\Server\Installed($server, true, true));
+        event(new Installed($server, true, true));
         app()->terminate();
         if (! str_contains($written['eula.txt'] ?? '', 'eula=true') || WaitingSettings::query()->where('server_id', $server->id)->exists()) {
             throw new RuntimeException('the EULA was not written when the installation finished: '.json_encode($written));
@@ -343,7 +344,7 @@ step('the first settings wait for the installation and Pelican\'s scheduler writ
         $written = [];
         ApplyFirstSettings::afterInstall($server, ['eula' => true]);
         $server->forceFill(['status' => ServerState::InstallFailed])->save();
-        event(new App\Events\Server\Installed($server, false, true));
+        event(new Installed($server, false, true));
         app()->terminate();
         if ($written !== []) {
             throw new RuntimeException('a failed installation got the first settings');
