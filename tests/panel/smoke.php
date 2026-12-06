@@ -319,6 +319,35 @@ step('the first settings wait for the installation and Pelican\'s scheduler writ
         if (WaitingSettings::query()->where('server_id', $server->id)->exists()) {
             throw new RuntimeException('the settings still wait after two hours');
         }
+        // SM-B15: the moment Wings reports the installation finished, the settings are written, without waiting for
+        // the scheduler's next minute (a tester pressed First start in between and was asked for the EULA again).
+        Http::swap(new Factory);
+        $written = [];
+        Http::fake(function (Request $request) use (&$written) {
+            if (str_contains($request->url(), '/files/write')) {
+                parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+                $written[$query['file'] ?? '?'] = $request->body();
+            }
+
+            return Http::response('');
+        });
+        $server->forceFill(['installed_at' => null, 'status' => ServerState::Installing])->save();
+        ApplyFirstSettings::afterInstall($server, ['eula' => true]);
+        $server->forceFill(['installed_at' => now(), 'status' => null])->save();
+        event(new App\Events\Server\Installed($server, true, true));
+        app()->terminate();
+        if (! str_contains($written['eula.txt'] ?? '', 'eula=true') || WaitingSettings::query()->where('server_id', $server->id)->exists()) {
+            throw new RuntimeException('the EULA was not written when the installation finished: '.json_encode($written));
+        }
+        // A failed installation writes nothing.
+        $written = [];
+        ApplyFirstSettings::afterInstall($server, ['eula' => true]);
+        $server->forceFill(['status' => ServerState::InstallFailed])->save();
+        event(new App\Events\Server\Installed($server, false, true));
+        app()->terminate();
+        if ($written !== []) {
+            throw new RuntimeException('a failed installation got the first settings');
+        }
         $scheduled = array_filter(app(Schedule::class)->events(), fn ($event) => str_contains((string) $event->command, 'simplify-servermaker:first-settings'));
         if (count($scheduled) !== 1) {
             throw new RuntimeException('the command is not in Pelican\'s schedule');

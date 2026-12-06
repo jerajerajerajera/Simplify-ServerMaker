@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A server whose EULA was ticked in the Server Maker no longer asks for it again at **First start**. The first settings (EULA, server.properties, icon) are now written as soon as Pelican hears that the installation finished, not only at the scheduler's next minute.
+
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 - "This node has no free port" in the server step gets Explain's button when Simplify Explain is installed: Explain says why and how to add ports. Without Explain nothing changes.
 - For developers: the list of connections between Simplify's plugins (`docs/koppelingen.md`) and its check are in this repository too.
