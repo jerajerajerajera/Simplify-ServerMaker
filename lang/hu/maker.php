@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Ezen a node-on minden port foglalt. Kérj meg egy adminisztrátort, hogy adjon hozzá egy portot.',
         'no_port_short' => 'Ezen a node-on nincs szabad port.',
         'node_denied' => 'Ezen a node-on nem hozhatsz létre szervereket.',
+        'node_free' => ':amounts szabad',
+        'node_no_limits' => 'nincs korlát',
         'port_taken' => 'Ezt a portot épp most foglalták le. Menj vissza a Szerver lépéshez, és válassz másikat.',
         'subdomain' => 'Aldomain',
         'subdomain_help' => 'A játékosok ezzel a névvel csatlakozhatnak. Hagyd üresen, ha nem kérsz aldomaint.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Adj meg CPU-t 1 és :max% között.',
         'disk_range' => 'Adj meg lemezt 1 és :max GB között.',
         'no_room' => 'Ezen a node-on már csak :left :resource szabad (korlát :limit, a szerverek használata :used). Válassz kevesebbet vagy másik node-ot.',
+        'over_limit' => 'Root adminisztrátorként túllépheted a node korlátját, ahogy a Pelican saját űrlapjain is. Ellenőrizd, hogy a node bírja-e.',
     ],
     'draft' => [
         'restored' => 'Ott folytatod, ahol abbahagytad.',

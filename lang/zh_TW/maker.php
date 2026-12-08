@@ -129,6 +129,8 @@ return [
         'no_port_user' => '此節點上的所有連接埠都已使用。請管理員新增一個連接埠。',
         'no_port_short' => '此節點上沒有可用的連接埠。',
         'node_denied' => '你無法在此節點上建立伺服器。',
+        'node_free' => '可用 :amounts',
+        'node_no_limits' => '無上限',
         'port_taken' => '此連接埠剛剛被占用。請返回「伺服器」步驟並選擇另一個。',
         'subdomain' => '子網域',
         'subdomain_help' => '玩家可以透過此名稱加入。留空則不使用子網域。',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => '請輸入 1 到 :max% 的 CPU。',
         'disk_range' => '請輸入 1 到 :max GB 的磁碟空間。',
         'no_room' => '此節點只剩 :left :resource（上限 :limit，伺服器已用 :used）。請選少一些，或換一個節點。',
+        'over_limit' => '身為 root 管理員，你可以像在 Pelican 自帶的表單中一樣超出節點上限。請確認節點能承受。',
     ],
     'draft' => [
         'restored' => '你將從上次中斷的地方繼續。',

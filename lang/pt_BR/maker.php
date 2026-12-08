@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Todas as portas deste node estão em uso. Peça a um administrador para adicionar uma porta.',
         'no_port_short' => 'Não há nenhuma porta livre neste node.',
         'node_denied' => 'Você não pode criar servidores neste node.',
+        'node_free' => ':amounts livres',
+        'node_no_limits' => 'sem limites',
         'port_taken' => 'Esta porta acabou de ser ocupada. Volte à etapa Servidor e escolha outra.',
         'subdomain' => 'Subdomínio',
         'subdomain_help' => 'Os jogadores podem entrar com este nome. Deixe em branco para não usar subdomínio.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Digite uma CPU de 1 a :max%.',
         'disk_range' => 'Digite um disco de 1 a :max GB.',
         'no_room' => 'Este nó só tem :left de :resource livre (limite :limit, os servidores usam :used). Escolha menos ou outro nó.',
+        'over_limit' => 'Como administrador root você pode ultrapassar o limite do nó, como nos formulários do Pelican. Verifique se o nó aguenta.',
     ],
     'draft' => [
         'restored' => 'Você continua de onde parou.',

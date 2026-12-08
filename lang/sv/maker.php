@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Alla portar på den här noden används. Be en administratör att lägga till en port.',
         'no_port_short' => 'Det finns ingen ledig port på den här noden.',
         'node_denied' => 'Du kan inte skapa servrar på den här noden.',
+        'node_free' => ':amounts ledigt',
+        'node_no_limits' => 'inga gränser',
         'port_taken' => 'Den här porten togs precis. Gå tillbaka till steget Server och välj en annan.',
         'subdomain' => 'Underdomän',
         'subdomain_help' => 'Spelare kan ansluta med det här namnet. Lämna tomt för ingen underdomän.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Ange CPU från 1 till :max%.',
         'disk_range' => 'Ange disk från 1 till :max GB.',
         'no_room' => 'Den här noden har bara :left :resource kvar (gräns :limit, servrarna använder :used). Välj mindre eller en annan nod.',
+        'over_limit' => 'Som root-administratör får du gå över nodens gräns, som i Pelicans egna formulär. Kontrollera att noden klarar det.',
     ],
     'draft' => [
         'restored' => 'Du fortsätter där du slutade.',

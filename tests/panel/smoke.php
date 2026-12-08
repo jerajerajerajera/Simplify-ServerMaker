@@ -362,13 +362,17 @@ step('the first settings wait for the installation and Pelican\'s scheduler writ
     }
 });
 
-step('a node without room says which resource is short and how much is left, at that field (SM-B16)', function () use ($admin, $node) {
+step('a node without room says which resource is short and how much is left, at that field; root administrators may go over it (SM-B16)', function () use ($admin, $node) {
     $before = $node->only(['cpu', 'cpu_overallocate']);
     $server = Server::factory()->create(['owner_id' => $admin->id, 'node_id' => $node->id, 'name' => 'smoke-node-room', 'cpu' => 100]);
     try {
         // Khion's panel: the node has a CPU limit and its servers use all of it.
         $used = (int) Server::query()->where('node_id', $node->id)->sum('cpu');
         $node->forceFill(['cpu' => $used, 'cpu_overallocate' => 0])->save();
+        // Someone who is no root administrator is stopped (also an admin role with create rights).
+        $user = User::where('email', 'smoke-maker-room@example.com')->first()
+            ?? User::factory()->create(['email' => 'smoke-maker-room@example.com']);
+        auth()->setUser($user);
         try {
             NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024]);
             throw new LogicException('a full node took more CPU');
@@ -387,10 +391,31 @@ step('a node without room says which resource is short and how much is left, at 
                 throw new RuntimeException('Performance names another field: '.json_encode($exception->errors()));
             }
         }
+        // A root administrator may go over the node's limit, as in Pelican's own forms (Jeroen, 8-12): no error,
+        // at Create and on Performance, and the Resources step warns with the same message.
+        auth()->setUser($admin);
+        NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024]);
+        NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024], warn: true);
+        $warned = collect(session()->get('filament.notifications', []))->pluck('title')->implode(' ');
+        if (! str_contains($warned, '0% CPU')) {
+            throw new RuntimeException('a root administrator going over the limit is not warned: '.$warned);
+        }
+        ChangeResources::apply($server, ['memory' => (int) $server->memory, 'cpu' => 200, 'disk' => (int) $server->disk]);
+        if ((int) $server->fresh()->cpu !== 200) {
+            throw new RuntimeException('a root administrator could not go over the limit on Performance');
+        }
+        // The node choice says what is free.
+        if (! str_contains(NodeRoom::free($node->fresh()), 'CPU free')) {
+            throw new RuntimeException('the node choice does not say what is free: '.NodeRoom::free($node->fresh()));
+        }
         // Without a limit (0) there is always room, as in Pelican.
         $node->forceFill(['cpu' => 0])->save();
+        if (NodeRoom::free($node->fresh()) === '') {
+            throw new RuntimeException('a node without limits has no text');
+        }
         NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024]);
     } finally {
+        auth()->setUser($admin);
         $node->forceFill($before)->save();
         $server->delete();
     }

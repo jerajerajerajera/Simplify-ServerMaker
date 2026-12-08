@@ -57,7 +57,7 @@ final class ResourcesStep
                 $resources = Resources::payload($page->data, Access::resourceLimits());
                 // Said here, at the field that does not fit, not only at Create on the next step (SM-B16).
                 if ($node = Ports::nodes()->find((int) ($page->data['node_id'] ?? 0))) {
-                    NodeRoom::check($node, $resources);
+                    NodeRoom::check($node, $resources, warn: true);
                 }
                 $page->stepDone(4);
             });
