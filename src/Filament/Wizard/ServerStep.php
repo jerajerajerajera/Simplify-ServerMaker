@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simplify\ServerMaker\Filament\Wizard;
 
 use App\Models\Allocation;
+use App\Models\Node;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
@@ -19,6 +20,7 @@ use Filament\Schemas\Components\Wizard\Step;
 use Illuminate\Validation\ValidationException;
 use Simplify\ServerMaker\Access;
 use Simplify\ServerMaker\Creation\NewPorts;
+use Simplify\ServerMaker\Creation\NodeRoom;
 use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\ServerColor;
 use Simplify\ServerMaker\Creation\Subdomain;
@@ -80,7 +82,7 @@ final class ServerStep
                     ->visible(fn () => Subdomain::available()),
                 Select::make('node_id')
                     ->label($t('server.node'))
-                    ->options(fn () => Ports::nodes()->orderBy('name')->pluck('name', 'id')->all())
+                    ->options(fn () => Ports::nodes()->orderBy('name')->get()->mapWithKeys(fn (Node $node) => [$node->id => $node->name.' · '.NodeRoom::free($node)])->all())
                     ->visible($several)
                     ->dehydratedWhenHidden()
                     ->required()

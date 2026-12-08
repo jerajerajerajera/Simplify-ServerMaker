@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Alle poorten op deze node zijn in gebruik. Vraag een beheerder om een poort toe te voegen.',
         'no_port_short' => 'Er is geen vrije poort op deze node.',
         'node_denied' => 'Je kunt geen servers maken op deze node.',
+        'node_free' => ':amounts vrij',
+        'node_no_limits' => 'geen limieten',
         'port_taken' => 'Deze poort is net bezet. Ga terug naar de stap Server en kies een andere.',
         'subdomain' => 'Subdomein',
         'subdomain_help' => 'Spelers kunnen met deze naam joinen. Laat leeg voor geen subdomein.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Vul CPU in van 1 tot :max%.',
         'disk_range' => 'Vul schijfruimte in van 1 tot :max GB.',
         'no_room' => 'Deze node heeft nog maar :left :resource over (limiet :limit, de servers gebruiken :used). Kies minder, of een andere node.',
+        'over_limit' => 'Als root-beheerder mag je over de limiet van de node heen, net als in Pelicans eigen formulieren. Kijk of de node het aankan.',
     ],
     'draft' => [
         'restored' => 'Je gaat verder waar je gebleven was.',

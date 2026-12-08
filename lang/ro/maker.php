@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Toate porturile de pe acest node sunt ocupate. Roagă un administrator să adauge un port.',
         'no_port_short' => 'Nu există niciun port liber pe acest node.',
         'node_denied' => 'Nu poți crea servere pe acest node.',
+        'node_free' => ':amounts liber',
+        'node_no_limits' => 'fără limite',
         'port_taken' => 'Acest port tocmai a fost ocupat. Întoarce-te la pasul Server și alege altul.',
         'subdomain' => 'Subdomeniu',
         'subdomain_help' => 'Jucătorii se pot conecta folosind acest nume. Lasă gol pentru niciun subdomeniu.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Introdu CPU între 1 și :max%.',
         'disk_range' => 'Introdu disc între 1 și :max GB.',
         'no_room' => 'Acest nod mai are doar :left de :resource liber (limită :limit, serverele folosesc :used). Alege mai puțin sau alt nod.',
+        'over_limit' => 'Ca administrator root poți depăși limita nodului, la fel ca în formularele Pelican. Verifică dacă nodul face față.',
     ],
     'draft' => [
         'restored' => 'Continui de unde ai rămas.',

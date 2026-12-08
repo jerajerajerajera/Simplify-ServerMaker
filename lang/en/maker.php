@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Every port on this node is in use. Ask an administrator to add a port.',
         'no_port_short' => 'There is no free port on this node.',
         'node_denied' => 'You cannot create servers on this node.',
+        'node_free' => ':amounts free',
+        'node_no_limits' => 'no limits',
         'port_taken' => 'This port was just taken. Go back to the Server step and pick another one.',
         'subdomain' => 'Subdomain',
         'subdomain_help' => 'Players can join with this name. Leave empty for no subdomain.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Enter CPU from 1 to :max%.',
         'disk_range' => 'Enter disk from 1 to :max GB.',
         'no_room' => 'This node has only :left :resource left (its limit is :limit, its servers use :used). Pick less, or another node.',
+        'over_limit' => 'As a root administrator you may go over the node\'s limit, as in Pelican\'s own forms. Check that the node can take it.',
     ],
     'draft' => [
         'restored' => 'You carry on where you left off.',

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The node choice on the Server step says what each node still has free (for example "node-1 · 0.7 GB RAM · 0% CPU free", or "no limits"): what its servers have not reserved yet of the node's limits under Nodes.
+- Root administrators may go over a node's limit, as in Pelican's own forms: the Resources step and Performance warn with the same message instead of stopping. Everyone else, also people who make servers from an allowance, is stopped as before.
+
 - "This node has no room for these resources" now says which one is short and how much is left together with the node's limit and what its servers use (for example "This node has only 4% CPU left (its limit is 4%, its servers use 0%)"). Pelican itself does not check node limits when an administrator makes a server, so a limit set too low, such as a CPU limit typed as cores, only shows up in the Server Maker; the message now points at it, already on the Resources step at that field, and on Performance too. Before, it came only at Create, on RAM, whatever was full. The check is unchanged: the node's limits under Nodes, with overallocation, as Pelican counts them.
 
 - A server whose EULA was ticked in the Server Maker no longer asks for it again at **First start**. The first settings (EULA, server.properties, icon) are now written as soon as Pelican hears that the installation finished, not only at the scheduler's next minute.

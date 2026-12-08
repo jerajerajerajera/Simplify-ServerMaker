@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Visi šio node prievadai užimti. Paprašykite administratoriaus pridėti prievadą.',
         'no_port_short' => 'Šiame node nėra laisvo prievado.',
         'node_denied' => 'Šiame node negalite kurti serverių.',
+        'node_free' => ':amounts laisva',
+        'node_no_limits' => 'be ribų',
         'port_taken' => 'Šis prievadas ką tik buvo užimtas. Grįžkite į žingsnį Serveris ir pasirinkite kitą.',
         'subdomain' => 'Subdomenas',
         'subdomain_help' => 'Žaidėjai galės prisijungti naudodami šį pavadinimą. Palikite tuščią, jei nenorite subdomeno.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Įveskite CPU nuo 1 iki :max%.',
         'disk_range' => 'Įveskite diską nuo 1 iki :max GB.',
         'no_room' => 'Šiame node liko tik :left :resource (riba :limit, serveriai naudoja :used). Pasirink mažiau arba kitą node.',
+        'over_limit' => 'Kaip root administratorius gali viršyti node ribą, kaip ir paties Pelican formose. Patikrink, ar node tai atlaikys.',
     ],
     'draft' => [
         'restored' => 'Tęsiate nuo ten, kur baigėte.',

@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Mọi cổng trên node này đều đang dùng. Hãy nhờ quản trị viên thêm cổng.',
         'no_port_short' => 'Node này không còn cổng trống.',
         'node_denied' => 'Bạn không thể tạo máy chủ trên node này.',
+        'node_free' => ':amounts trống',
+        'node_no_limits' => 'không giới hạn',
         'port_taken' => 'Cổng này vừa bị dùng. Quay lại bước Máy chủ và chọn cổng khác.',
         'subdomain' => 'Tên miền phụ',
         'subdomain_help' => 'Người chơi có thể tham gia bằng tên này. Để trống nếu không dùng tên miền phụ.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Nhập CPU từ 1 đến :max%.',
         'disk_range' => 'Nhập ổ đĩa từ 1 đến :max GB.',
         'no_room' => 'Node này chỉ còn :left :resource (giới hạn :limit, các máy chủ đang dùng :used). Hãy chọn ít hơn hoặc node khác.',
+        'over_limit' => 'Là quản trị viên root, bạn có thể vượt giới hạn của node, giống như trong các biểu mẫu của Pelican. Hãy kiểm tra node có chịu được không.',
     ],
     'draft' => [
         'restored' => 'Bạn tiếp tục từ chỗ đã dừng.',

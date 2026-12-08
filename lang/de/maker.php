@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Alle Ports auf diesem Node sind belegt. Bitte einen Administrator, einen Port hinzuzufügen.',
         'no_port_short' => 'Auf diesem Node gibt es keinen freien Port.',
         'node_denied' => 'Du kannst auf diesem Node keine Server erstellen.',
+        'node_free' => ':amounts frei',
+        'node_no_limits' => 'keine Limits',
         'port_taken' => 'Dieser Port wurde gerade vergeben. Geh zurück zum Schritt Server und wähle einen anderen.',
         'subdomain' => 'Subdomain',
         'subdomain_help' => 'Spieler können über diesen Namen beitreten. Leer lassen für keine Subdomain.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Gib CPU von 1 bis :max% ein.',
         'disk_range' => 'Gib Speicherplatz von 1 bis :max GB ein.',
         'no_room' => 'Dieser Node hat nur noch :left :resource frei (Limit :limit, die Server nutzen :used). Wähle weniger oder einen anderen Node.',
+        'over_limit' => 'Als Root-Administrator darfst du das Limit des Nodes überschreiten, wie in Pelicans eigenen Formularen. Prüfe, ob der Node das schafft.',
     ],
     'draft' => [
         'restored' => 'Du machst dort weiter, wo du aufgehört hast.',

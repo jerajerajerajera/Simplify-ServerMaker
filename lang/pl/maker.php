@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Wszystkie porty na tym node są zajęte. Poproś administratora o dodanie portu.',
         'no_port_short' => 'Na tym node nie ma wolnego portu.',
         'node_denied' => 'Nie możesz tworzyć serwerów na tym node.',
+        'node_free' => ':amounts wolne',
+        'node_no_limits' => 'bez limitów',
         'port_taken' => 'Ten port został właśnie zajęty. Wróć do kroku Serwer i wybierz inny.',
         'subdomain' => 'Subdomena',
         'subdomain_help' => 'Gracze mogą dołączyć, używając tej nazwy. Zostaw puste, aby nie używać subdomeny.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Wpisz CPU od 1 do :max%.',
         'disk_range' => 'Wpisz dysk od 1 do :max GB.',
         'no_room' => 'Ten node ma wolne tylko :left :resource (limit :limit, serwery używają :used). Wybierz mniej albo inny node.',
+        'over_limit' => 'Jako administrator root możesz przekroczyć limit node\'a, tak jak w formularzach Pelicana. Sprawdź, czy node to wytrzyma.',
     ],
     'draft' => [
         'restored' => 'Kontynuujesz od miejsca, w którym skończyłeś.',

@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Alle porter på denne noden er i bruk. Be en administrator om å legge til en port.',
         'no_port_short' => 'Det er ingen ledig port på denne noden.',
         'node_denied' => 'Du kan ikke opprette servere på denne noden.',
+        'node_free' => ':amounts ledig',
+        'node_no_limits' => 'ingen grenser',
         'port_taken' => 'Denne porten ble nettopp tatt. Gå tilbake til steget Server og velg en annen.',
         'subdomain' => 'Underdomene',
         'subdomain_help' => 'Spillere kan koble til med dette navnet. La feltet stå tomt for ingen underdomene.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Skriv inn CPU fra 1 til :max%.',
         'disk_range' => 'Skriv inn disk fra 1 til :max GB.',
         'no_room' => 'Denne noden har bare :left :resource igjen (grense :limit, serverne bruker :used). Velg mindre eller en annen node.',
+        'over_limit' => 'Som root-administrator kan du gå over nodens grense, som i Pelicans egne skjemaer. Sjekk at noden tåler det.',
     ],
     'draft' => [
         'restored' => 'Du fortsetter der du slapp.',

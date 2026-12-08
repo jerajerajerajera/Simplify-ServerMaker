@@ -129,6 +129,8 @@ return [
         'no_port_user' => '此节点上的所有端口都已占用。请让管理员添加一个端口。',
         'no_port_short' => '此节点上没有空闲端口。',
         'node_denied' => '你不能在此节点上创建服务器。',
+        'node_free' => '可用 :amounts',
+        'node_no_limits' => '无上限',
         'port_taken' => '此端口刚刚被占用。请返回“服务器”步骤并选择另一个。',
         'subdomain' => '子域名',
         'subdomain_help' => '玩家可以通过此名称加入。留空则不使用子域名。',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => '请输入 1 到 :max% 的 CPU。',
         'disk_range' => '请输入 1 到 :max GB 的磁盘。',
         'no_room' => '此节点只剩 :left :resource（上限 :limit，服务器已用 :used）。请选少一些，或换一个节点。',
+        'over_limit' => '作为 root 管理员，你可以像在 Pelican 自带的表单中一样超出节点上限。请确认节点能承受。',
     ],
     'draft' => [
         'restored' => '你将从上次中断的地方继续。',

@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Kaikki tämän noden portit ovat käytössä. Pyydä ylläpitäjää lisäämään portti.',
         'no_port_short' => 'Tässä nodessa ei ole vapaata porttia.',
         'node_denied' => 'Et voi luoda palvelimia tähän nodeen.',
+        'node_free' => ':amounts vapaana',
+        'node_no_limits' => 'ei rajoja',
         'port_taken' => 'Tämä portti varattiin juuri. Palaa Palvelin-vaiheeseen ja valitse toinen.',
         'subdomain' => 'Aliverkkotunnus',
         'subdomain_help' => 'Pelaajat voivat liittyä tällä nimellä. Jätä tyhjäksi, jos et halua aliverkkotunnusta.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Anna CPU väliltä 1–:max%.',
         'disk_range' => 'Anna levytila väliltä 1–:max GB.',
         'no_room' => 'Tällä nodella on jäljellä vain :left :resource (raja :limit, palvelimet käyttävät :used). Valitse vähemmän tai toinen node.',
+        'over_limit' => 'Root-ylläpitäjänä voit ylittää noden rajan, kuten Pelicanin omissa lomakkeissa. Varmista, että node kestää sen.',
     ],
     'draft' => [
         'restored' => 'Jatkat siitä, mihin jäit.',

@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Bu node\'daki tüm portlar kullanımda. Bir yöneticiden port eklemesini isteyin.',
         'no_port_short' => 'Bu node\'da boş port yok.',
         'node_denied' => 'Bu node\'da sunucu oluşturamazsınız.',
+        'node_free' => ':amounts boş',
+        'node_no_limits' => 'sınır yok',
         'port_taken' => 'Bu port az önce alındı. Sunucu adımına dönüp başka bir port seçin.',
         'subdomain' => 'Alt alan adı',
         'subdomain_help' => 'Oyuncular bu adla bağlanabilir. Alt alan adı istemiyorsanız boş bırakın.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => '1 ile %:max arasında CPU girin.',
         'disk_range' => '1 ile :max GB arasında disk girin.',
         'no_room' => 'Bu node\'da yalnızca :left :resource kaldı (sınır :limit, sunucular :used kullanıyor). Daha az ya da başka bir node seç.',
+        'over_limit' => 'Root yönetici olarak, Pelican\'ın kendi formlarında olduğu gibi node sınırını aşabilirsin. Node\'un kaldırabildiğinden emin ol.',
     ],
     'draft' => [
         'restored' => 'Kaldığınız yerden devam ediyorsunuz.',

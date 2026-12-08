@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Všetky porty na tomto node sú obsadené. Požiadaj administrátora o pridanie portu.',
         'no_port_short' => 'Na tomto node nie je žiadny voľný port.',
         'node_denied' => 'Na tomto node nemôžeš vytvárať servery.',
+        'node_free' => ':amounts voľné',
+        'node_no_limits' => 'bez limitov',
         'port_taken' => 'Tento port bol práve obsadený. Vráť sa ku kroku Server a vyber iný.',
         'subdomain' => 'Subdoména',
         'subdomain_help' => 'Hráči sa môžu pripojiť pomocou tohto názvu. Nechaj prázdne pre žiadnu subdoménu.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Zadaj CPU od 1 do :max%.',
         'disk_range' => 'Zadaj disk od 1 do :max GB.',
         'no_room' => 'Tento node má voľných len :left :resource (limit :limit, servery používajú :used). Vyber menej alebo iný node.',
+        'over_limit' => 'Ako root administrátor smieš prekročiť limit nodu, rovnako ako vo formulároch Pelicanu. Over, že to node zvládne.',
     ],
     'draft' => [
         'restored' => 'Pokračuješ tam, kde si skončil.',

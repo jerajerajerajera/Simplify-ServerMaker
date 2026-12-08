@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Tous les ports de ce node sont utilisés. Demandez à un administrateur d\'ajouter un port.',
         'no_port_short' => 'Il n\'y a aucun port libre sur ce node.',
         'node_denied' => 'Vous ne pouvez pas créer de serveurs sur ce node.',
+        'node_free' => ':amounts libres',
+        'node_no_limits' => 'aucune limite',
         'port_taken' => 'Ce port vient d\'être pris. Revenez à l\'étape Serveur et choisissez-en un autre.',
         'subdomain' => 'Sous-domaine',
         'subdomain_help' => 'Les joueurs peuvent se connecter avec ce nom. Laissez vide pour ne pas utiliser de sous-domaine.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Saisissez un CPU de 1 à :max%.',
         'disk_range' => 'Saisissez un disque de 1 à :max GB.',
         'no_room' => 'Ce nœud n\'a plus que :left de :resource disponible (limite :limit, utilisé par ses serveurs :used). Choisis moins, ou un autre nœud.',
+        'over_limit' => 'En tant qu\'administrateur root, tu peux dépasser la limite du nœud, comme dans les formulaires de Pelican. Vérifie que le nœud le supporte.',
     ],
     'draft' => [
         'restored' => 'Vous reprenez là où vous vous étiez arrêté.',

@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Semua port di node ini sedang dipakai. Minta administrator menambahkan port.',
         'no_port_short' => 'Tidak ada port kosong di node ini.',
         'node_denied' => 'Kamu tidak bisa membuat server di node ini.',
+        'node_free' => ':amounts kosong',
+        'node_no_limits' => 'tanpa batas',
         'port_taken' => 'Port ini baru saja dipakai. Kembali ke langkah Server dan pilih port lain.',
         'subdomain' => 'Subdomain',
         'subdomain_help' => 'Pemain bisa bergabung dengan nama ini. Biarkan kosong jika tidak ingin memakai subdomain.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Masukkan CPU dari 1 sampai :max%.',
         'disk_range' => 'Masukkan disk dari 1 sampai :max GB.',
         'no_room' => 'Node ini hanya punya sisa :left :resource (batas :limit, server memakai :used). Pilih lebih sedikit atau node lain.',
+        'over_limit' => 'Sebagai administrator root kamu boleh melewati batas node, seperti di formulir Pelican sendiri. Pastikan node sanggup.',
     ],
     'draft' => [
         'restored' => 'Kamu melanjutkan dari tempat terakhir.',

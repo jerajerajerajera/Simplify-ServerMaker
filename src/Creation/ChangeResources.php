@@ -32,7 +32,7 @@ final class ChangeResources
                     $server->refresh();
                     $node = Node::query()->whereKey($server->node_id)->lockForUpdate()->firstOrFail();
                     $more = fn (string $key) => max(0, $resources[$key] - (int) $server->{$key});
-                    NodeRoom::check($node, ['memory' => $more('memory'), 'cpu' => $more('cpu'), 'disk' => $more('disk')]);
+                    NodeRoom::check($node, ['memory' => $more('memory'), 'cpu' => $more('cpu'), 'disk' => $more('disk')], warn: true);
                     if ($checkAllowance) {
                         $checkAllowance();
                     }

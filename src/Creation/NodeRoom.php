@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simplify\ServerMaker\Creation;
 
 use App\Models\Node;
+use Filament\Notifications\Notification;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -45,20 +46,73 @@ final class NodeRoom
     }
 
     /**
-     * Throws a ValidationException on the field that does not fit on $node, saying how much is left.
+     * Throws a ValidationException on the field that does not fit on $node, saying how much is left. Root administrators
+     * may go over the node's limit, as in Pelican's own forms (Jeroen, 8-12): for them nothing is thrown, and with $warn
+     * they get the same message as a warning instead.
      *
      * @param  array<string, int>  $want  memory, cpu, disk to add (MB, %, MB)
+     * @return string|null the message a root administrator went over the limit with, else null
      */
-    public static function check(Node $node, array $want, string $prefix = 'data.'): void
+    public static function check(Node $node, array $want, bool $warn = false, string $prefix = 'data.'): ?string
+    {
+        $short = self::short(self::limits($node), self::used($node), $want);
+        if ($short === null) {
+            return null;
+        }
+        $message = self::message($short['field'], $short['left'], $short['limit'], $short['used']);
+        if (! self::mayGoOver()) {
+            throw ValidationException::withMessages([$prefix.$short['field'] => $message]);
+        }
+        if ($warn) {
+            Notification::make()->title($message)->body(__('simplify-servermaker::maker.resources.over_limit'))->warning()->send();
+        }
+
+        return $message;
+    }
+
+    /** Only root administrators, never someone making servers from an allowance or a role with create rights. */
+    public static function mayGoOver(): bool
+    {
+        return (bool) user()?->isRootAdmin();
+    }
+
+    /**
+     * "0.7 GB RAM · 0% CPU free" for the node choice, or "no limits" (SM-B17 follow-up).
+     */
+    public static function free(Node $node): string
+    {
+        $limits = self::limits($node);
+        $used = self::used($node);
+        $parts = [];
+        foreach (self::RESOURCES as $field => $column) {
+            $limit = (int) ($limits[$column] ?? 0);
+            $over = (int) ($limits[$column.'_overallocate'] ?? 0);
+            if ($limit > 0 && $over >= 0) {
+                $left = max(0, (int) floor($limit * (1 + $over / 100)) - $used[$column]);
+                $parts[] = self::amount($field, $left).' '.__('simplify-servermaker::maker.resources.'.$field);
+            }
+        }
+
+        return $parts === []
+            ? __('simplify-servermaker::maker.server.node_no_limits')
+            : __('simplify-servermaker::maker.server.node_free', ['amounts' => implode(' · ', $parts)]);
+    }
+
+    /** @return array<string, mixed> */
+    private static function limits(Node $node): array
+    {
+        return $node->only(['memory', 'memory_overallocate', 'cpu', 'cpu_overallocate', 'disk', 'disk_overallocate']);
+    }
+
+    /** @return array<string, int> what the node's servers have together, per column */
+    private static function used(Node $node): array
     {
         $used = [];
         foreach (self::RESOURCES as $column) {
             $used[$column] = (int) $node->servers()->sum($column);
         }
-        $short = self::short($node->only(['memory', 'memory_overallocate', 'cpu', 'cpu_overallocate', 'disk', 'disk_overallocate']), $used, $want);
-        if ($short !== null) {
-            throw ValidationException::withMessages([$prefix.$short['field'] => self::message($short['field'], $short['left'], $short['limit'], $short['used'])]);
-        }
+
+        return $used;
     }
 
     /**

@@ -129,6 +129,8 @@ return [
         'no_port_user' => 'Todos los puertos de este nodo están en uso. Pide a un administrador que añada un puerto.',
         'no_port_short' => 'No hay ningún puerto libre en este nodo.',
         'node_denied' => 'No puedes crear servidores en este nodo.',
+        'node_free' => ':amounts libres',
+        'node_no_limits' => 'sin límites',
         'port_taken' => 'Este puerto se acaba de ocupar. Vuelve al paso Servidor y elige otro.',
         'subdomain' => 'Subdominio',
         'subdomain_help' => 'Los jugadores pueden unirse con este nombre. Déjalo vacío para no usar subdominio.',
@@ -175,6 +177,7 @@ return [
         'cpu_range' => 'Introduce una CPU de 1 a :max%.',
         'disk_range' => 'Introduce un disco de 1 a :max GB.',
         'no_room' => 'Este nodo solo tiene :left de :resource libre (límite :limit, sus servidores usan :used). Elige menos u otro nodo.',
+        'over_limit' => 'Como administrador root puedes superar el límite del nodo, igual que en los formularios de Pelican. Comprueba que el nodo lo aguanta.',
     ],
     'draft' => [
         'restored' => 'Continúas donde lo dejaste.',
