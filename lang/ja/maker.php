@@ -174,7 +174,7 @@ return [
         'ram_range' => 'RAM は 1～:max GB で入力してください。',
         'cpu_range' => 'CPU は 1～:max% で入力してください。',
         'disk_range' => 'ディスクは 1～:max GB で入力してください。',
-        'no_room' => 'このノードの :resource は残り :left だけです。少なくするか、別のノードを選んでください。',
+        'no_room' => 'このノードの :resource は残り :left だけです（上限 :limit、サーバーの使用量 :used）。少なくするか、別のノードを選んでください。',
     ],
     'draft' => [
         'restored' => '前回の続きから再開します。',

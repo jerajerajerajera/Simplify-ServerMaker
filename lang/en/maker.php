@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Enter RAM from 1 to :max GB.',
         'cpu_range' => 'Enter CPU from 1 to :max%.',
         'disk_range' => 'Enter disk from 1 to :max GB.',
-        'no_room' => 'This node has only :left :resource left. Pick less, or another node.',
+        'no_room' => 'This node has only :left :resource left (its limit is :limit, its servers use :used). Pick less, or another node.',
     ],
     'draft' => [
         'restored' => 'You carry on where you left off.',

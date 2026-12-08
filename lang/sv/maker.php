@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Ange RAM från 1 till :max GB.',
         'cpu_range' => 'Ange CPU från 1 till :max%.',
         'disk_range' => 'Ange disk från 1 till :max GB.',
-        'no_room' => 'Den här noden har bara :left :resource kvar. Välj mindre eller en annan nod.',
+        'no_room' => 'Den här noden har bara :left :resource kvar (gräns :limit, servrarna använder :used). Välj mindre eller en annan nod.',
     ],
     'draft' => [
         'restored' => 'Du fortsätter där du slutade.',

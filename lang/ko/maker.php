@@ -174,7 +174,7 @@ return [
         'ram_range' => 'RAM을 1에서 :max GB 사이로 입력하세요.',
         'cpu_range' => 'CPU를 1에서 :max% 사이로 입력하세요.',
         'disk_range' => '디스크를 1에서 :max GB 사이로 입력하세요.',
-        'no_room' => '이 노드에는 :resource이(가) :left만 남아 있습니다. 더 적게 고르거나 다른 노드를 고르세요.',
+        'no_room' => '이 노드에는 :resource이(가) :left만 남아 있습니다(한도 :limit, 서버 사용량 :used). 더 적게 고르거나 다른 노드를 고르세요.',
     ],
     'draft' => [
         'restored' => '중단한 곳에서 이어서 진행합니다.',

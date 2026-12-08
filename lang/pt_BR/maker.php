@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Digite uma RAM de 1 a :max GB.',
         'cpu_range' => 'Digite uma CPU de 1 a :max%.',
         'disk_range' => 'Digite um disco de 1 a :max GB.',
-        'no_room' => 'Este nó só tem :left de :resource livre. Escolha menos ou outro nó.',
+        'no_room' => 'Este nó só tem :left de :resource livre (limite :limit, os servidores usam :used). Escolha menos ou outro nó.',
     ],
     'draft' => [
         'restored' => 'Você continua de onde parou.',

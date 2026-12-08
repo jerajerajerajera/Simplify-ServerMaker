@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Wpisz RAM od 1 do :max GB.',
         'cpu_range' => 'Wpisz CPU od 1 do :max%.',
         'disk_range' => 'Wpisz dysk od 1 do :max GB.',
-        'no_room' => 'Ten node ma wolne tylko :left :resource. Wybierz mniej albo inny node.',
+        'no_room' => 'Ten node ma wolne tylko :left :resource (limit :limit, serwery używają :used). Wybierz mniej albo inny node.',
     ],
     'draft' => [
         'restored' => 'Kontynuujesz od miejsca, w którym skończyłeś.',

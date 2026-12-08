@@ -18,12 +18,13 @@ final class NodeRoom
     public const RESOURCES = ['ram' => 'memory', 'cpu' => 'cpu', 'disk' => 'disk'];
 
     /**
-     * Pure: the first resource that does not fit, with what is left of it, or null when everything fits.
+     * Pure: the first resource that does not fit, with what is left of it, the node's limit (with overallocation) and
+     * what its servers use, or null when everything fits.
      *
      * @param  array<string, int|float|string|null>  $node  memory, memory_overallocate, cpu, cpu_overallocate, disk, disk_overallocate
      * @param  array<string, int|float|string|null>  $used  memory, cpu, disk the node's servers have together
      * @param  array<string, int>  $want  memory, cpu, disk to add (MB, %, MB)
-     * @return array{field: string, left: int}|null
+     * @return array{field: string, left: int, limit: int, used: int}|null
      */
     public static function short(array $node, array $used, array $want): ?array
     {
@@ -33,9 +34,10 @@ final class NodeRoom
             if ($limit <= 0 || $over < 0) {
                 continue;
             }
-            $left = (int) floor($limit * (1 + $over / 100) - (int) ($used[$column] ?? 0));
-            if ((int) ($want[$column] ?? 0) > $left) {
-                return ['field' => $field, 'left' => max(0, $left)];
+            $total = (int) floor($limit * (1 + $over / 100));
+            $inUse = (int) ($used[$column] ?? 0);
+            if ((int) ($want[$column] ?? 0) > $total - $inUse) {
+                return ['field' => $field, 'left' => max(0, $total - $inUse), 'limit' => $total, 'used' => $inUse];
             }
         }
 
@@ -55,18 +57,32 @@ final class NodeRoom
         }
         $short = self::short($node->only(['memory', 'memory_overallocate', 'cpu', 'cpu_overallocate', 'disk', 'disk_overallocate']), $used, $want);
         if ($short !== null) {
-            throw ValidationException::withMessages([$prefix.$short['field'] => self::message($short['field'], $short['left'])]);
+            throw ValidationException::withMessages([$prefix.$short['field'] => self::message($short['field'], $short['left'], $short['limit'], $short['used'])]);
         }
     }
 
-    /** "This node has 0.5 GB RAM left…", in the user's language. */
-    public static function message(string $field, int $left): string
+    /**
+     * "This node has only 512 MB RAM left (limit 2 GB, in use 1.5 GB)…", in the user's language. The limit is in it
+     * because Pelican does not check node limits when an admin makes a server, so a node limit set too low (a CPU
+     * limit typed as cores, a RAM limit typed in GB) only shows up here, on an empty node (SM-B17).
+     */
+    public static function message(string $field, int $left, int $limit, int $used): string
     {
-        $amount = $field === 'cpu' ? $left.'%' : rtrim(rtrim(number_format($left / 1024, 1, '.', ''), '0'), '.').' GB';
-
         return __('simplify-servermaker::maker.resources.no_room', [
-            'left' => $amount,
+            'left' => self::amount($field, $left),
             'resource' => __('simplify-servermaker::maker.resources.'.$field),
+            'limit' => self::amount($field, $limit),
+            'used' => self::amount($field, $used),
         ]);
+    }
+
+    /** CPU in %, RAM and disk in MB below 1 GB, else in GB with at most one decimal. */
+    public static function amount(string $field, int $value): string
+    {
+        if ($field === 'cpu') {
+            return $value.'%';
+        }
+
+        return $value < 1024 ? $value.' MB' : rtrim(rtrim(number_format($value / 1024, 1, '.', ''), '0'), '.').' GB';
     }
 }

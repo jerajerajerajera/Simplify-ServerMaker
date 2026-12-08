@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Anna RAM väliltä 1–:max GB.',
         'cpu_range' => 'Anna CPU väliltä 1–:max%.',
         'disk_range' => 'Anna levytila väliltä 1–:max GB.',
-        'no_room' => 'Tällä nodella on jäljellä vain :left :resource. Valitse vähemmän tai toinen node.',
+        'no_room' => 'Tällä nodella on jäljellä vain :left :resource (raja :limit, palvelimet käyttävät :used). Valitse vähemmän tai toinen node.',
     ],
     'draft' => [
         'restored' => 'Jatkat siitä, mihin jäit.',

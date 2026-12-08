@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Masukkan RAM dari 1 sampai :max GB.',
         'cpu_range' => 'Masukkan CPU dari 1 sampai :max%.',
         'disk_range' => 'Masukkan disk dari 1 sampai :max GB.',
-        'no_room' => 'Node ini hanya punya sisa :left :resource. Pilih lebih sedikit atau node lain.',
+        'no_room' => 'Node ini hanya punya sisa :left :resource (batas :limit, server memakai :used). Pilih lebih sedikit atau node lain.',
     ],
     'draft' => [
         'restored' => 'Kamu melanjutkan dari tempat terakhir.',

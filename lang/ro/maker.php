@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Introdu RAM între 1 și :max GB.',
         'cpu_range' => 'Introdu CPU între 1 și :max%.',
         'disk_range' => 'Introdu disc între 1 și :max GB.',
-        'no_room' => 'Acest nod mai are doar :left de :resource liber. Alege mai puțin sau alt nod.',
+        'no_room' => 'Acest nod mai are doar :left de :resource liber (limită :limit, serverele folosesc :used). Alege mai puțin sau alt nod.',
     ],
     'draft' => [
         'restored' => 'Continui de unde ai rămas.',

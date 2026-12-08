@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Indtast RAM fra 1 til :max GB.',
         'cpu_range' => 'Indtast CPU fra 1 til :max%.',
         'disk_range' => 'Indtast disk fra 1 til :max GB.',
-        'no_room' => 'Denne node har kun :left :resource tilbage. Vælg mindre eller en anden node.',
+        'no_room' => 'Denne node har kun :left :resource tilbage (grænse :limit, serverne bruger :used). Vælg mindre eller en anden node.',
     ],
     'draft' => [
         'restored' => 'Du fortsætter, hvor du slap.',
