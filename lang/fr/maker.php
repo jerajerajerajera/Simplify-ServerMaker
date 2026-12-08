@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Saisissez une RAM de 1 à :max GB.',
         'cpu_range' => 'Saisissez un CPU de 1 à :max%.',
         'disk_range' => 'Saisissez un disque de 1 à :max GB.',
-        'no_room' => 'Ce nœud n\'a plus que :left de :resource disponible. Choisis moins, ou un autre nœud.',
+        'no_room' => 'Ce nœud n\'a plus que :left de :resource disponible (limite :limit, utilisé par ses serveurs :used). Choisis moins, ou un autre nœud.',
     ],
     'draft' => [
         'restored' => 'Vous reprenez là où vous vous étiez arrêté.',

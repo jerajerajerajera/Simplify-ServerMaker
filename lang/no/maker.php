@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Skriv inn RAM fra 1 til :max GB.',
         'cpu_range' => 'Skriv inn CPU fra 1 til :max%.',
         'disk_range' => 'Skriv inn disk fra 1 til :max GB.',
-        'no_room' => 'Denne noden har bare :left :resource igjen. Velg mindre eller en annen node.',
+        'no_room' => 'Denne noden har bare :left :resource igjen (grense :limit, serverne bruker :used). Velg mindre eller en annen node.',
     ],
     'draft' => [
         'restored' => 'Du fortsetter der du slapp.',
