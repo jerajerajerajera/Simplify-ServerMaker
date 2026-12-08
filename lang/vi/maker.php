@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Nhập RAM từ 1 đến :max GB.',
         'cpu_range' => 'Nhập CPU từ 1 đến :max%.',
         'disk_range' => 'Nhập ổ đĩa từ 1 đến :max GB.',
-        'no_room' => 'Node này không đủ chỗ cho các tài nguyên này. Chọn ít hơn hoặc node khác.',
+        'no_room' => 'Node này chỉ còn :left :resource. Hãy chọn ít hơn hoặc node khác.',
     ],
     'draft' => [
         'restored' => 'Bạn tiếp tục từ chỗ đã dừng.',

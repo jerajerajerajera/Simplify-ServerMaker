@@ -174,7 +174,7 @@ return [
         'ram_range' => '請輸入 1 到 :max GB 的 RAM。',
         'cpu_range' => '請輸入 1 到 :max% 的 CPU。',
         'disk_range' => '請輸入 1 到 :max GB 的磁碟空間。',
-        'no_room' => '此節點沒有足夠空間分配這些資源。請減少用量或選擇其他節點。',
+        'no_room' => '此節點只剩 :left :resource。請選少一些，或換一個節點。',
     ],
     'draft' => [
         'restored' => '你將從上次中斷的地方繼續。',

@@ -174,7 +174,7 @@ return [
         'ram_range' => '1 ile :max GB arasında RAM girin.',
         'cpu_range' => '1 ile %:max arasında CPU girin.',
         'disk_range' => '1 ile :max GB arasında disk girin.',
-        'no_room' => 'Bu node\'da bu kaynaklar için yer yok. Daha azını veya başka bir node seçin.',
+        'no_room' => 'Bu node\'da yalnızca :left :resource kaldı. Daha az ya da başka bir node seç.',
     ],
     'draft' => [
         'restored' => 'Kaldığınız yerden devam ediyorsunuz.',

@@ -35,9 +35,11 @@ use Simplify\ServerMaker\Access;
 use Simplify\ServerMaker\CoreApi;
 use Simplify\ServerMaker\Creation\ApplyFirstSettings;
 use Simplify\ServerMaker\Creation\ApplySteamArt;
+use Simplify\ServerMaker\Creation\ChangeResources;
 use Simplify\ServerMaker\Creation\Creator;
 use Simplify\ServerMaker\Creation\ExtraPorts;
 use Simplify\ServerMaker\Creation\NewPorts;
+use Simplify\ServerMaker\Creation\NodeRoom;
 use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\Resources;
 use Simplify\ServerMaker\Filament\Admin\Pages\MakerSettings;
@@ -356,6 +358,40 @@ step('the first settings wait for the installation and Pelican\'s scheduler writ
     } finally {
         config(['queue.default' => $before]);
         WaitingSettings::query()->where('server_id', $server->id)->delete();
+        $server->delete();
+    }
+});
+
+step('a node without room says which resource is short and how much is left, at that field (SM-B16)', function () use ($admin, $node) {
+    $before = $node->only(['cpu', 'cpu_overallocate']);
+    $server = Server::factory()->create(['owner_id' => $admin->id, 'node_id' => $node->id, 'name' => 'smoke-node-room', 'cpu' => 100]);
+    try {
+        // Khion's panel: the node has a CPU limit and its servers use all of it.
+        $used = (int) Server::query()->where('node_id', $node->id)->sum('cpu');
+        $node->forceFill(['cpu' => $used, 'cpu_overallocate' => 0])->save();
+        try {
+            NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024]);
+            throw new LogicException('a full node took more CPU');
+        } catch (ValidationException $exception) {
+            $message = $exception->errors()['data.cpu'][0] ?? '';
+            if (! str_contains($message, '0% CPU')) {
+                throw new RuntimeException('the message does not name CPU and what is left: '.json_encode($exception->errors()));
+            }
+        }
+        // Changing resources on Performance: the same message, at CPU.
+        try {
+            ChangeResources::apply($server, ['memory' => (int) $server->memory, 'cpu' => 200, 'disk' => (int) $server->disk]);
+            throw new LogicException('Performance took more CPU than the node has');
+        } catch (ValidationException $exception) {
+            if (! array_key_exists('data.cpu', $exception->errors())) {
+                throw new RuntimeException('Performance names another field: '.json_encode($exception->errors()));
+            }
+        }
+        // Without a limit (0) there is always room, as in Pelican.
+        $node->forceFill(['cpu' => 0])->save();
+        NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024]);
+    } finally {
+        $node->forceFill($before)->save();
         $server->delete();
     }
 });

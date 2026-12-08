@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Gib RAM von 1 bis :max GB ein.',
         'cpu_range' => 'Gib CPU von 1 bis :max% ein.',
         'disk_range' => 'Gib Speicherplatz von 1 bis :max GB ein.',
-        'no_room' => 'Dieser Node hat keinen Platz für diese Ressourcen. Wähle weniger oder einen anderen Node.',
+        'no_room' => 'Dieser Node hat nur noch :left :resource frei. Wähle weniger oder einen anderen Node.',
     ],
     'draft' => [
         'restored' => 'Du machst dort weiter, wo du aufgehört hast.',

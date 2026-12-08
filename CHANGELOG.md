@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "This node has no room for these resources" now says which one is short and how much is left (for example "This node has only 0% CPU left"), already on the Resources step at that field, and on Performance too. Before, it came only at Create, on RAM, whatever was full. The check is unchanged: the node's limits under Nodes, with overallocation, as Pelican counts them.
+
 - A server whose EULA was ticked in the Server Maker no longer asks for it again at **First start**. The first settings (EULA, server.properties, icon) are now written as soon as Pelican hears that the installation finished, not only at the scheduler's next minute.
 
 ## 2.0.0-rc.3

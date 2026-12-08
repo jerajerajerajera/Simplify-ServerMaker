@@ -32,9 +32,7 @@ final class ChangeResources
                     $server->refresh();
                     $node = Node::query()->whereKey($server->node_id)->lockForUpdate()->firstOrFail();
                     $more = fn (string $key) => max(0, $resources[$key] - (int) $server->{$key});
-                    if (! $node->isViable($more('memory'), $more('disk'), $more('cpu'))) {
-                        throw ValidationException::withMessages(['data.ram' => __('simplify-servermaker::maker.resources.no_room')]);
-                    }
+                    NodeRoom::check($node, ['memory' => $more('memory'), 'cpu' => $more('cpu'), 'disk' => $more('disk')]);
                     if ($checkAllowance) {
                         $checkAllowance();
                     }

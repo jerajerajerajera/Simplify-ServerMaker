@@ -33,9 +33,7 @@ final class Creator
                     if (! $node || ! Ports::nodes()->whereKey($node->id)->exists()) {
                         self::fail('node_id', 'server.node_denied');
                     }
-                    if (! $node->isViable((int) $payload['memory'], (int) $payload['disk'], (int) $payload['cpu'])) {
-                        self::fail('ram', 'resources.no_room');
-                    }
+                    NodeRoom::check($node, ['memory' => (int) $payload['memory'], 'cpu' => (int) $payload['cpu'], 'disk' => (int) $payload['disk']]);
                     $allocation = Allocation::query()->whereKey($payload['allocation_id'])->lockForUpdate()->first();
                     if (! $allocation || $allocation->server_id !== null || (int) $allocation->node_id !== (int) $node->id) {
                         self::fail('allocation_id', 'server.port_taken');
