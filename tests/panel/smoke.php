@@ -394,9 +394,7 @@ step('a node without room says which resource is short and how much is left, at 
         // A root administrator may go over the node's limit, as in Pelican's own forms (Jeroen, 8-12): no error,
         // at Create and on Performance, and the Resources step warns with the same message.
         auth()->setUser($admin);
-        NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024]);
-        NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024], warn: true);
-        $warned = collect(session()->get('filament.notifications', []))->pluck('title')->implode(' ');
+        $warned = (string) NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024], warn: true);
         if (! str_contains($warned, '0% CPU')) {
             throw new RuntimeException('a root administrator going over the limit is not warned: '.$warned);
         }

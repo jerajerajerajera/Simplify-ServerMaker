@@ -51,12 +51,13 @@ final class NodeRoom
      * they get the same message as a warning instead.
      *
      * @param  array<string, int>  $want  memory, cpu, disk to add (MB, %, MB)
+     * @return string|null the message a root administrator went over the limit with, else null
      */
-    public static function check(Node $node, array $want, bool $warn = false, string $prefix = 'data.'): void
+    public static function check(Node $node, array $want, bool $warn = false, string $prefix = 'data.'): ?string
     {
         $short = self::short(self::limits($node), self::used($node), $want);
         if ($short === null) {
-            return;
+            return null;
         }
         $message = self::message($short['field'], $short['left'], $short['limit'], $short['used']);
         if (! self::mayGoOver()) {
@@ -65,6 +66,8 @@ final class NodeRoom
         if ($warn) {
             Notification::make()->title($message)->body(__('simplify-servermaker::maker.resources.over_limit'))->warning()->send();
         }
+
+        return $message;
     }
 
     /** Only root administrators, never someone making servers from an allowance or a role with create rights. */
