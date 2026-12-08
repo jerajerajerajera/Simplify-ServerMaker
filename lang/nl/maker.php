@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Vul RAM in van 1 tot :max GB.',
         'cpu_range' => 'Vul CPU in van 1 tot :max%.',
         'disk_range' => 'Vul schijfruimte in van 1 tot :max GB.',
-        'no_room' => 'Deze node heeft geen ruimte voor deze middelen. Kies minder of een andere node.',
+        'no_room' => 'Deze node heeft nog maar :left :resource over. Kies minder, of een andere node.',
     ],
     'draft' => [
         'restored' => 'Je gaat verder waar je gebleven was.',

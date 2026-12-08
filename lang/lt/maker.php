@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Įveskite RAM nuo 1 iki :max GB.',
         'cpu_range' => 'Įveskite CPU nuo 1 iki :max%.',
         'disk_range' => 'Įveskite diską nuo 1 iki :max GB.',
-        'no_room' => 'Šiame node nėra vietos šiems ištekliams. Pasirinkite mažiau arba kitą node.',
+        'no_room' => 'Šiame node liko tik :left :resource. Pasirink mažiau arba kitą node.',
     ],
     'draft' => [
         'restored' => 'Tęsiate nuo ten, kur baigėte.',

@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Zadej RAM od 1 do :max GB.',
         'cpu_range' => 'Zadej CPU od 1 do :max%.',
         'disk_range' => 'Zadej disk od 1 do :max GB.',
-        'no_room' => 'Tento node nemá pro tyto prostředky místo. Vyber méně nebo jiný node.',
+        'no_room' => 'Tento node má volných jen :left :resource. Vyber méně nebo jiný node.',
     ],
     'draft' => [
         'restored' => 'Pokračuješ tam, kde jsi skončil.',

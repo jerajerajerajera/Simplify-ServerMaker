@@ -174,7 +174,7 @@ return [
         'ram_range' => 'Adj meg RAM-ot 1 és :max GB között.',
         'cpu_range' => 'Adj meg CPU-t 1 és :max% között.',
         'disk_range' => 'Adj meg lemezt 1 és :max GB között.',
-        'no_room' => 'Ezen a node-on nincs hely ezekhez az erőforrásokhoz. Válassz kevesebbet vagy másik node-ot.',
+        'no_room' => 'Ezen a node-on már csak :left :resource szabad. Válassz kevesebbet vagy másik node-ot.',
     ],
     'draft' => [
         'restored' => 'Ott folytatod, ahol abbahagytad.',

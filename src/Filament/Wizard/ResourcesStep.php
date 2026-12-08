@@ -15,6 +15,8 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard\Step;
 use Simplify\ServerMaker\Access;
 use Simplify\ServerMaker\Creation\BackupSchedule;
+use Simplify\ServerMaker\Creation\NodeRoom;
+use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\Resources;
 use Simplify\ServerMaker\Creation\StartingResources;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
@@ -52,7 +54,11 @@ final class ResourcesStep
             ->label($t('steps.resources'))
             ->schema($fields)
             ->afterValidation(function () use ($page): void {
-                Resources::payload($page->data, Access::resourceLimits());
+                $resources = Resources::payload($page->data, Access::resourceLimits());
+                // Said here, at the field that does not fit, not only at Create on the next step (SM-B16).
+                if ($node = Ports::nodes()->find((int) ($page->data['node_id'] ?? 0))) {
+                    NodeRoom::check($node, $resources);
+                }
                 $page->stepDone(4);
             });
     }
