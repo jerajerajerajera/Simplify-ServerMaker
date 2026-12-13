@@ -17,8 +17,8 @@ check('step 1 offers every Minecraft type, Proxy too (SM-B22)', str_contains($pi
 check('step 2 asks only the software and version, not the type again (SM-B22)', ! str_contains($setup, 'wizard.types') && ! file_exists(__DIR__.'/../../resources/views/wizard/types.blade.php'));
 
 $server = $read('src/Filament/Wizard/ServerStep.php');
-$add = substr($server, (int) strpos($server, "Action::make('add_ports')"), 400);
-check('Add ports is a link with its words, not a loose + nor a bare Filament button (SM-B23)', str_contains($add, '->link()') && ! str_contains($add, '->button()'));
+$add = substr($server, (int) strpos($server, "Action::make('add_ports')"), 700);
+check('Add ports is a link with its words, not a loose + nor a bare Filament button (SM-B23)', str_contains($add, '->view(Action::LINK_VIEW)') && ! str_contains($add, '->button()'));
 
 $maker = $read('src/Filament/Admin/Pages/ServerMaker.php');
 $done = substr($maker, (int) strpos($maker, 'public function stepDone'), 300);
