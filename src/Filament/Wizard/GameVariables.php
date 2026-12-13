@@ -15,6 +15,7 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Illuminate\Validation\ValidationException;
+use Simplify\ServerMaker\Creation\RconPort;
 use Simplify\ServerMaker\Problems\ProblemLog;
 use Simplify\ServerMaker\Steam\SteamKeys;
 
@@ -46,6 +47,10 @@ final class GameVariables
         $main = [];
         $advanced = [];
         foreach (self::visible($egg, $admin) as $variable) {
+            // The Server Maker gives the RCON port a port of the server itself (SM-B21).
+            if (RconPort::is((string) $variable->env_variable)) {
+                continue;
+            }
             $field = self::field($variable);
             if (preg_match(self::ADVANCED, (string) $variable->env_variable)) {
                 $advanced[] = $field;

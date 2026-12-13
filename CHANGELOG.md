@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Games with an RCON port (such as Factorio and ARK) get a port of their own for RCON when the server is made, filled into the egg's RCON port setting. Before, Factorio stopped at its first start because the setting was empty, and ARK kept 37015, a port the server did not have. The setting no longer shows in the Server Maker, because it is filled in for you.
+
 ## 2.0.0-rc.5
 
 - The node messages now say *reserved*, not *use*: what a node's servers may use at most, which is what its limit counts, not what they use right now. A root administrator who goes over a node's limit gets a warning with what would then be reserved (for example "This node's servers would then have 101.7 GB RAM reserved, above its limit of 31.3 GB."), no longer the error text that others get.
