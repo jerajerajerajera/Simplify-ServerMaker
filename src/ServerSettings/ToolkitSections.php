@@ -7,6 +7,7 @@ namespace Simplify\ServerMaker\ServerSettings;
 use App\Models\Server;
 use Filament\Schemas\Components\Section;
 use Illuminate\Validation\ValidationException;
+use Simplify\ServerMaker\Toolkit;
 
 /**
  * Server software and Performance as sections of Simplify Toolkit's server settings, with the page's one Save, instead
@@ -16,12 +17,9 @@ final class ToolkitSections
 {
     public const KEY = 'simplify-servermaker';
 
-    /** Toolkit's tag for these sections; without Toolkit the Server Maker keeps its own pages. */
-    private const SECTIONS = 'Simplify\\Toolkit\\Services\\SettingsSections';
-
     public static function available(): bool
     {
-        return class_exists(self::SECTIONS);
+        return Toolkit::has(Toolkit::SETTINGS_SECTIONS);
     }
 
     public function serverSettingsKey(): string

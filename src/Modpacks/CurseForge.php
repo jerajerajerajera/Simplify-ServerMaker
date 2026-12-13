@@ -7,6 +7,7 @@ namespace Simplify\ServerMaker\Modpacks;
 use Simplify\ServerMaker\Access;
 use Simplify\ServerMaker\CoreApi;
 use Simplify\ServerMaker\Settings;
+use Simplify\ServerMaker\Toolkit;
 
 /**
  * CurseForge (api.curseforge.com): only with an API key. The key goes into the server as its variable API_KEY, where
@@ -14,7 +15,7 @@ use Simplify\ServerMaker\Settings;
  */
 final class CurseForge implements Source
 {
-    private const TOOLKIT_KEYS = 'Simplify\\Toolkit\\Services\\Keys';
+    private const TOOLKIT_KEYS = Toolkit::KEYS;
 
     private const API = 'https://api.curseforge.com/v1';
 
@@ -137,7 +138,7 @@ final class CurseForge implements Source
         if (! Access::admin($user)) {
             return $user !== null && self::hasOwnKeys() ? (string) $toolkit::get($toolkit::CURSEFORGE, $user) : '';
         }
-        $key = class_exists($toolkit) ? (string) $toolkit::curseForge($user) : '';
+        $key = Toolkit::has($toolkit) ? (string) $toolkit::curseForge($user) : '';
 
         return $key !== '' ? $key : (string) Settings::get('curseforge_key', '');
     }
@@ -145,7 +146,7 @@ final class CurseForge implements Source
     /** Whether people can save a CurseForge key of their own: only with Simplify Toolkit. */
     private static function hasOwnKeys(): bool
     {
-        return class_exists(self::TOOLKIT_KEYS) && method_exists(self::TOOLKIT_KEYS, 'get');
+        return Toolkit::has(self::TOOLKIT_KEYS) && method_exists(self::TOOLKIT_KEYS, 'get');
     }
 
     private function get(string $path, array $query = []): array

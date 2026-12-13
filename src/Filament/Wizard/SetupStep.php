@@ -26,7 +26,7 @@ use Simplify\ServerMaker\Games\Minecraft;
 use Simplify\ServerMaker\Games\MinecraftVersions;
 use Simplify\ServerMaker\Modpacks\CurseForge;
 use Simplify\ServerMaker\Modpacks\Sources;
-use Simplify\Toolkit\Filament\Components\MotdEditor;
+use Simplify\ServerMaker\Toolkit;
 
 /** Step 2: the software and version for Minecraft, or the game's own settings for every other game. */
 final class SetupStep
@@ -204,11 +204,12 @@ final class SetupStep
         return $livewire instanceof ServerMaker && $livewire->awaitsVersions();
     }
 
-    /** The Toolkit's MOTD maker (as on the server page) when it is installed, otherwise a plain text field. */
+    /** The Toolkit's MOTD maker (as on the server page) when it runs, otherwise a plain text field. */
     private static function motd(Closure $t): Field
     {
-        $field = class_exists(MotdEditor::class)
-            ? MotdEditor::make('motd')
+        $editor = Toolkit::MOTD_EDITOR;
+        $field = Toolkit::has($editor)
+            ? $editor::make('motd')
             : TextInput::make('motd')->maxLength(FirstSettings::MOTD_MAX);
 
         return $field

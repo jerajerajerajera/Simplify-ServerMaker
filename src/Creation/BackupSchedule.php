@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simplify\ServerMaker\Creation;
 
 use App\Models\Server;
+use Simplify\ServerMaker\Toolkit;
 use Throwable;
 
 /**
@@ -14,14 +15,14 @@ use Throwable;
  */
 final class BackupSchedule
 {
-    private const API = 'Simplify\\Toolkit\\Services\\AutomaticBackups';
+    private const API = Toolkit::AUTOMATIC_BACKUPS;
 
     public static function available(): bool
     {
         try {
             $api = self::API;
 
-            return class_exists($api) && (bool) $api::panel()->enabled;
+            return Toolkit::has($api) && (bool) $api::panel()->enabled;
         } catch (Throwable) {
             return false;
         }
