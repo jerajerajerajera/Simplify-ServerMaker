@@ -38,10 +38,7 @@ final class Creator
                     if (! $allocation || $allocation->server_id !== null || (int) $allocation->node_id !== (int) $node->id) {
                         self::fail('allocation_id', 'server.port_taken');
                     }
-                    if ($extraPorts > 0) {
-                        // Pelican gives these to the server together with the main port (allocation_additional).
-                        $payload['allocation_additional'] = self::extraPorts($allocation, $extraPorts);
-                    }
+                    $payload = self::withPorts($payload, $allocation, $extraPorts);
                     if ($checkAllowance) {
                         $checkAllowance();
                     }
@@ -58,14 +55,37 @@ final class Creator
     }
 
     /**
+     * The extra ports asked for, plus one of its own for each RCON port variable (SM-B21), filled into that variable.
+     * Pelican gives them to the server together with the main port (allocation_additional). Call within the lock and a
+     * transaction.
+     *
+     * @param  array<string, mixed>  $payload  from Payload::build()
+     * @return array<string, mixed>
+     */
+    public static function withPorts(array $payload, Allocation $main, int $extraPorts): array
+    {
+        $extraPorts = min(max(0, $extraPorts), ExtraPorts::MAX);
+        $environment = (array) ($payload['environment'] ?? []);
+        $rcon = count(RconPort::variables($environment));
+        if ($extraPorts + $rcon === 0) {
+            return $payload;
+        }
+        $ports = self::extraPorts($main, $extraPorts + $rcon);
+        $payload['allocation_additional'] = array_keys($ports);
+        $payload['environment'] = RconPort::fill($environment, array_slice(array_values($ports), $extraPorts));
+
+        return $payload;
+    }
+
+    /**
      * $count free ports of the node on the main port's address, right after it when they can be (ExtraPorts::pick).
      * Call within the lock and a transaction.
      *
-     * @return list<int> allocation ids
+     * @return array<int, int> allocation id => port, in the order picked
      */
     public static function extraPorts(Allocation $main, int $count): array
     {
-        $count = min(max(0, $count), ExtraPorts::MAX);
+        $count = max(0, $count);
         $free = Ports::free((int) $main->node_id)->where('ip', $main->ip)->whereKeyNot($main->id)
             ->lockForUpdate()->pluck('port', 'id')->all();
         $picked = ExtraPorts::pick((int) $main->port, $free, $count);
@@ -73,7 +93,12 @@ final class Creator
             self::fail('extra_ports', 'server.extra_ports_none');
         }
 
-        return $picked;
+        $ports = [];
+        foreach ($picked as $id) {
+            $ports[$id] = (int) $free[$id];
+        }
+
+        return $ports;
     }
 
     private static function fail(string $field, string $key): never

@@ -597,7 +597,7 @@ step('a game from the egg index is offered, checked and added on Next', function
     $egg->delete();
 });
 
-step('a draft is only saved with Save, and opened again on the next step (SM-B23)', function () use ($admin) {
+step('a draft is only saved with Save, and opened again on the next step (SM-B24)', function () use ($admin) {
     Draft::query()->where('user_id', $admin->id)->delete();
     $maker = Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)
         ->call('pickGame', 'minecraft', 'mods')
@@ -875,9 +875,17 @@ step('making a server: an admin adds ports to the node, and extra ports come rig
         }
         $main = $range()->where('port', 31000)->firstOrFail();
         $picked = DB::transaction(fn () => Creator::extraPorts($main, 2));
-        $ports = Allocation::withoutGlobalScopes()->whereKey($picked)->orderBy('port')->pluck('port')->map(fn ($port) => (int) $port)->all();
-        if ($ports !== [31001, 31002]) {
+        $ports = Allocation::withoutGlobalScopes()->whereKey(array_keys($picked))->orderBy('port')->pluck('port')->map(fn ($port) => (int) $port)->all();
+        if ($ports !== [31001, 31002] || array_values($picked) !== [31001, 31002]) {
             throw new RuntimeException('the extra ports are not the ones right after the main port: '.json_encode($ports));
+        }
+        // SM-B21: an RCON port (Factorio empty, ARK 37015) gets a port of its own after the ones asked for.
+        $withRcon = DB::transaction(fn () => Creator::withPorts(['environment' => ['SERVER_NAME' => 'x', 'RCON_PORT' => '37015']], $main, 1));
+        if (($withRcon['environment']['RCON_PORT'] ?? null) !== '31002' || count($withRcon['allocation_additional'] ?? []) !== 2) {
+            throw new RuntimeException('the RCON port is not a port of the server: '.json_encode($withRcon));
+        }
+        if (array_key_exists('allocation_additional', DB::transaction(fn () => Creator::withPorts(['environment' => ['SERVER_NAME' => 'x']], $main, 0)))) {
+            throw new RuntimeException('a server without RCON or extra ports got extra ports');
         }
         try {
             DB::transaction(fn () => Creator::extraPorts($main, 9));
