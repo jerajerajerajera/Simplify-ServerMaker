@@ -3,8 +3,9 @@
 @php
     $t = fn (string $key, array $replace = []) => __('simplify-servermaker::maker.' . $key, $replace);
     $data = $this->data;
-    // Proxy is not a game of its own: it is picked on the Minecraft step.
-    $front = array_values(array_diff($types, ['proxy']));
+    // Every Minecraft type is picked here, Proxy too: the Minecraft step only asks for the software and the version
+    // (stable check 13-12: the type was asked twice, and Proxy only on the second step).
+    $front = array_values($types);
 @endphp
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div class="smk-picker">

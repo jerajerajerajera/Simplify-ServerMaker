@@ -43,7 +43,9 @@
             },
             destroy() { clearInterval(this.timer); },
         }">
-        <form wire:submit="create">
+        {{-- Nothing is saved by itself (P-38): a change shows "Changes made", and Save keeps the answers as a draft
+             (saveDraft). Closing the popup or leaving with changes asks Save or Discard first. --}}
+        <form wire:submit="create" data-simplify-unsaved="data" data-simplify-save="saveDraft">
             {{ $this->form }}
         </form>
         {{-- One bar at the bottom: Back and Next (the wizard footer underneath), with the steps and the draft in between. --}}
@@ -70,18 +72,21 @@
             </nav>
             @if ($hasDraft)
                 <div class="smk-draft" role="group" aria-label="{{ $t('draft.label') }}">
-                    <span class="smk-draft-status" role="status">{{ $t('draft.saved') }}</span>
                     <x-tabler-device-floppy class="smk-draft-icon" aria-hidden="true" />
+                    <span class="smk-draft-status">{{ $t('draft.label') }}</span>
                     <button type="button" class="smk-discard" x-show="!confirming" x-on:click="confirming = true">
-                        <x-tabler-trash aria-hidden="true" /><span>{{ $t('draft.discard') }}</span>
+                        <x-tabler-trash aria-hidden="true" /><span>{{ $t('draft.delete') }}</span>
                     </button>
                     <span class="smk-discard-confirm" x-show="confirming" x-cloak>
                         <button type="button" title="{{ $t('draft.keep') }}" aria-label="{{ $t('draft.keep') }}" x-on:click="confirming = false"><x-tabler-x aria-hidden="true" /></button>
                         <button type="button" class="is-danger" title="{{ $t('draft.delete') }}" aria-label="{{ $t('draft.delete') }}"
+                            x-on:click="window.SimplifyUnsaved?.done?.(); window.dispatchEvent(new Event('simplify-unsaved-done'))"
                             wire:click="discardDraft" wire:loading.attr="disabled"><x-tabler-check aria-hidden="true" /></button>
                     </span>
                 </div>
             @endif
         </div>
     </div>
+    {{-- Without Simplify: the same "Changes made" bar and the question before leaving. --}}
+    @include('simplify-servermaker::partials.unsaved', ['watch' => 'data', 'save' => 'saveDraft'])
 </x-filament-panels::page>

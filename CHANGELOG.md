@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Games with an RCON port (such as Factorio and ARK) get a port of their own for RCON when the server is made, filled into the egg's RCON port setting. Before, Factorio stopped at its first start because the setting was empty, and ARK kept 37015, a port the server did not have. The setting no longer shows in the Server Maker, because it is filled in for you.
+- Changed: the Minecraft server type, Proxy included, is chosen once, on the first step. The Minecraft step only asks for the software and the version.
+- Changed: nothing is saved by itself any more. A change shows "Changes made", and Save keeps your answers as a draft. Closing Create server or leaving with unsaved answers asks Save or Discard first (with Simplify 2.0.0). The bar at the bottom says Draft with Delete draft.
+- Fixed: "Add ports" on the Server step showed as a loose + without words. It now has its words.
 
 ## 2.0.0-rc.5
 
