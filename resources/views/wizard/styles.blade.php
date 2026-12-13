@@ -8,6 +8,8 @@
         --smk-ink: var(--ps-ink, var(--gray-950));
         --smk-surface: var(--ps-surface, var(--color-white, #fff));
         --smk-raised: var(--ps-raised, var(--gray-100));
+        --smk-field: var(--ps-field, var(--smk-surface));
+        --smk-line-strong: var(--ps-line-strong, color-mix(in oklab, var(--smk-ink) 40%, transparent));
         --smk-accent: var(--ps-accent, var(--primary-600));
         --smk-on-accent: var(--ps-on-accent, #fff);
         --smk-danger: var(--ps-danger, var(--danger-600, #dc2626));
@@ -37,6 +39,10 @@
     .smk .smk-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .smk .smk-tile { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--smk-raised); color: var(--smk-muted); }
     .smk .smk-tile svg { width: 19px; height: 19px; }
+    /* SM-B18: Simplify styles a checkbox in its frame from --ps-* colours, but the Create server popup is a frame without
+       them (they are left empty there on purpose), so the EULA box had no edge and no fill until it was ticked. The
+       checkbox gets the Server Maker's colours, which fall back to Pelican's. */
+    .smk .fi-checkbox-input { --ps-field: var(--smk-field); --ps-line-strong: var(--smk-line-strong); --ps-accent: var(--smk-accent); --ps-on-accent: var(--smk-on-accent); }
 
     /* Filament's numbered step header makes way for the steps in the bar at the bottom. */
     .smk .fi-sc-wizard-header { display: none !important; }
