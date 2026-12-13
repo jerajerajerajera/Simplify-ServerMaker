@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The EULA box on the last step of Create server shows its edge again while it is not ticked. In the Create server popup with Simplify it had no edge and no fill, so only its text showed.
+
 ## 2.0.0-rc.4
 
 - The node choice on the Server step says what each node still has free (for example "node-1 · 0.7 GB RAM · 0% CPU free", or "no limits"): what its servers have not reserved yet of the node's limits under Nodes.
