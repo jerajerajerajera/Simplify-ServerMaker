@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Vul RAM in van 1 tot :max GB.',
         'cpu_range' => 'Vul CPU in van 1 tot :max%.',
         'disk_range' => 'Vul schijfruimte in van 1 tot :max GB.',
-        'no_room' => 'Deze node heeft nog maar :left :resource over (limiet :limit, de servers gebruiken :used). Kies minder, of een andere node.',
-        'over_limit' => 'Als root-beheerder mag je over de limiet van de node heen, net als in Pelicans eigen formulieren. Kijk of de node het aankan.',
+        'no_room' => 'Deze node heeft nog maar :left :resource over om te reserveren (limiet :limit, de servers hebben :used gereserveerd). Kies minder of een andere node.',
+        'over_reserved' => 'De servers op deze node hebben dan :total :resource gereserveerd, boven de limiet van :limit.',
+        'over_limit' => 'Gereserveerd is wat servers maximaal mogen gebruiken, niet wat ze nu gebruiken. Als root-beheerder kun je toch doorgaan, net als in Pelicans eigen formulieren.',
     ],
     'draft' => [
         'restored' => 'Je gaat verder waar je gebleven was.',

@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Enter RAM from 1 to :max GB.',
         'cpu_range' => 'Enter CPU from 1 to :max%.',
         'disk_range' => 'Enter disk from 1 to :max GB.',
-        'no_room' => 'This node has only :left :resource left (its limit is :limit, its servers use :used). Pick less, or another node.',
-        'over_limit' => 'As a root administrator you may go over the node\'s limit, as in Pelican\'s own forms. Check that the node can take it.',
+        'no_room' => 'This node has only :left :resource left to reserve (its limit is :limit, its servers have :used reserved). Pick less, or another node.',
+        'over_reserved' => 'This node\'s servers would then have :total :resource reserved, above its limit of :limit.',
+        'over_limit' => 'Reserved is what servers may use at most, not what they use now. As a root administrator you can still go ahead, as in Pelican\'s own forms.',
     ],
     'draft' => [
         'restored' => 'You carry on where you left off.',

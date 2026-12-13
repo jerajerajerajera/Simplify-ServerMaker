@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Adj meg RAM-ot 1 és :max GB között.',
         'cpu_range' => 'Adj meg CPU-t 1 és :max% között.',
         'disk_range' => 'Adj meg lemezt 1 és :max GB között.',
-        'no_room' => 'Ezen a node-on már csak :left :resource szabad (korlát :limit, a szerverek használata :used). Válassz kevesebbet vagy másik node-ot.',
-        'over_limit' => 'Root adminisztrátorként túllépheted a node korlátját, ahogy a Pelican saját űrlapjain is. Ellenőrizd, hogy a node bírja-e.',
+        'no_room' => 'Ezen a node-on már csak :left :resource foglalható (korlát :limit, a szerverei :used mennyiséget foglaltak). Válassz kevesebbet vagy másik node-ot.',
+        'over_reserved' => 'A node szerverei ekkor :total :resource mennyiséget foglalnának, a :limit korlát felett.',
+        'over_limit' => 'A foglalt az, amennyit a szerverek legfeljebb használhatnak, nem az, amennyit most használnak. Root adminisztrátorként mégis folytathatod, ahogy a Pelican saját űrlapjain is.',
     ],
     'draft' => [
         'restored' => 'Ott folytatod, ahol abbahagytad.',

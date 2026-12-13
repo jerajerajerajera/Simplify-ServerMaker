@@ -395,7 +395,7 @@ step('a node without room says which resource is short and how much is left, at 
         // at Create and on Performance, and the Resources step warns with the same message.
         auth()->setUser($admin);
         $warned = (string) NodeRoom::check($node->fresh(), ['memory' => 1024, 'cpu' => 100, 'disk' => 1024], warn: true);
-        if (! str_contains($warned, '0% CPU')) {
+        if (! str_contains($warned, 'CPU reserved') || ! str_contains($warned, $used.'%')) {
             throw new RuntimeException('a root administrator going over the limit is not warned: '.$warned);
         }
         ChangeResources::apply($server, ['memory' => (int) $server->memory, 'cpu' => 200, 'disk' => (int) $server->disk]);

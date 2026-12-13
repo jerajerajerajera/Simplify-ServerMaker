@@ -48,7 +48,7 @@ final class NodeRoom
     /**
      * Throws a ValidationException on the field that does not fit on $node, saying how much is left. Root administrators
      * may go over the node's limit, as in Pelican's own forms (Jeroen, 8-12): for them nothing is thrown, and with $warn
-     * they get the same message as a warning instead.
+     * they get a warning that says what would then be reserved, not an error (SM-B20).
      *
      * @param  array<string, int>  $want  memory, cpu, disk to add (MB, %, MB)
      * @return string|null the message a root administrator went over the limit with, else null
@@ -59,10 +59,10 @@ final class NodeRoom
         if ($short === null) {
             return null;
         }
-        $message = self::message($short['field'], $short['left'], $short['limit'], $short['used']);
         if (! self::mayGoOver()) {
-            throw ValidationException::withMessages([$prefix.$short['field'] => $message]);
+            throw ValidationException::withMessages([$prefix.$short['field'] => self::message($short['field'], $short['left'], $short['limit'], $short['used'])]);
         }
+        $message = self::warning($short['field'], $short['used'] + (int) ($want[self::RESOURCES[$short['field']]] ?? 0), $short['limit']);
         if ($warn) {
             Notification::make()->title($message)->body(__('simplify-servermaker::maker.resources.over_limit'))->warning()->send();
         }
@@ -116,7 +116,8 @@ final class NodeRoom
     }
 
     /**
-     * "This node has only 512 MB RAM left (limit 2 GB, in use 1.5 GB)…", in the user's language. The limit is in it
+     * "This node has only 512 MB RAM left to reserve (its limit is 2 GB, its servers have 1.5 GB reserved)…", in the
+     * user's language. The limit is in it
      * because Pelican does not check node limits when an admin makes a server, so a node limit set too low (a CPU
      * limit typed as cores, a RAM limit typed in GB) only shows up here, on an empty node (SM-B17).
      */
@@ -127,6 +128,19 @@ final class NodeRoom
             'resource' => __('simplify-servermaker::maker.resources.'.$field),
             'limit' => self::amount($field, $limit),
             'used' => self::amount($field, $used),
+        ]);
+    }
+
+    /**
+     * The warning for a root administrator who goes over the limit: "This node's servers would then have 101.7 GB RAM
+     * reserved, above its limit of 31.3 GB." Reserved, not used: what the servers may use at most (SM-B20).
+     */
+    public static function warning(string $field, int $total, int $limit): string
+    {
+        return __('simplify-servermaker::maker.resources.over_reserved', [
+            'total' => self::amount($field, $total),
+            'resource' => __('simplify-servermaker::maker.resources.'.$field),
+            'limit' => self::amount($field, $limit),
         ]);
     }
 

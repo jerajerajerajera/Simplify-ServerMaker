@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Nhập RAM từ 1 đến :max GB.',
         'cpu_range' => 'Nhập CPU từ 1 đến :max%.',
         'disk_range' => 'Nhập ổ đĩa từ 1 đến :max GB.',
-        'no_room' => 'Node này chỉ còn :left :resource (giới hạn :limit, các máy chủ đang dùng :used). Hãy chọn ít hơn hoặc node khác.',
-        'over_limit' => 'Là quản trị viên root, bạn có thể vượt giới hạn của node, giống như trong các biểu mẫu của Pelican. Hãy kiểm tra node có chịu được không.',
+        'no_room' => 'Node này chỉ còn :left :resource để đặt trước (giới hạn :limit, các máy chủ đã đặt trước :used). Hãy chọn ít hơn hoặc node khác.',
+        'over_reserved' => 'Khi đó các máy chủ trên node này sẽ đặt trước :total :resource, vượt giới hạn :limit.',
+        'over_limit' => 'Đặt trước là mức tối đa máy chủ được dùng, không phải mức đang dùng. Là quản trị viên root, bạn vẫn có thể tiếp tục, như trong các biểu mẫu của chính Pelican.',
     ],
     'draft' => [
         'restored' => 'Bạn tiếp tục từ chỗ đã dừng.',

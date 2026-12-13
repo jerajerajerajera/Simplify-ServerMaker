@@ -176,8 +176,9 @@ return [
         'ram_range' => 'RAM을 1에서 :max GB 사이로 입력하세요.',
         'cpu_range' => 'CPU를 1에서 :max% 사이로 입력하세요.',
         'disk_range' => '디스크를 1에서 :max GB 사이로 입력하세요.',
-        'no_room' => '이 노드에는 :resource이(가) :left만 남아 있습니다(한도 :limit, 서버 사용량 :used). 더 적게 고르거나 다른 노드를 고르세요.',
-        'over_limit' => '루트 관리자는 Pelican 자체 양식처럼 노드 한도를 넘을 수 있습니다. 노드가 감당할 수 있는지 확인하세요.',
+        'no_room' => '이 노드에서 예약할 수 있는 :resource가 :left만 남았습니다(한도 :limit, 서버 예약 :used). 더 적게 고르거나 다른 노드를 고르세요.',
+        'over_reserved' => '그러면 이 노드 서버의 :resource 예약이 :total이 되어 한도 :limit를 넘습니다.',
+        'over_limit' => '예약은 서버가 최대로 쓸 수 있는 양이지 지금 쓰는 양이 아닙니다. root 관리자는 Pelican 자체 양식처럼 그래도 계속할 수 있습니다.',
     ],
     'draft' => [
         'restored' => '중단한 곳에서 이어서 진행합니다.',

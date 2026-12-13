@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Zadaj RAM od 1 do :max GB.',
         'cpu_range' => 'Zadaj CPU od 1 do :max%.',
         'disk_range' => 'Zadaj disk od 1 do :max GB.',
-        'no_room' => 'Tento node má voľných len :left :resource (limit :limit, servery používajú :used). Vyber menej alebo iný node.',
-        'over_limit' => 'Ako root administrátor smieš prekročiť limit nodu, rovnako ako vo formulároch Pelicanu. Over, že to node zvládne.',
+        'no_room' => 'Tento node má na rezerváciu už len :left :resource (limit :limit, jeho servery majú rezervované :used). Vyber menej alebo iný node.',
+        'over_reserved' => 'Servery na tomto node by potom mali rezervované :total :resource, nad jeho limitom :limit.',
+        'over_limit' => 'Rezervované je to, čo servery smú použiť najviac, nie to, čo používajú teraz. Ako root administrátor môžeš aj tak pokračovať, rovnako ako vo formulároch Pelicanu.',
     ],
     'draft' => [
         'restored' => 'Pokračuješ tam, kde si skončil.',

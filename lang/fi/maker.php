@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Anna RAM väliltä 1–:max GB.',
         'cpu_range' => 'Anna CPU väliltä 1–:max%.',
         'disk_range' => 'Anna levytila väliltä 1–:max GB.',
-        'no_room' => 'Tällä nodella on jäljellä vain :left :resource (raja :limit, palvelimet käyttävät :used). Valitse vähemmän tai toinen node.',
-        'over_limit' => 'Root-ylläpitäjänä voit ylittää noden rajan, kuten Pelicanin omissa lomakkeissa. Varmista, että node kestää sen.',
+        'no_room' => 'Tällä nodella on varattavana enää :left :resource (raja :limit, sen palvelimilla on varattuna :used). Valitse vähemmän tai toinen node.',
+        'over_reserved' => 'Tämän noden palvelimilla olisi silloin varattuna :total :resource, yli sen rajan :limit.',
+        'over_limit' => 'Varattu on se, mitä palvelimet saavat enintään käyttää, ei se mitä ne käyttävät nyt. Root-ylläpitäjänä voit silti jatkaa, kuten Pelicanin omissa lomakkeissa.',
     ],
     'draft' => [
         'restored' => 'Jatkat siitä, mihin jäit.',

@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Wpisz RAM od 1 do :max GB.',
         'cpu_range' => 'Wpisz CPU od 1 do :max%.',
         'disk_range' => 'Wpisz dysk od 1 do :max GB.',
-        'no_room' => 'Ten node ma wolne tylko :left :resource (limit :limit, serwery używają :used). Wybierz mniej albo inny node.',
-        'over_limit' => 'Jako administrator root możesz przekroczyć limit node\'a, tak jak w formularzach Pelicana. Sprawdź, czy node to wytrzyma.',
+        'no_room' => 'Ten węzeł ma do zarezerwowania już tylko :left :resource (limit :limit, jego serwery mają zarezerwowane :used). Wybierz mniej albo inny węzeł.',
+        'over_reserved' => 'Serwery na tym węźle miałyby wtedy zarezerwowane :total :resource, ponad jego limit :limit.',
+        'over_limit' => 'Zarezerwowane to tyle, ile serwery mogą użyć najwyżej, a nie ile używają teraz. Jako administrator root możesz mimo to kontynuować, jak w formularzach samego Pelicana.',
     ],
     'draft' => [
         'restored' => 'Kontynuujesz od miejsca, w którym skończyłeś.',

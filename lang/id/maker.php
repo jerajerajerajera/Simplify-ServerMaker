@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Masukkan RAM dari 1 sampai :max GB.',
         'cpu_range' => 'Masukkan CPU dari 1 sampai :max%.',
         'disk_range' => 'Masukkan disk dari 1 sampai :max GB.',
-        'no_room' => 'Node ini hanya punya sisa :left :resource (batas :limit, server memakai :used). Pilih lebih sedikit atau node lain.',
-        'over_limit' => 'Sebagai administrator root kamu boleh melewati batas node, seperti di formulir Pelican sendiri. Pastikan node sanggup.',
+        'no_room' => 'Node ini hanya punya sisa :left :resource untuk dipesan (batas :limit, servernya sudah memesan :used). Pilih lebih sedikit atau node lain.',
+        'over_reserved' => 'Server di node ini lalu akan memesan :total :resource, di atas batasnya :limit.',
+        'over_limit' => 'Dipesan adalah batas maksimal yang boleh dipakai server, bukan yang dipakai sekarang. Sebagai administrator root kamu tetap bisa lanjut, seperti di formulir Pelican sendiri.',
     ],
     'draft' => [
         'restored' => 'Kamu melanjutkan dari tempat terakhir.',
