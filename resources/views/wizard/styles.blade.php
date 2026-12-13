@@ -200,7 +200,9 @@
     .smk .smk-steps.is-compact .smk-step:not(.is-current) { padding: 0 4px; }
     .smk .smk-steps.is-compact .smk-step:not(.is-current) b { display: none; }
     .smk .smk-steps-phone, .smk .smk-steps-menu { display: none; }
-    .smk .smk-draft { flex: none; gap: 2px; padding: 0 3px 0 12px; }
+    .smk .smk-draft { flex: none; gap: 2px; padding: 0 3px 0 6px; }
+    /* "Changes made" (Simplify's bar, or this add-on's own without Simplify) floats above the bar with Back and Next. */
+    body:has(.smk) :is(.s-unsaved, .s-addon-unsaved) { bottom: calc(var(--smk-bar, 64px) + 12px); }
     .smk .smk-draft-status { margin-inline-end: 2px; font-size: 13px; font-weight: 600; white-space: nowrap; }
     .smk .smk-draft-icon { width: 20px; height: 20px; margin: 0 6px; color: var(--smk-muted); }
     .smk .smk-discard, .smk .smk-discard-confirm button { display: inline-flex; align-items: center; gap: 6px; height: var(--smk-inner); padding: 0 10px; border-radius: calc(var(--smk-radius) - 3px); color: var(--smk-ink); font-size: 13px; font-weight: 600; }

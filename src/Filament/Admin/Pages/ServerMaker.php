@@ -84,8 +84,12 @@ class ServerMaker extends Page implements HasForms
     /** Review: the advanced settings are open (Edit settings), as in 0.7.0. */
     public bool $editingAdvanced = false;
 
-    /** Whether there is a saved draft, shown in the bar at the bottom with Discard. */
+    /** Whether there is a saved draft, shown in the bar at the bottom with Delete draft. */
     public bool $hasDraft = false;
+
+    /** The step a saved draft opens on: the one after the last finished step. */
+    #[Locked]
+    public int $draftStep = 1;
 
     public static function getNavigationLabel(): string
     {
@@ -159,7 +163,7 @@ class ServerMaker extends Page implements HasForms
         if ($draft) {
             try {
                 $fresh = array_replace($fresh, Resources::fromDraft($draft->data));
-                $this->step = max(1, min(5, $draft->step));
+                $this->step = $this->draftStep = max(1, min(5, $draft->step));
                 $this->restored = true;
                 $this->hasDraft = true;
                 Notification::make()->title(__('simplify-servermaker::maker.draft.restored'))->info()->send();
@@ -192,7 +196,6 @@ class ServerMaker extends Page implements HasForms
         ];
     }
 
-    /** Saves the answers so far after each step, so a closed tab or a lost connection costs nothing. */
     /** Leaving the game step: a game from the egg index gets its egg first (downloaded, checked, imported). */
     public function gameDone(): void
     {
@@ -208,14 +211,27 @@ class ServerMaker extends Page implements HasForms
         $this->stepDone(1);
     }
 
+    /** A finished step: a draft saved from here opens on the next one. Nothing is saved by itself (P-38). */
     public function stepDone(int $step): void
+    {
+        abort_unless(static::canAccess(), 403);
+        $this->draftStep = max($this->draftStep, min(5, $step + 1));
+    }
+
+    /**
+     * Save for unsaved changes ("Changes made", and Save in the question when you close or leave): the answers so far
+     * as a draft, which opens on the step after the last finished one. Before, every step saved a draft by itself
+     * ("Draft saved"; stable check 13-12).
+     */
+    public function saveDraft(): void
     {
         abort_unless(static::canAccess(), 403);
         Draft::query()->updateOrCreate(
             ['user_id' => (int) user()->id],
-            ['data' => [...Draft::clean($this->data ?? []), 'eula' => false, Resources::DRAFT_GB => true], 'step' => min(5, $step + 1)],
+            ['data' => [...Draft::clean($this->data ?? []), 'eula' => false, Resources::DRAFT_GB => true], 'step' => $this->draftStep],
         );
         $this->hasDraft = true;
+        Notification::make()->title(__('simplify-servermaker::maker.draft.saved'))->success()->send();
     }
 
     public function toggleAdvanced(): void
@@ -532,7 +548,8 @@ class ServerMaker extends Page implements HasForms
             ->success()
             ->send();
         // Opened from Simplify, the Server Maker runs in its frame: the new server opens as the whole page, not inside it.
-        $this->js('(u => { const top = window.frameElement?.dataset.psFrame !== undefined ? window.top : window; top.location.href = u; })('
+        // The answers are used, so leaving asks nothing (done()); an older Simplify without done() forgets the form.
+        $this->js('(u => { const unsaved = window.SimplifyUnsaved; if (unsaved?.done) unsaved.done(); else if (unsaved) document.querySelectorAll("[data-simplify-unsaved]").forEach((el) => el.remove()); window.dispatchEvent(new Event("simplify-unsaved-done")); const top = window.frameElement?.dataset.psFrame !== undefined ? window.top : window; top.location.href = u; })('
             .json_encode(Console::getUrl(panel: 'server', tenant: $server), JSON_UNESCAPED_SLASHES).')');
     }
 }

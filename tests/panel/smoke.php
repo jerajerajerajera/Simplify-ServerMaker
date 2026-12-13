@@ -597,12 +597,17 @@ step('a game from the egg index is offered, checked and added on Next', function
     $egg->delete();
 });
 
-step('a draft is saved after a step and opened again', function () use ($admin) {
+step('a draft is only saved with Save, and opened again on the next step (SM-B23)', function () use ($admin) {
     Draft::query()->where('user_id', $admin->id)->delete();
-    Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)
+    $maker = Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)
         ->call('pickGame', 'minecraft', 'mods')
         ->set('data.name', 'smoke-draft')
         ->call('stepDone', 1);
+    // Stable check 13-12: every step saved a draft by itself ("Draft saved"); now only Save does (P-38).
+    if (Draft::for($admin->id)) {
+        throw new RuntimeException('a finished step saved a draft by itself');
+    }
+    $maker->call('saveDraft')->assertSet('hasDraft', true);
     $draft = Draft::for($admin->id);
     if (! $draft || $draft->step !== 2 || ($draft->data['type'] ?? null) !== 'mods') {
         throw new RuntimeException('no draft: '.json_encode($draft?->toArray()));
@@ -615,7 +620,8 @@ step('a draft is saved after a step and opened again', function () use ($admin) 
         // The 0.7.0 bar at the bottom: the steps (Minecraft as step 2) and the draft with Discard.
         ->assertSee('smk-navbar', false)
         ->assertSeeInOrder(['Game', 'Minecraft', 'Server', 'Resources', 'Review'])
-        ->assertSee('Draft saved')
+        ->assertDontSee('Draft saved')
+        ->assertSeeHtml('data-simplify-save="saveDraft"')
         ->call('discardDraft')
         ->assertRedirect();
     if (Draft::for($admin->id)) {
@@ -633,7 +639,7 @@ step('an own amount of disk is typed in GB, like RAM, also in a draft from befor
     if (Resources::payload($test->get('data'))['disk'] !== 30 * 1024) {
         throw new RuntimeException('30 in the field is not 30 GB');
     }
-    $test->call('stepDone', 4);
+    $test->call('stepDone', 4)->call('saveDraft');
     Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)->assertSet('data.disk', 'custom')->assertSet('data.disk_custom', 30);
     // Until 2.0.0-beta.10 the field was in MB: such a draft opens with the same amount, in GB.
     $draft = Draft::for($admin->id);

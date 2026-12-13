@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Changed: the Minecraft server type, Proxy included, is chosen once, on the first step. The Minecraft step only asks for the software and the version.
+- Changed: nothing is saved by itself any more. A change shows "Changes made", and Save keeps your answers as a draft. Closing Create server or leaving with unsaved answers asks Save or Discard first (with Simplify 2.0.0). The bar at the bottom says Draft with Delete draft.
+- Fixed: "Add ports" on the Server step showed as a loose + without words. It now has its words.
+
 ## 2.0.0-rc.5
 
 - The node messages now say *reserved*, not *use*: what a node's servers may use at most, which is what its limit counts, not what they use right now. A root administrator who goes over a node's limit gets a warning with what would then be reserved (for example "This node's servers would then have 101.7 GB RAM reserved, above its limit of 31.3 GB."), no longer the error text that others get.
