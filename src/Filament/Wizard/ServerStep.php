@@ -151,8 +151,8 @@ final class ServerStep
             ->icon('tabler-plus')
             ->color('gray')
             // With its words, also with Pelican's icon-button style: a loose + between Port and Extra ports said
-            // nothing (stable check 13-12, SM-B23).
-            ->button()
+            // nothing (stable check 13-12, SM-B23). A link, not a Filament button: the frame has no bare .fi-btn.
+            ->link()
             ->authorize(fn () => self::canAddPorts())
             ->modalHeading(fn (Get $get) => $t('server.add_ports_to', ['node' => (string) Ports::nodes()->find((int) $get('node_id'))?->name]))
             ->modalSubmitActionLabel($t('server.add'))
