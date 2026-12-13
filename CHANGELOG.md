@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- With Simplify Toolkit installed but disabled, Create server no longer fails with "No hint path defined for [simplify-toolkit]". The Server Maker now uses Toolkit (its MOTD maker, CurseForge key, automatic backups, server settings sections) only while Toolkit runs; otherwise it uses its own, as without Toolkit.
 - The EULA box on the last step of Create server shows its edge again while it is not ticked. In the Create server popup with Simplify it had no edge and no fill, so only its text showed.
 
 ## 2.0.0-rc.4
