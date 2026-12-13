@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Simplify\ServerMaker;
 
+use Illuminate\View\FileViewFinder;
 use Throwable;
 
 /**
@@ -34,7 +35,10 @@ final class Toolkit
             return false;
         }
         try {
-            $hints ??= app('view')->getFinder()->getHints();
+            if ($hints === null) {
+                $finder = app('view')->getFinder();
+                $hints = $finder instanceof FileViewFinder ? $finder->getHints() : [];
+            }
         } catch (Throwable) {
             return false;
         }
