@@ -176,8 +176,9 @@ return [
         'ram_range' => 'RAM は 1～:max GB で入力してください。',
         'cpu_range' => 'CPU は 1～:max% で入力してください。',
         'disk_range' => 'ディスクは 1～:max GB で入力してください。',
-        'no_room' => 'このノードの :resource は残り :left だけです（上限 :limit、サーバーの使用量 :used）。少なくするか、別のノードを選んでください。',
-        'over_limit' => 'ルート管理者は、Pelican 自身のフォームと同じく、ノードの上限を超えられます。ノードが耐えられるか確認してください。',
+        'no_room' => 'このノードで予約できる:resourceは残り:leftだけです（上限:limit、サーバーの予約済み:used）。少なくするか、別のノードを選んでください。',
+        'over_reserved' => 'このノードのサーバーの予約が:resource :totalになり、上限:limitを超えます。',
+        'over_limit' => '予約済みとはサーバーが使える上限で、今の使用量ではありません。rootの管理者は、Pelican本体のフォームと同じく、そのまま続行できます。',
     ],
     'draft' => [
         'restored' => '前回の続きから再開します。',

@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Įveskite RAM nuo 1 iki :max GB.',
         'cpu_range' => 'Įveskite CPU nuo 1 iki :max%.',
         'disk_range' => 'Įveskite diską nuo 1 iki :max GB.',
-        'no_room' => 'Šiame node liko tik :left :resource (riba :limit, serveriai naudoja :used). Pasirink mažiau arba kitą node.',
-        'over_limit' => 'Kaip root administratorius gali viršyti node ribą, kaip ir paties Pelican formose. Patikrink, ar node tai atlaikys.',
+        'no_room' => 'Šiame mazge rezervuoti liko tik :left :resource (riba :limit, jo serveriai rezervavo :used). Pasirink mažiau arba kitą mazgą.',
+        'over_reserved' => 'Šio mazgo serveriai tada būtų rezervavę :total :resource, daugiau nei jo riba :limit.',
+        'over_limit' => 'Rezervuota yra tiek, kiek serveriai daugiausia gali naudoti, o ne kiek naudoja dabar. Kaip root administratorius vis tiek gali tęsti, kaip ir paties Pelican formose.',
     ],
     'draft' => [
         'restored' => 'Tęsiate nuo ten, kur baigėte.',

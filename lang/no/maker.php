@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Skriv inn RAM fra 1 til :max GB.',
         'cpu_range' => 'Skriv inn CPU fra 1 til :max%.',
         'disk_range' => 'Skriv inn disk fra 1 til :max GB.',
-        'no_room' => 'Denne noden har bare :left :resource igjen (grense :limit, serverne bruker :used). Velg mindre eller en annen node.',
-        'over_limit' => 'Som root-administrator kan du gå over nodens grense, som i Pelicans egne skjemaer. Sjekk at noden tåler det.',
+        'no_room' => 'Denne noden har bare :left :resource igjen å reservere (grense :limit, serverne har :used reservert). Velg mindre eller en annen node.',
+        'over_reserved' => 'Serverne på denne noden ville da ha :total :resource reservert, over grensen på :limit.',
+        'over_limit' => 'Reservert er det serverne høyst får bruke, ikke det de bruker nå. Som root-administrator kan du likevel fortsette, som i Pelicans egne skjemaer.',
     ],
     'draft' => [
         'restored' => 'Du fortsetter der du slapp.',

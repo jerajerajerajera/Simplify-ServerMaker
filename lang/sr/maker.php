@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Унесите RAM од 1 до :max GB.',
         'cpu_range' => 'Унесите CPU од 1 до :max%.',
         'disk_range' => 'Унесите диск од 1 до :max GB.',
-        'no_room' => 'Овај нод има још само :left :resource (ограничење :limit, сервери користе :used). Изабери мање или други нод.',
-        'over_limit' => 'Као root администратор смеш да пређеш ограничење нода, као и у Pelican-овим формуларима. Провери да ли нод то може да поднесе.',
+        'no_room' => 'Ovaj čvor ima još samo :left :resource za rezervaciju (limit :limit, njegovi serveri su rezervisali :used). Izaberi manje ili drugi čvor.',
+        'over_reserved' => 'Serveri na ovom čvoru bi tada imali rezervisano :total :resource, iznad njegovog limita od :limit.',
+        'over_limit' => 'Rezervisano je koliko serveri smeju najviše da koriste, ne koliko sada koriste. Kao root administrator ipak možeš da nastaviš, kao u Pelicanovim formularima.',
     ],
     'draft' => [
         'restored' => 'Настављате тамо где сте стали.',

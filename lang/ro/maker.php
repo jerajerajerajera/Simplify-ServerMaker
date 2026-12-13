@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Introdu RAM între 1 și :max GB.',
         'cpu_range' => 'Introdu CPU între 1 și :max%.',
         'disk_range' => 'Introdu disc între 1 și :max GB.',
-        'no_room' => 'Acest nod mai are doar :left de :resource liber (limită :limit, serverele folosesc :used). Alege mai puțin sau alt nod.',
-        'over_limit' => 'Ca administrator root poți depăși limita nodului, la fel ca în formularele Pelican. Verifică dacă nodul face față.',
+        'no_room' => 'Acest nod mai are doar :left de :resource de rezervat (limită :limit, serverele lui au :used rezervate). Alege mai puțin sau alt nod.',
+        'over_reserved' => 'Serverele de pe acest nod ar avea atunci :total de :resource rezervate, peste limita de :limit.',
+        'over_limit' => 'Rezervat înseamnă cât pot folosi serverele cel mult, nu cât folosesc acum. Ca administrator root poți continua totuși, ca în formularele Pelican.',
     ],
     'draft' => [
         'restored' => 'Continui de unde ai rămas.',

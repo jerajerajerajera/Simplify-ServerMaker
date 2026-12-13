@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Inserisci una RAM da 1 a :max GB.',
         'cpu_range' => 'Inserisci una CPU da 1 a :max%.',
         'disk_range' => 'Inserisci un disco da 1 a :max GB.',
-        'no_room' => 'Questo nodo ha solo :left di :resource libero (limite :limit, i suoi server usano :used). Scegli meno o un altro nodo.',
-        'over_limit' => 'Come amministratore root puoi superare il limite del nodo, come nei moduli di Pelican. Verifica che il nodo lo regga.',
+        'no_room' => 'Su questo nodo restano solo :left di :resource da riservare (limite :limit, i suoi server hanno :used riservati). Scegli meno o un altro nodo.',
+        'over_reserved' => 'I server di questo nodo avrebbero allora :total di :resource riservati, oltre il limite di :limit.',
+        'over_limit' => 'Riservato è quanto i server possono usare al massimo, non quanto usano adesso. Come amministratore root puoi comunque procedere, come nei moduli di Pelican.',
     ],
     'draft' => [
         'restored' => 'Riprendi da dove avevi lasciato.',

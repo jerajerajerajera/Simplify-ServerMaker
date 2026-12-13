@@ -176,8 +176,9 @@ return [
         'ram_range' => '请输入 1 到 :max GB 的 RAM。',
         'cpu_range' => '请输入 1 到 :max% 的 CPU。',
         'disk_range' => '请输入 1 到 :max GB 的磁盘。',
-        'no_room' => '此节点只剩 :left :resource（上限 :limit，服务器已用 :used）。请选少一些，或换一个节点。',
-        'over_limit' => '作为 root 管理员，你可以像在 Pelican 自带的表单中一样超出节点上限。请确认节点能承受。',
+        'no_room' => '此节点只剩 :left :resource 可预留（上限 :limit，其服务器已预留 :used）。请选少一些，或换一个节点。',
+        'over_reserved' => '这样此节点的服务器将预留 :total :resource，超过上限 :limit。',
+        'over_limit' => '预留是服务器最多可用的量，不是当前用量。作为 root 管理员，你仍可继续，与 Pelican 自带表单一样。',
     ],
     'draft' => [
         'restored' => '你将从上次中断的地方继续。',

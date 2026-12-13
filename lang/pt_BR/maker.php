@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Digite uma RAM de 1 a :max GB.',
         'cpu_range' => 'Digite uma CPU de 1 a :max%.',
         'disk_range' => 'Digite um disco de 1 a :max GB.',
-        'no_room' => 'Este nó só tem :left de :resource livre (limite :limit, os servidores usam :used). Escolha menos ou outro nó.',
-        'over_limit' => 'Como administrador root você pode ultrapassar o limite do nó, como nos formulários do Pelican. Verifique se o nó aguenta.',
+        'no_room' => 'Este nó só tem :left de :resource para reservar (limite :limit, os servidores dele têm :used reservados). Escolha menos ou outro nó.',
+        'over_reserved' => 'Os servidores deste nó ficariam então com :total de :resource reservados, acima do limite de :limit.',
+        'over_limit' => 'Reservado é o máximo que os servidores podem usar, não o que usam agora. Como administrador root você pode continuar mesmo assim, como nos formulários do próprio Pelican.',
     ],
     'draft' => [
         'restored' => 'Você continua de onde parou.',

@@ -176,8 +176,9 @@ return [
         'ram_range' => '1 ile :max GB arasında RAM girin.',
         'cpu_range' => '1 ile %:max arasında CPU girin.',
         'disk_range' => '1 ile :max GB arasında disk girin.',
-        'no_room' => 'Bu node\'da yalnızca :left :resource kaldı (sınır :limit, sunucular :used kullanıyor). Daha az ya da başka bir node seç.',
-        'over_limit' => 'Root yönetici olarak, Pelican\'ın kendi formlarında olduğu gibi node sınırını aşabilirsin. Node\'un kaldırabildiğinden emin ol.',
+        'no_room' => 'Bu düğümde ayrılabilecek yalnızca :left :resource kaldı (sınır :limit, sunucuları :used ayırdı). Daha azını ya da başka bir düğüm seç.',
+        'over_reserved' => 'Bu düğümdeki sunucular o zaman :total :resource ayırmış olur, :limit sınırının üzerinde.',
+        'over_limit' => 'Ayrılan, sunucuların en fazla kullanabileceğidir, şu an kullandıkları değil. Root yönetici olarak Pelican\'ın kendi formlarındaki gibi yine de devam edebilirsin.',
     ],
     'draft' => [
         'restored' => 'Kaldığınız yerden devam ediyorsunuz.',

@@ -26,8 +26,11 @@ check('values as text (Redis, a migrated panel) count the same', NodeRoom::short
 // the message has to show the limit: a CPU limit of 4 (typed as cores) or a RAM limit of 16 (typed in GB).
 check('an empty node with a CPU limit typed as cores is named, with its limit', NodeRoom::short([...$node, 'cpu' => 4], ['memory' => 0, 'cpu' => 0, 'disk' => 0], $want) === ['field' => 'cpu', 'left' => 4, 'limit' => 4, 'used' => 0]);
 check('an empty node with a RAM limit typed in GB is named, with its limit', NodeRoom::short([...$node, 'memory' => 16], ['memory' => 0, 'cpu' => 0, 'disk' => 0], $want) === ['field' => 'ram', 'left' => 16, 'limit' => 16, 'used' => 0]);
-check('the message shows what is left, the limit and the use', NodeRoom::message('ram', 16, 16, 0) === 'This node has only 16 MB RAM left (its limit is 16 MB, its servers use 0 MB). Pick less, or another node.', NodeRoom::message('ram', 16, 16, 0));
-check('the message shows CPU in %', NodeRoom::message('cpu', 4, 4, 0) === 'This node has only 4% CPU left (its limit is 4%, its servers use 0%). Pick less, or another node.');
+check('the message shows what is left, the limit and what is reserved', NodeRoom::message('ram', 16, 16, 0) === 'This node has only 16 MB RAM left to reserve (its limit is 16 MB, its servers have 0 MB reserved). Pick less, or another node.', NodeRoom::message('ram', 16, 16, 0));
+check('the message shows CPU in %', NodeRoom::message('cpu', 4, 4, 0) === 'This node has only 4% CPU left to reserve (its limit is 4%, its servers have 0% reserved). Pick less, or another node.');
+// SM-B20 (Khion): a root administrator who goes over gets a warning that says reserved, not used, with the total after.
+check('a root administrator is warned with what would be reserved, not with an error', NodeRoom::warning('ram', 104141, 32051) === "This node's servers would then have 101.7 GB RAM reserved, above its limit of 31.3 GB.", NodeRoom::warning('ram', 104141, 32051));
+check('no text says servers use what they only reserved', ! str_contains(NodeRoom::message('ram', 0, 32051, 102093), ' use ') && ! str_contains(NodeRoom::warning('ram', 104141, 32051), ' use '));
 check('GB from 1 GB up, whole without decimals', NodeRoom::amount('disk', 2048) === '2 GB' && NodeRoom::amount('ram', 1536) === '1.5 GB' && NodeRoom::amount('ram', 512) === '512 MB');
 
 echo "PASS node room\n";

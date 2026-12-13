@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Gib RAM von 1 bis :max GB ein.',
         'cpu_range' => 'Gib CPU von 1 bis :max% ein.',
         'disk_range' => 'Gib Speicherplatz von 1 bis :max GB ein.',
-        'no_room' => 'Dieser Node hat nur noch :left :resource frei (Limit :limit, die Server nutzen :used). Wähle weniger oder einen anderen Node.',
-        'over_limit' => 'Als Root-Administrator darfst du das Limit des Nodes überschreiten, wie in Pelicans eigenen Formularen. Prüfe, ob der Node das schafft.',
+        'no_room' => 'Dieser Node hat nur noch :left :resource zum Reservieren frei (Limit :limit, seine Server haben :used reserviert). Wähle weniger oder einen anderen Node.',
+        'over_reserved' => 'Die Server auf diesem Node hätten dann :total :resource reserviert, über seinem Limit von :limit.',
+        'over_limit' => 'Reserviert ist, was Server höchstens nutzen dürfen, nicht was sie gerade nutzen. Als Root-Administrator kannst du trotzdem fortfahren, wie in Pelicans eigenen Formularen.',
     ],
     'draft' => [
         'restored' => 'Du machst dort weiter, wo du aufgehört hast.',

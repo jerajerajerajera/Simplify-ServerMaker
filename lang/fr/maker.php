@@ -176,8 +176,9 @@ return [
         'ram_range' => 'Saisissez une RAM de 1 à :max GB.',
         'cpu_range' => 'Saisissez un CPU de 1 à :max%.',
         'disk_range' => 'Saisissez un disque de 1 à :max GB.',
-        'no_room' => 'Ce nœud n\'a plus que :left de :resource disponible (limite :limit, utilisé par ses serveurs :used). Choisis moins, ou un autre nœud.',
-        'over_limit' => 'En tant qu\'administrateur root, tu peux dépasser la limite du nœud, comme dans les formulaires de Pelican. Vérifie que le nœud le supporte.',
+        'no_room' => 'Ce nœud n\'a plus que :left de :resource à réserver (limite :limit, ses serveurs ont :used réservés). Choisis moins, ou un autre nœud.',
+        'over_reserved' => 'Les serveurs de ce nœud auraient alors :total de :resource réservés, au-dessus de sa limite de :limit.',
+        'over_limit' => 'Réservé, c\'est ce que les serveurs peuvent utiliser au maximum, pas ce qu\'ils utilisent maintenant. En tant qu\'administrateur root, tu peux quand même continuer, comme dans les formulaires de Pelican.',
     ],
     'draft' => [
         'restored' => 'Vous reprenez là où vous vous étiez arrêté.',
