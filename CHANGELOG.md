@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+## 2.0.0-rc.5
+
 - The node messages now say *reserved*, not *use*: what a node's servers may use at most, which is what its limit counts, not what they use right now. A root administrator who goes over a node's limit gets a warning with what would then be reserved (for example "This node's servers would then have 101.7 GB RAM reserved, above its limit of 31.3 GB."), no longer the error text that others get.
 - With Simplify Toolkit installed but disabled, Create server no longer fails with "No hint path defined for [simplify-toolkit]". The Server Maker now uses Toolkit (its MOTD maker, CurseForge key, automatic backups, server settings sections) only while Toolkit runs; otherwise it uses its own, as without Toolkit.
 - The EULA box on the last step of Create server shows its edge again while it is not ticked. In the Create server popup with Simplify it had no edge and no fill, so only its text showed.
+- Thanks to Khion for the reports on Create server with Toolkit turned off and on the node message.
 
 ## 2.0.0-rc.4
 
