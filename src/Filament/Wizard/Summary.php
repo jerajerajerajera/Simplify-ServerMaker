@@ -8,6 +8,7 @@ use App\Models\Allocation;
 use Simplify\ServerMaker\Creation\BackupSchedule;
 use Simplify\ServerMaker\Creation\EggData;
 use Simplify\ServerMaker\Creation\FirstSettings;
+use Simplify\ServerMaker\Creation\PortRows;
 use Simplify\ServerMaker\Creation\Resources;
 use Simplify\ServerMaker\Creation\ServerColor;
 use Simplify\ServerMaker\Creation\Subdomain;
@@ -53,8 +54,16 @@ final class Summary
         }
         $allocation = Allocation::query()->find((int) ($data['allocation_id'] ?? 0));
         $rows[$t('review.address')] = $allocation->address ?? '—';
-        if (($extra = (int) ($data['extra_ports'] ?? 0)) > 0) {
-            $rows[$t('performance.extra_ports')] = (string) $extra;
+        // Each extra port with its alias, and which one players join on (tester Markus, 14-12).
+        $extra = array_map(
+            fn (array $row) => ($alias = PortRows::alias($row['alias'] ?? null)) !== null ? $row['port'].' · '.$alias : (string) $row['port'],
+            array_values(array_filter((array) ($data['ports'] ?? []), fn ($row) => is_array($row) && PortRows::valid($row['port'] ?? null))),
+        );
+        if ($extra !== []) {
+            $rows[$t('performance.extra_ports')] = implode(', ', $extra);
+        }
+        if (is_numeric($data['primary_port'] ?? null) && (int) $data['primary_port'] !== (int) ($allocation->port ?? 0)) {
+            $rows[$t('server.primary')] = (string) (int) $data['primary_port'];
         }
         $subdomain = trim((string) ($data['subdomain'] ?? ''));
         if ($subdomain !== '' && Subdomain::available()) {

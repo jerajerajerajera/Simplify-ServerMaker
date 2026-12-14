@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simplify\ServerMaker\Filament\Admin\Pages;
 
 use App\Filament\Server\Pages\Console;
+use App\Models\Allocation;
 use App\Models\Egg;
 use App\Services\Servers\RandomWordService;
 use Filament\Actions\Action;
@@ -28,6 +29,7 @@ use Simplify\ServerMaker\Creation\Creator;
 use Simplify\ServerMaker\Creation\EggData;
 use Simplify\ServerMaker\Creation\FirstSettings;
 use Simplify\ServerMaker\Creation\Payload;
+use Simplify\ServerMaker\Creation\PortRows;
 use Simplify\ServerMaker\Creation\Ports;
 use Simplify\ServerMaker\Creation\Resources;
 use Simplify\ServerMaker\Creation\ServerColor;
@@ -499,8 +501,13 @@ class ServerMaker extends Page implements HasForms
         );
 
         try {
-            $extraPorts = min(max(0, (int) ($state['extra_ports'] ?? 0)), PerformanceSection::maxPorts());
-            $server = Creator::create($payload, $admin ? null : fn () => Access::check($payload, Access::remaining(user())), $extraPorts);
+            // The Server step's own ports, each with an alias for administrators (tester Markus, 14-12).
+            $mainPort = (int) Allocation::withoutGlobalScopes()->whereKey($allocationId)->value('port');
+            $own = ServerStep::canAddPorts();
+            $rows = PortRows::clean($state['ports'] ?? [], $mainPort, PerformanceSection::maxPorts(), $own);
+            $primary = PortRows::primary($state['primary_port'] ?? null, $mainPort, $rows);
+            $server = Creator::create($payload, $admin ? null : fn () => Access::check($payload, Access::remaining(user())), $rows,
+                $primary !== $mainPort ? $primary : null, $own ? PortRows::alias($state['alias'] ?? null) : null, $own);
         } catch (ValidationException $exception) {
             // Pelican's own check of the egg's variables names no field of this form: show its message, not nothing.
             $variables = array_filter($exception->errors(), fn ($key) => str_starts_with((string) $key, 'environment.'), ARRAY_FILTER_USE_KEY);

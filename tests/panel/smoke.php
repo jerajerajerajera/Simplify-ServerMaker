@@ -880,20 +880,40 @@ step('making a server: an admin adds ports to the node, and extra ports come rig
             throw new RuntimeException('the extra ports are not the ones right after the main port: '.json_encode($ports));
         }
         // SM-B21: an RCON port (Factorio empty, ARK 37015) gets a port of its own after the ones asked for.
-        $withRcon = DB::transaction(fn () => Creator::withPorts(['environment' => ['SERVER_NAME' => 'x', 'RCON_PORT' => '37015']], $main, 1));
+        $first = array_key_first($picked);
+        $withRcon = DB::transaction(fn () => Creator::withPorts(['environment' => ['SERVER_NAME' => 'x', 'RCON_PORT' => '37015']], $main, [$first => 31001]));
         if (($withRcon['environment']['RCON_PORT'] ?? null) !== '31002' || count($withRcon['allocation_additional'] ?? []) !== 2) {
             throw new RuntimeException('the RCON port is not a port of the server: '.json_encode($withRcon));
         }
-        if (array_key_exists('allocation_additional', DB::transaction(fn () => Creator::withPorts(['environment' => ['SERVER_NAME' => 'x']], $main, 0)))) {
+        if (array_key_exists('allocation_additional', DB::transaction(fn () => Creator::withPorts(['environment' => ['SERVER_NAME' => 'x']], $main)))) {
             throw new RuntimeException('a server without RCON or extra ports got extra ports');
         }
         try {
             DB::transaction(fn () => Creator::extraPorts($main, 9));
             throw new LogicException('more extra ports than are free were accepted');
         } catch (ValidationException $exception) {
-            if (! array_key_exists('data.extra_ports', $exception->errors())) {
+            if (! array_key_exists('data.ports', $exception->errors())) {
                 throw new RuntimeException('too few free ports names another field: '.json_encode($exception->errors()));
             }
+        }
+        // Ports as rows (tester Markus, 14-12): a port the node has is used, a new one only added for an administrator,
+        // and the port players join on can be one of the rows; the main port then becomes an extra port.
+        $rows = [['port' => 31002, 'alias' => 'Query'], ['port' => 31004, 'alias' => null]];
+        try {
+            DB::transaction(fn () => Creator::rowPorts($node, $main, $rows, false));
+            throw new LogicException('a port the node does not have was accepted without adding it');
+        } catch (ValidationException $exception) {
+            if (! array_key_exists('data.ports', $exception->errors())) {
+                throw new RuntimeException('a missing port names another field: '.json_encode($exception->errors()));
+            }
+        }
+        $chosen = DB::transaction(fn () => Creator::rowPorts($node, $main, $rows, true));
+        if (array_values($chosen) !== [31002, 31004] || ! $range()->where('port', 31004)->exists()) {
+            throw new RuntimeException('the rows did not give their own ports: '.json_encode($chosen));
+        }
+        $swapped = Creator::withPorts(['allocation_id' => $main->id, 'environment' => ['SERVER_NAME' => 'x']], $main, $chosen, array_key_first($chosen));
+        if ($swapped['allocation_id'] !== array_key_first($chosen) || $swapped['allocation_additional'] !== [(int) $main->id, array_key_last($chosen)]) {
+            throw new RuntimeException('the primary port was not swapped with the main port: '.json_encode($swapped));
         }
         // An admin sees both on the Server step.
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
