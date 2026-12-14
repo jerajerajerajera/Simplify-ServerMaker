@@ -135,6 +135,8 @@ final class ServerStep
                     ->maxItems(fn () => PerformanceSection::maxPorts())
                     ->reorderable(false)
                     ->addActionLabel($t('server.add_port'))
+                    // A link with its words, as Add ports: the frame has no bare .fi-btn (SM-B23).
+                    ->addAction(fn (Action $action) => $action->view(Action::LINK_VIEW)->icon('tabler-plus')->color('gray'))
                     ->live()
                     ->visible(fn (Get $get) => PerformanceSection::maxPorts() > 0 && Ports::first((int) $get('node_id')) !== null),
                 Select::make('primary_port')
