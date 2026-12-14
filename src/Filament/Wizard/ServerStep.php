@@ -237,7 +237,7 @@ final class ServerStep
         return PortRows::suggest(self::freePorts($get('../../node_id'), $get('../../allocation_id')), $main, $taken);
     }
 
-    /** @return array<string, string> the main port and each row's port, with its alias when it has one */
+    /** @return array<int, string> the main port and each row's port, with its alias when it has one */
     private static function primaryOptions(Get $get): array
     {
         $main = self::mainPort($get('allocation_id'));
@@ -245,10 +245,10 @@ final class ServerStep
             return [];
         }
         $label = fn (int $port, mixed $alias) => ($alias = PortRows::alias($alias)) !== null ? $port.' · '.$alias : (string) $port;
-        $options = [(string) $main => $label($main, $get('alias'))];
+        $options = [$main => $label($main, $get('alias'))];
         foreach (array_filter((array) $get('ports'), 'is_array') as $row) {
             if (PortRows::valid($row['port'] ?? null) && (int) $row['port'] !== $main) {
-                $options[(string) (int) $row['port']] = $label((int) $row['port'], $row['alias'] ?? null);
+                $options[(int) $row['port']] = $label((int) $row['port'], $row['alias'] ?? null);
             }
         }
 

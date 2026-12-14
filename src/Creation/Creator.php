@@ -146,7 +146,7 @@ final class Creator
             $payload['allocation_id'] = $primaryId;
             $ids = [(int) $main->id, ...array_values(array_diff($ids, [$primaryId]))];
         }
-        $payload['allocation_additional'] = array_values($ids);
+        $payload['allocation_additional'] = $ids;
         if ($rconPorts !== []) {
             $payload['environment'] = RconPort::fill($environment, array_values($rconPorts));
         }
