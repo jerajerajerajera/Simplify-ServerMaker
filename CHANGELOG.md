@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.6
+
 - Changed: on the Server step each extra port has a row of its own, with "+ Add a port", instead of a number of ports. Administrators can give each port an alias (Pelican's Alias, shown instead of the address) and type a port the node does not have yet; it is added when you press Create. "Players join on" picks which port is the primary one. Thanks to Markus for the idea.
 - Games with an RCON port (such as Factorio and ARK) get a port of their own for RCON when the server is made, filled into the egg's RCON port setting. Before, Factorio stopped at its first start because the setting was empty, and ARK kept 37015, a port the server did not have. The setting no longer shows in the Server Maker, because it is filled in for you.
 - Changed: the Minecraft server type, Proxy included, is chosen once, on the first step. The Minecraft step only asks for the software and the version.
