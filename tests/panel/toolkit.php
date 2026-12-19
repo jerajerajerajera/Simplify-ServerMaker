@@ -127,6 +127,13 @@ step('Server software and Performance are sections of Toolkit\'s server settings
     if ([$pack['type'], $pack['modpack'] ?? null, $pack['modpack_version'] ?? null] !== ['modpack', 'ftb:135', '100577']) {
         throw new RuntimeException('the modpack server does not start at its pack: '.json_encode($pack));
     }
+    // SM-B27: Save on a modpack server without a change does not ask for the name. The version list sends the FTB
+    // version id back as a number and the empty name field as null.
+    try {
+        $sections->serverSettingsSave($server->fresh(), [...$pack, 'modpack_version' => 100577, 'confirm' => null]);
+    } catch (ValidationException $exception) {
+        throw new RuntimeException('Save on an unchanged modpack server asks for the name: '.json_encode($exception->errors()));
+    }
     $server->delete();
 });
 

@@ -113,8 +113,9 @@ final class SoftwareSection
     public static function changed(Server $server, array $state): bool
     {
         $fill = self::fill($server);
+        // As text: a version list sends a number back for a number id (FTB, CurseForge), the server keeps text (SM-B27).
         foreach (self::CHOICES as $key) {
-            if (($state[$key] ?? null) !== ($fill[$key] ?? null)) {
+            if ((string) ($state[$key] ?? '') !== (string) ($fill[$key] ?? '')) {
                 return true;
             }
         }

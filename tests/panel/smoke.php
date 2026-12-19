@@ -491,6 +491,11 @@ step('Server software is offered for Minecraft Java, checked before it reinstall
         throw new RuntimeException('a wrong name was accepted: '.json_encode($test->errors()->toArray()));
     }
     // Without Wings the server is not known to be stopped (and has no backup): nothing changes.
+    // SM-B28: the name as people see it, with other capitals and a space at the end.
+    $test->set('data.confirm', 'Smoke-Software ');
+    if ($test->instance()->getAction('install')->isDisabled()) {
+        throw new RuntimeException('Install stays disabled for the name with other capitals and a space');
+    }
     $test->set('data.confirm', 'smoke-software');
     if ($test->instance()->getAction('install')->isDisabled()) {
         throw new RuntimeException('Install stays disabled after the name is typed');
