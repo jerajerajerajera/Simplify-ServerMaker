@@ -14,6 +14,7 @@ use Filament\Pages\Page;
 use Filament\Schemas\Schema;
 use Simplify\ServerMaker\ServerSettings\SoftwareSection;
 use Simplify\ServerMaker\ServerSettings\ToolkitSections;
+use Simplify\ServerMaker\Software\ConfirmName;
 
 /**
  * Server software as a page of its own, without Simplify Toolkit; with Toolkit it is a section of its server settings.
@@ -76,7 +77,7 @@ final class ServerSoftware extends Page implements HasForms
         return [
             Action::make('install')
                 ->label(__('simplify-servermaker::maker.software.install'))
-                ->disabled(fn () => ! hash_equals($this->server()->name, (string) ($this->data['confirm'] ?? '')))
+                ->disabled(fn () => ! ConfirmName::matches((string) $this->server()->name, (string) ($this->data['confirm'] ?? '')))
                 ->action(fn () => $this->install()),
         ];
     }

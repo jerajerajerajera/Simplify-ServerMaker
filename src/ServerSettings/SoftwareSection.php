@@ -71,6 +71,7 @@ final class SoftwareSection
             ->icon('tabler-packages')
             ->schema([
                 View::make('simplify-servermaker::wizard.styles'),
+                ...PackUpdateSection::components($server),
                 Group::make([
                     Radio::make('type')
                         ->hiddenLabel()
@@ -87,6 +88,8 @@ final class SoftwareSection
                         ->placeholder($server->name)
                         ->autocomplete('off')
                         ->live(debounce: 300),
+                    // A backup is needed first: the button to make one right here.
+                    ...PackUpdateSection::backupNeeded($server),
                 ])->extraAttributes(['class' => 'smk']),
             ]);
     }
@@ -113,8 +116,9 @@ final class SoftwareSection
     public static function changed(Server $server, array $state): bool
     {
         $fill = self::fill($server);
+        // As text: a version list sends a number back for a number id (FTB, CurseForge), the server keeps text (SM-B27).
         foreach (self::CHOICES as $key) {
-            if (($state[$key] ?? null) !== ($fill[$key] ?? null)) {
+            if ((string) ($state[$key] ?? '') !== (string) ($fill[$key] ?? '')) {
                 return true;
             }
         }
@@ -156,6 +160,17 @@ final class SoftwareSection
         Notification::make()->title(__('simplify-servermaker::maker.software.installing'))->success()->send();
 
         return true;
+    }
+
+    /**
+     * What the server is installed with for these choices, keeping the server's own values (Update pack).
+     *
+     * @param  array<string, mixed>  $state
+     * @return array{egg_id: int, image: string, startup: string, environment: array<string, string>}
+     */
+    public static function startupFor(Server $server, array $state): array
+    {
+        return self::startup(MinecraftEggs::forChoice($state), $state, Startup::of($server)['environment']);
     }
 
     /**
