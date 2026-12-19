@@ -71,7 +71,6 @@ final class SoftwareSection
             ->icon('tabler-packages')
             ->schema([
                 View::make('simplify-servermaker::wizard.styles'),
-                ...PackUpdateSection::components($server),
                 Group::make([
                     Radio::make('type')
                         ->hiddenLabel()
@@ -88,8 +87,6 @@ final class SoftwareSection
                         ->placeholder($server->name)
                         ->autocomplete('off')
                         ->live(debounce: 300),
-                    // A backup is needed first: the button to make one right here.
-                    ...PackUpdateSection::backupNeeded($server),
                 ])->extraAttributes(['class' => 'smk']),
             ]);
     }
@@ -160,17 +157,6 @@ final class SoftwareSection
         Notification::make()->title(__('simplify-servermaker::maker.software.installing'))->success()->send();
 
         return true;
-    }
-
-    /**
-     * What the server is installed with for these choices, keeping the server's own values (Update pack).
-     *
-     * @param  array<string, mixed>  $state
-     * @return array{egg_id: int, image: string, startup: string, environment: array<string, string>}
-     */
-    public static function startupFor(Server $server, array $state): array
-    {
-        return self::startup(MinecraftEggs::forChoice($state), $state, Startup::of($server)['environment']);
     }
 
     /**

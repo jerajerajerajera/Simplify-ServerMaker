@@ -25,7 +25,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -68,7 +67,6 @@ use Simplify\ServerMaker\ServerMakerAddon;
 use Simplify\ServerMaker\ServerMakerPlugin;
 use Simplify\ServerMaker\Settings;
 use Simplify\ServerMaker\Software\ChangeSoftware;
-use Simplify\ServerMaker\Software\PackUpdate;
 use Simplify\ServerMaker\Software\Startup;
 use Simplify\ServerMaker\Steam\SteamKeys;
 use Simplify\Subdomains\Subdomains;
@@ -522,96 +520,6 @@ step('Server software is offered for Minecraft Java, checked before it reinstall
         throw new RuntimeException('the old settings did not come back: '.json_encode(Startup::of($server->fresh())));
     }
     $server->delete();
-});
-
-step('Update pack stops the server, makes a backup, installs the version and starts it again, with the outcome in the bell', function () use ($admin) {
-    $ftb = BundledEggs::import('egg-ftb-server.json', fn () => Egg::query()->where('name', 'FTB Server')->first());
-    $server = Server::factory()->create(['owner_id' => $admin->id, 'egg_id' => $ftb->id, 'name' => 'smoke-pack-update', 'installed_at' => now(), 'backup_limit' => 2]);
-    Startup::write($server, ['egg_id' => $ftb->id, 'image' => (string) $server->image, 'startup' => (string) $ftb->startup, 'environment' => ['FTB_MODPACK_ID' => '135', 'FTB_MODPACK_VERSION_ID' => '100577']]);
-    $server = $server->fresh();
-    auth()->setUser($admin);
-    // No pack site and no Wings in CI: the pack, Wings' state, power, backup and reinstall are stand-ins.
-    PackUpdate::$source = fn () => ['key' => 'ftb:135', 'title' => 'Smoke Pack', 'installed' => '100577', 'installed_label' => '1.5.1', 'versions' => ['100686' => '1.13.1', '100577' => '1.5.1'], 'newest' => '100686'];
-    $wings = 'running';
-    $calls = [];
-    PackUpdate::$state = function () use (&$wings) {
-        return $wings;
-    };
-    PackUpdate::$power = function (Server $server, string $action) use (&$wings, &$calls) {
-        $calls[] = $action;
-        // Wings stops a server in its own time; it starts at once.
-        if ($action === 'start') {
-            $wings = 'running';
-        }
-    };
-    $backupWorks = true;
-    PackUpdate::$backup = function (Server $server) use (&$backupWorks) {
-        // Newer Pelican keeps a backup host per backup, older a disk name.
-        $where = Schema::hasColumn('backups', 'backup_host_id') ? ['backup_host_id' => (int) DB::table('backup_hosts')->value('id')] : ['disk' => 'wings'];
-
-        return $server->backups()->forceCreate(['server_id' => $server->id, 'uuid' => (string) Str::uuid(), 'name' => 'smoke', ...$where, 'ignored_files' => [], 'is_successful' => $backupWorks, 'completed_at' => now(), 'bytes' => 1]);
-    };
-    $installed = [];
-    PackUpdate::$install = function (Server $server, array $startup) use (&$installed) {
-        $installed[] = $startup['environment']['FTB_MODPACK_VERSION_ID'] ?? null;
-    };
-    // Filament sends bell messages through the queue; Pelican's queue worker does that on a real panel.
-    config(['queue.default' => 'sync']);
-    try {
-        // The card on the Server software page: the newest version and one button.
-        Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
-        Filament\Facades\Filament::setTenant($server);
-        $html = Livewire\Livewire::actingAs($admin)->test(ServerSoftware::class)->html();
-        foreach (['Smoke Pack', 'Installed 1.5.1', '1.13.1 is out', 'Update to 1.13.1'] as $text) {
-            if (! str_contains($html, $text)) {
-                throw new RuntimeException("the pack card does not show: $text");
-            }
-        }
-
-        PackUpdate::begin($server, $admin, '100686', true);
-        // The stop is sent; Wings reports the server stopped at the next step.
-        if ($calls !== ['stop'] || PackUpdate::current($server)['stage'] !== 'stopping') {
-            throw new RuntimeException('the server was not stopped first: '.json_encode([$calls, PackUpdate::current($server)]));
-        }
-        try {
-            PackUpdate::begin($server, $admin, '100686', true);
-            throw new LogicException('a second update started');
-        } catch (ValidationException) {
-        }
-        $wings = 'offline';
-        PackUpdate::advanceAll();
-        // Other steps leave messages in the same second, so look for this one rather than the latest.
-        $note = $admin->notifications()->get()->first(fn ($note) => str_contains((string) ($note->data['title'] ?? ''), 'Smoke Pack is updated to 1.13.1'));
-        if ($installed !== ['100686'] || $calls !== ['stop', 'start'] || PackUpdate::current($server)['stage'] !== 'done' || $note === null) {
-            throw new RuntimeException('backup, install and start did not follow, or the bell has no message: '.json_encode([$installed, $calls, PackUpdate::current($server)]));
-        }
-
-        // A failed backup ends the update and installs nothing.
-        $backupWorks = false;
-        $installed = [];
-        $wings = 'offline';
-        PackUpdate::begin($server, $admin, '100686', false);
-        if ($installed !== [] || PackUpdate::current($server)['stage'] !== 'failed' || PackUpdate::current($server)['reason'] !== 'backup') {
-            throw new RuntimeException('a failed backup did not stop the update: '.json_encode([$installed, PackUpdate::current($server)]));
-        }
-
-        // Other software without a recent backup: the button to make one is right there.
-        $server->backups()->delete();
-        PackUpdate::$source = null;
-        $test = Livewire\Livewire::actingAs($admin)->test(ServerSoftware::class);
-        if (str_contains($test->html(), 'data-backup-needed')) {
-            throw new RuntimeException('Create backup shows before anything was chosen');
-        }
-        $test->set('data.type', 'vanilla')->set('data.confirm', 'smoke-pack-update');
-        foreach (['data-backup-needed', 'a successful backup from the last 30 minutes is needed', 'Create backup'] as $text) {
-            if (! str_contains($test->html(), $text)) {
-                throw new RuntimeException("other software without a backup does not show: $text");
-            }
-        }
-    } finally {
-        PackUpdate::$source = PackUpdate::$state = PackUpdate::$power = PackUpdate::$backup = PackUpdate::$install = null;
-        $server->delete();
-    }
 });
 
 step('another game shows its own settings', function () use ($admin) {

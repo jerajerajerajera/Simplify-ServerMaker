@@ -14,7 +14,6 @@ use Simplify\ServerMaker\Livewire\SteamConnection;
 use Simplify\ServerMaker\Problems\ServerMakerProblems;
 use Simplify\ServerMaker\ServerMakerAddon;
 use Simplify\ServerMaker\ServerSettings\ToolkitSections;
-use Simplify\ServerMaker\Software\PackUpdate;
 
 final class ServerMakerProvider extends ServiceProvider
 {
@@ -42,15 +41,6 @@ final class ServerMakerProvider extends ServiceProvider
             if (($event->successful ?? false) && isset($event->server)) {
                 $serverId = (int) $event->server->id;
                 $this->app->terminating(fn () => ApplyFirstSettings::writeSoon($serverId));
-            }
-            // A pack update waits for this installation: start the server now rather than at the next minute.
-            if (isset($event->server)) {
-                $server = $event->server;
-                $this->app->terminating(function () use ($server): void {
-                    if (PackUpdate::running($server)) {
-                        PackUpdate::advance($server);
-                    }
-                });
             }
         });
     }

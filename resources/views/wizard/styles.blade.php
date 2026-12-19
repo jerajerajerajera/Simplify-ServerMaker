@@ -159,27 +159,6 @@
     .smk .smk-card-meta a { color: var(--smk-accent); }
     .smk .smk-notice { display: flex; gap: .75rem; padding: .875rem 1rem; border: 1px solid var(--warning-400, #f59e0b); border-radius: var(--smk-radius); background: color-mix(in oklab, var(--warning-400, #f59e0b) 10%, transparent); font-size: .875rem; }
     .smk .smk-notice-icon { flex: none; width: 1.25rem; height: 1.25rem; color: var(--warning-600, #d97706); }
-    /* Update pack and Create backup (Server software). Each is a Filament action row, so it takes the full width. */
-    .smk-pack-root, .smk .smk-backup-needed { flex: 1 1 100%; width: 100%; min-width: 0; }
-    .smk .smk-pack { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--smk-line); border-radius: var(--smk-radius-lg); background: var(--smk-raised); }
-    .smk .smk-pack-icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: var(--smk-radius); background: var(--smk-surface); color: var(--smk-accent); }
-    .smk .smk-pack-icon svg { width: 24px; height: 24px; }
-    .smk .smk-pack-text { display: flex; flex: 1 1 200px; flex-direction: column; gap: 2px; min-width: 0; }
-    .smk .smk-pack-text strong { font-size: 15px; overflow-wrap: anywhere; }
-    .smk .smk-pack-text span { color: var(--smk-muted); font-size: 13px; }
-    .smk .smk-pack-new { color: var(--smk-ok); font-weight: 600; }
-    .smk .smk-pack-steps { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; }
-    .smk .smk-pack-steps li { display: flex; align-items: center; gap: 8px; color: var(--smk-muted); }
-    .smk .smk-pack-steps li[data-state="now"] { color: var(--smk-ink); font-weight: 600; }
-    .smk .smk-pack-steps li[data-state="done"] svg { color: var(--smk-ok); }
-    .smk .smk-pack-steps li[data-state="now"] svg { color: var(--smk-accent); animation: smk-spin 1s linear infinite; }
-    .smk .smk-pack-steps svg { flex: none; width: 18px; height: 18px; }
-    @media (prefers-reduced-motion: reduce) { .smk .smk-pack-steps li[data-state="now"] svg { animation: none; } }
-    .smk .smk-pack-help { margin: 8px 0 0; color: var(--smk-muted); font-size: 13px; }
-    .smk .smk-pack-ok { color: var(--smk-ok); }
-    .smk .smk-pack-failed { color: var(--smk-danger); }
-    .smk .smk-backup-needed { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1px solid var(--warning-400, #f59e0b); border-radius: var(--smk-radius); background: color-mix(in oklab, var(--warning-400, #f59e0b) 10%, transparent); font-size: .875rem; }
-    .smk .smk-backup-needed > span { flex: 1 1 220px; }
     .smk .smk-notice p { margin-top: .25rem; color: var(--smk-muted); }
 
     /* Review: the server overview. */

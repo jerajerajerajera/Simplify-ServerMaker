@@ -37,10 +37,7 @@ give it a name, choose the resources and press Create. It works on its own, and 
 ### After a server is made
 
 - Server software: switch the Minecraft type, version or modpack. It needs a recent backup and the server's name to
-  confirm (with a Create backup button right there), and the old settings come back when it fails.
-- Update pack: on a modpack server, one button updates the pack to its newest version (or another one). It stops the
-  server, makes a backup, installs the version and starts the server again; the outcome comes in the bell. The steps
-  run from Pelican's scheduler, so no queue worker is needed.
+  confirm, and the old settings come back when it fails.
 - Performance: change CPU, RAM and disk within the limits, and the number of extra ports.
 
 ### Servers made by users

@@ -4,8 +4,6 @@
 
 - Fixed: updating a modpack under a server's Settings no longer refuses the server name you typed to confirm with "Type the exact server name." Spaces at the ends, double spaces and capitals no longer count. Thanks to Jeroen for the report.
 - Changed: on a modpack server, Server software now starts at the pack and version the server runs (FTB, Modrinth and CurseForge), so updating the pack is picking a newer version.
-- Added: **Update pack**. On a modpack server, Server software shows the pack, the version it runs and the newest version, with one button "Update to …". It stops the server, makes a backup, installs the version and starts the server again, with the steps on the page and the outcome in the bell. No server name to type; another version can be picked in the confirmation. If the server does not stop or the backup fails, nothing changes.
-- Added: where other software needs a recent backup first, a **Create backup** button sits right next to that message.
 - Fixed: on a FTB or CurseForge modpack server, every Save in the server settings (also for only the MOTD or the limits) asked for the server name, as if other software was chosen.
 - Fixed: the Install button on the Server software page (without Simplify Toolkit) now accepts the name as people see it too.
 
