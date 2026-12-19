@@ -578,10 +578,10 @@ step('Update pack stops the server, makes a backup, installs the version and sta
         }
         $wings = 'offline';
         PackUpdate::advanceAll();
-        $note = $admin->notifications()->latest()->first();
-        if ($installed !== ['100686'] || $calls !== ['stop', 'start'] || PackUpdate::current($server)['stage'] !== 'done'
-            || ! str_contains((string) ($note?->data['title'] ?? ''), 'Smoke Pack is updated to 1.13.1')) {
-            throw new RuntimeException('backup, install and start did not follow, or the bell has no message: '.json_encode([$installed, $calls, PackUpdate::current($server), $note?->data]));
+        // Other steps leave messages in the same second, so look for this one rather than the latest.
+        $note = $admin->notifications()->get()->first(fn ($note) => str_contains((string) ($note->data['title'] ?? ''), 'Smoke Pack is updated to 1.13.1'));
+        if ($installed !== ['100686'] || $calls !== ['stop', 'start'] || PackUpdate::current($server)['stage'] !== 'done' || $note === null) {
+            throw new RuntimeException('backup, install and start did not follow, or the bell has no message: '.json_encode([$installed, $calls, PackUpdate::current($server)]));
         }
 
         // A failed backup ends the update and installs nothing.
