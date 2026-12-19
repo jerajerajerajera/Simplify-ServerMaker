@@ -555,6 +555,8 @@ step('Update pack stops the server, makes a backup, installs the version and sta
     PackUpdate::$install = function (Server $server, array $startup) use (&$installed) {
         $installed[] = $startup['environment']['FTB_MODPACK_VERSION_ID'] ?? null;
     };
+    // Filament sends bell messages through the queue; Pelican's queue worker does that on a real panel.
+    config(['queue.default' => 'sync']);
     try {
         // The card on the Server software page: the newest version and one button.
         Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
