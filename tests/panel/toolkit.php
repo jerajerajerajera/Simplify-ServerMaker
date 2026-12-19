@@ -18,6 +18,7 @@ use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
 use Simplify\ServerMaker\Filament\App\Pages\ServerMaker as AppServerMaker;
 use Simplify\ServerMaker\Filament\Server\Pages\Performance;
 use Simplify\ServerMaker\Filament\Server\Pages\ServerSoftware;
+use Simplify\ServerMaker\Games\BundledEggs;
 use Simplify\ServerMaker\Modpacks\CurseForge;
 use Simplify\ServerMaker\Modpacks\Remote;
 use Simplify\ServerMaker\ServerSettings\ToolkitSections;
@@ -111,6 +112,20 @@ step('Server software and Performance are sections of Toolkit\'s server settings
         if (! array_key_exists('data.sections.simplify-servermaker.confirm', $exception->errors())) {
             throw new RuntimeException('the error is not on the confirm field: '.json_encode($exception->errors()));
         }
+    }
+    // SM-B25: the name as people see it is accepted: other capitals and a space at the end are no wrong name. The
+    // server has no recent backup, so nothing reinstalls.
+    try {
+        $sections->serverSettingsSave($server->fresh(), [...$sections->serverSettingsFill($server->fresh()), 'type' => 'vanilla', 'software' => null, 'confirm' => 'Smoke-Settings ']);
+    } catch (ValidationException $exception) {
+        throw new RuntimeException('the name with other capitals and a space was refused: '.json_encode($exception->errors()));
+    }
+    // SM-B26: a modpack server starts at the pack and version it runs.
+    $ftb = BundledEggs::import('egg-ftb-server.json', fn () => Egg::query()->where('name', 'FTB Server')->first());
+    Startup::write($server, ['egg_id' => $ftb->id, 'image' => (string) $server->image, 'startup' => (string) $ftb->startup, 'environment' => ['FTB_MODPACK_ID' => '135', 'FTB_MODPACK_VERSION_ID' => '100577']]);
+    $pack = $sections->serverSettingsFill($server->fresh());
+    if ([$pack['type'], $pack['modpack'] ?? null, $pack['modpack_version'] ?? null] !== ['modpack', 'ftb:135', '100577']) {
+        throw new RuntimeException('the modpack server does not start at its pack: '.json_encode($pack));
     }
     $server->delete();
 });

@@ -26,6 +26,7 @@ use Simplify\ServerMaker\Games\MinecraftVersions;
 use Simplify\ServerMaker\Modpacks\Sources;
 use Simplify\ServerMaker\Problems\ProblemLog;
 use Simplify\ServerMaker\Software\ChangeSoftware;
+use Simplify\ServerMaker\Software\ConfirmName;
 use Simplify\ServerMaker\Software\CurrentSoftware;
 use Simplify\ServerMaker\Software\Startup;
 use Throwable;
@@ -95,11 +96,15 @@ final class SoftwareSection
     {
         $current = CurrentSoftware::of((string) $server->egg->name);
         $type = in_array($current['type'] ?? null, self::TYPES, true) ? $current['type'] : 'plugins';
+        $environment = Startup::of($server)['environment'];
+        // A modpack server starts at the pack and version it runs, so updating it is picking a newer version (SM-B26).
+        $pack = $type === 'modpack' ? CurrentSoftware::modpack((string) $server->egg->name, $environment) : null;
 
         return [
             'type' => $type,
             'software' => Minecraft::software($type, $current['software'] ?? null),
-            'version' => CurrentSoftware::version(Startup::of($server)['environment']) ?? MinecraftVersions::newest(),
+            'version' => CurrentSoftware::version($environment) ?? MinecraftVersions::newest(),
+            ...($pack ?? []),
             'confirm' => '',
         ];
     }
@@ -126,7 +131,7 @@ final class SoftwareSection
     public static function install(Server $server, array $state): bool
     {
         abort_unless(self::canUse($server), 403);
-        if (! hash_equals($server->name, (string) ($state['confirm'] ?? ''))) {
+        if (! ConfirmName::matches((string) $server->name, (string) ($state['confirm'] ?? ''))) {
             throw ValidationException::withMessages(['data.confirm' => __('simplify-servermaker::maker.software.wrong_name')]);
         }
         if (! in_array($state['type'] ?? null, self::TYPES, true)) {
