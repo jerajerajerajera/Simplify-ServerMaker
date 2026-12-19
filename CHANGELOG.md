@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed: updating a modpack under a server's Settings no longer refuses the server name you typed to confirm with "Type the exact server name." Spaces at the ends, double spaces and capitals no longer count. Thanks to Jeroen for the report.
+- Changed: on a modpack server, Server software now starts at the pack and version the server runs (FTB, Modrinth and CurseForge), so updating the pack is picking a newer version.
+
 ## 2.0.0-rc.6
 
 - Changed: on the Server step each extra port has a row of its own, with "+ Add a port", instead of a number of ports. Administrators can give each port an alias (Pelican's Alias, shown instead of the address) and type a port the node does not have yet; it is added when you press Create. "Players join on" picks which port is the primary one. Thanks to Markus for the idea.

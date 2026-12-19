@@ -6,6 +6,7 @@ namespace Simplify\ServerMaker\Software;
 
 use Simplify\ServerMaker\Games\BundledEggs;
 use Simplify\ServerMaker\Games\Minecraft;
+use Simplify\ServerMaker\Modpacks\Pack;
 
 /**
  * Which Minecraft Java software a server runs, read from its egg's name and variables. No database. Bedrock and
@@ -47,6 +48,32 @@ final class CurrentSoftware
         $pack = $bundled || preg_match('/\b(modrinth|curseforge|ftb|feed the beast|tekkit\w*|hexxit|blightfall|b-team)\b/', $name);
 
         return ['type' => $pack ? 'modpack' : 'other', 'software' => null];
+    }
+
+    /**
+     * The pack and version a modpack server runs, from its egg variables, as the Server Maker's modpack fields hold
+     * them (SM-B26). Null without a pack id, or for a pack site whose variables say nothing about the pack (Technic).
+     *
+     * @param  array<string, string>  $environment
+     * @return array{modpack: string, modpack_version: ?string}|null
+     */
+    public static function modpack(string $eggName, array $environment): ?array
+    {
+        $value = fn (string $key): string => trim((string) ($environment[$key] ?? ''));
+        if ($value('FTB_MODPACK_ID') !== '') {
+            [$source, $id, $version] = ['ftb', $value('FTB_MODPACK_ID'), $value('FTB_MODPACK_VERSION_ID')];
+        } elseif ($value('PROJECT_ID') !== '') {
+            $curseforge = str_contains(mb_strtolower($eggName), 'curseforge')
+                || (! str_contains(mb_strtolower($eggName), 'modrinth') && array_key_exists('API_KEY', $environment) && ctype_digit($value('PROJECT_ID')));
+            [$source, $id, $version] = [$curseforge ? 'curseforge' : 'modrinth', $value('PROJECT_ID'), $value('VERSION_ID')];
+        } else {
+            return null;
+        }
+        if (Pack::split($source.':'.$id) === null) {
+            return null;
+        }
+
+        return ['modpack' => $source.':'.$id, 'modpack_version' => preg_match('/^[A-Za-z0-9._-]{1,128}$/', $version) ? $version : null];
     }
 
     /** @param  array<string, string>  $environment */
