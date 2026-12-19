@@ -76,7 +76,7 @@ final class PackUpdate
         if (self::$source !== null) {
             return (self::$source)($server);
         }
-        $current = CurrentSoftware::of((string) $server->egg?->name);
+        $current = CurrentSoftware::of((string) $server->egg->name);
         if (($current['type'] ?? null) !== 'modpack') {
             return null;
         }
