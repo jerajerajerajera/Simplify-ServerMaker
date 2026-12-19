@@ -323,6 +323,12 @@ return [
         'installing' => 'Nový softvér sa inštaluje.',
         'wrong_name' => 'Napíšte presný názov servera.',
         'failed' => 'Softvér sa nepodarilo zmeniť. Pôvodné nastavenia sú späť.',
+        'toolkit' => [
+            'needed' => 'Aktualizácia alebo zmena softvéru tohto servera je v Simplify Toolkit.',
+            'only_new' => 'Server Maker vytvára iba nové servery.',
+            'install' => 'Nainštalovať Simplify Toolkit',
+            'ask' => 'Požiadajte správcu o inštaláciu Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Počkajte, kým server dokončí inštaláciu.',
             'running' => 'Najprv zastavte server.',

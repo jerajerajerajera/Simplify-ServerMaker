@@ -323,6 +323,12 @@ return [
         'installing' => '正在安装新软件。',
         'wrong_name' => '请准确输入服务器名称。',
         'failed' => '无法更换软件。已恢复原来的设置。',
+        'toolkit' => [
+            'needed' => '更新或更换此服务器的软件请在 Simplify Toolkit 中进行。',
+            'only_new' => 'Server Maker 只用于创建新服务器。',
+            'install' => '安装 Simplify Toolkit',
+            'ask' => '请让管理员安装 Simplify Toolkit。',
+        ],
         'blocked' => [
             'installing' => '请等待服务器安装完成。',
             'running' => '请先停止服务器。',

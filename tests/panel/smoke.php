@@ -67,6 +67,7 @@ use Simplify\ServerMaker\ServerMakerAddon;
 use Simplify\ServerMaker\ServerMakerPlugin;
 use Simplify\ServerMaker\Settings;
 use Simplify\ServerMaker\Software\ChangeSoftware;
+use Simplify\ServerMaker\Software\ConfirmName;
 use Simplify\ServerMaker\Software\Startup;
 use Simplify\ServerMaker\Steam\SteamKeys;
 use Simplify\Subdomains\Subdomains;
@@ -462,50 +463,27 @@ step('a required variable the egg leaves empty, as in the real Paper egg, does n
     }
 });
 
-step('Server software is offered for Minecraft Java, checked before it reinstalls, and undone when the reinstall fails', function () use ($admin) {
+step('Server software without Toolkit says it is in Toolkit; the old settings come back when a reinstall fails', function () use ($admin) {
     $paper = Egg::query()->where('name', 'Paper')->firstOrFail();
     $server = Server::factory()->create(['owner_id' => $admin->id, 'egg_id' => $paper->id, 'name' => 'smoke-software', 'installed_at' => now()]);
     Startup::write($server, ['egg_id' => $paper->id, 'image' => (string) $server->image, 'startup' => (string) $server->startup, 'environment' => ['MINECRAFT_VERSION' => '1.21.1']]);
     $before = Startup::of($server->fresh());
 
-    expectOk(http($admin, ServerSoftware::getUrl(panel: 'server', tenant: $server)), 'Server software');
-    Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('server'));
-    Filament\Facades\Filament::setTenant($server);
-    // Plain checks instead of Livewire's assertions: a failing PHPUnit assertion cannot report outside PHPUnit.
-    $test = Livewire\Livewire::actingAs($admin)->test(ServerSoftware::class);
-    $html = $test->html();
-    foreach (['Server software', 'Now: Paper 1.21.1', 'Type smoke-software to confirm', 'Installing other software reinstalls the server.'] as $text) {
+    // Server Maker only makes new servers: where Server software was, a short notice and, for an admin, Plugins.
+    $response = http($admin, ServerSoftware::getUrl(panel: 'server', tenant: $server));
+    expectOk($response, 'Server software');
+    $html = (string) $response->getContent();
+    foreach (['Updating or changing the software of this server is in Simplify Toolkit.', 'Install Simplify Toolkit', 'data-toolkit-needed'] as $text) {
         if (! str_contains($html, $text)) {
             throw new RuntimeException("the page does not show: $text");
         }
     }
-    $state = [$test->get('data.type'), $test->get('data.software'), $test->get('data.version')];
-    if ($state !== ['plugins', 'paper', '1.21.1']) {
-        throw new RuntimeException('the page does not start at the current software: '.json_encode($state));
+    if (str_contains($html, 'Type smoke-software to confirm')) {
+        throw new RuntimeException('the page still changes the software without Toolkit');
     }
-    if (! $test->instance()->getAction('install')->isDisabled()) {
-        throw new RuntimeException('Install works before the name is typed');
-    }
-    $test->set('data.type', 'vanilla')->set('data.confirm', 'smoke')->call('install');
-    if ($test->get('data.type') !== 'vanilla' || ! array_key_exists('data.confirm', $test->errors()->toArray())) {
-        throw new RuntimeException('a wrong name was accepted: '.json_encode($test->errors()->toArray()));
-    }
-    // Without Wings the server is not known to be stopped (and has no backup): nothing changes.
-    // SM-B28: the name as people see it, with other capitals and a space at the end.
-    $test->set('data.confirm', 'Smoke-Software ');
-    if ($test->instance()->getAction('install')->isDisabled()) {
-        throw new RuntimeException('Install stays disabled for the name with other capitals and a space');
-    }
-    $test->set('data.confirm', 'smoke-software');
-    if ($test->instance()->getAction('install')->isDisabled()) {
-        throw new RuntimeException('Install stays disabled after the name is typed');
-    }
-    $test->call('install');
-    if ($test->errors()->isNotEmpty()) {
-        throw new RuntimeException('validation: '.json_encode($test->errors()->toArray()));
-    }
-    if (Startup::of($server->fresh()) !== $before) {
-        throw new RuntimeException('the software changed while the server was not stopped');
+    // SM-B28: the name as people see it, with other capitals and a space at the end (an older Toolkit still uses it).
+    if (! ConfirmName::matches('smoke-software', 'Smoke-Software ')) {
+        throw new RuntimeException('the name with other capitals and a space is refused');
     }
 
     // The reinstall cannot reach Wings: the old egg, image, command and variables come back.

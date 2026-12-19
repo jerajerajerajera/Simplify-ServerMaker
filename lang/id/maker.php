@@ -323,6 +323,12 @@ return [
         'installing' => 'Perangkat lunak baru sedang dipasang.',
         'wrong_name' => 'Ketik nama server dengan tepat.',
         'failed' => 'Perangkat lunak tidak dapat diganti. Pengaturan lama dikembalikan.',
+        'toolkit' => [
+            'needed' => 'Memperbarui atau mengganti perangkat lunak server ini dilakukan di Simplify Toolkit.',
+            'only_new' => 'Server Maker hanya membuat server baru.',
+            'install' => 'Pasang Simplify Toolkit',
+            'ask' => 'Minta administrator Anda memasang Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Tunggu sampai server selesai dipasang.',
             'running' => 'Hentikan server dulu.',

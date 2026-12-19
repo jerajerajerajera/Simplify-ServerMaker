@@ -323,6 +323,12 @@ return [
         'installing' => 'Den nya programvaran installeras.',
         'wrong_name' => 'Skriv serverns namn exakt.',
         'failed' => 'Programvaran kunde inte bytas. De gamla inställningarna är tillbaka.',
+        'toolkit' => [
+            'needed' => 'Uppdatera eller byta programvara för den här servern gör du i Simplify Toolkit.',
+            'only_new' => 'Server Maker skapar bara nya servrar.',
+            'install' => 'Installera Simplify Toolkit',
+            'ask' => 'Be din administratör att installera Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Vänta tills servern har installerats klart.',
             'running' => 'Stoppa servern först.',

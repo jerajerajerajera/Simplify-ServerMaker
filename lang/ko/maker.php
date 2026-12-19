@@ -323,6 +323,12 @@ return [
         'installing' => '새 소프트웨어를 설치하는 중입니다.',
         'wrong_name' => '서버 이름을 정확히 입력하세요.',
         'failed' => '소프트웨어를 바꾸지 못했습니다. 이전 설정으로 돌아갔습니다.',
+        'toolkit' => [
+            'needed' => '이 서버의 소프트웨어 업데이트나 변경은 Simplify Toolkit에서 합니다.',
+            'only_new' => 'Server Maker는 새 서버만 만듭니다.',
+            'install' => 'Simplify Toolkit 설치',
+            'ask' => '관리자에게 Simplify Toolkit 설치를 요청하세요.',
+        ],
         'blocked' => [
             'installing' => '서버 설치가 끝날 때까지 기다리세요.',
             'running' => '먼저 서버를 중지하세요.',

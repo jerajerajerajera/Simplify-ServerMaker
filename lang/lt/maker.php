@@ -323,6 +323,12 @@ return [
         'installing' => 'Nauja programinė įranga diegiama.',
         'wrong_name' => 'Įrašykite tikslų serverio pavadinimą.',
         'failed' => 'Programinės įrangos pakeisti nepavyko. Senieji nustatymai grąžinti.',
+        'toolkit' => [
+            'needed' => 'Šio serverio programinė įranga atnaujinama ar keičiama Simplify Toolkit.',
+            'only_new' => 'Server Maker tik kuria naujus serverius.',
+            'install' => 'Įdiegti Simplify Toolkit',
+            'ask' => 'Paprašykite administratoriaus įdiegti Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Palaukite, kol serveris baigs diegimą.',
             'running' => 'Pirmiausia sustabdykite serverį.',

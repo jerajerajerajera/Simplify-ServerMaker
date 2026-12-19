@@ -323,6 +323,12 @@ return [
         'installing' => '新しいソフトウェアをインストールしています。',
         'wrong_name' => 'サーバー名を正確に入力してください。',
         'failed' => 'ソフトウェアを変更できませんでした。元の設定に戻しました。',
+        'toolkit' => [
+            'needed' => 'このサーバーのソフトウェアの更新や変更は Simplify Toolkit で行います。',
+            'only_new' => 'Server Maker は新しいサーバーを作るだけです。',
+            'install' => 'Simplify Toolkit をインストール',
+            'ask' => '管理者に Simplify Toolkit のインストールを依頼してください。',
+        ],
         'blocked' => [
             'installing' => 'サーバーのインストールが終わるまで待ってください。',
             'running' => '先にサーバーを停止してください。',
