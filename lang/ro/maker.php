@@ -323,6 +323,12 @@ return [
         'installing' => 'Noul software se instalează.',
         'wrong_name' => 'Scrie exact numele serverului.',
         'failed' => 'Software-ul nu a putut fi schimbat. Setările vechi au revenit.',
+        'toolkit' => [
+            'needed' => 'Actualizarea sau schimbarea software-ului acestui server se face în Simplify Toolkit.',
+            'only_new' => 'Server Maker creează doar servere noi.',
+            'install' => 'Instalează Simplify Toolkit',
+            'ask' => 'Roagă-ți administratorul să instaleze Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Așteaptă până termină serverul instalarea.',
             'running' => 'Oprește mai întâi serverul.',

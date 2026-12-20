@@ -323,6 +323,12 @@ return [
         'installing' => 'Uutta ohjelmistoa asennetaan.',
         'wrong_name' => 'Kirjoita palvelimen nimi tarkasti.',
         'failed' => 'Ohjelmistoa ei voitu vaihtaa. Vanhat asetukset palautettiin.',
+        'toolkit' => [
+            'needed' => 'Tämän palvelimen ohjelmiston päivitys tai vaihto tehdään Simplify Toolkitissa.',
+            'only_new' => 'Server Maker tekee vain uusia palvelimia.',
+            'install' => 'Asenna Simplify Toolkit',
+            'ask' => 'Pyydä ylläpitäjää asentamaan Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Odota, että palvelimen asennus valmistuu.',
             'running' => 'Pysäytä palvelin ensin.',

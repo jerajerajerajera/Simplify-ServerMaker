@@ -323,6 +323,12 @@ return [
         'installing' => 'Az új szoftver telepítése folyamatban.',
         'wrong_name' => 'Írd be pontosan a szerver nevét.',
         'failed' => 'A szoftvert nem sikerült cserélni. A régi beállítások visszaálltak.',
+        'toolkit' => [
+            'needed' => 'A szerver szoftverének frissítése vagy cseréje a Simplify Toolkitben történik.',
+            'only_new' => 'A Server Maker csak új szervereket készít.',
+            'install' => 'Simplify Toolkit telepítése',
+            'ask' => 'Kérd meg az adminisztrátort, hogy telepítse a Simplify Toolkitet.',
+        ],
         'blocked' => [
             'installing' => 'Várd meg, amíg a szerver telepítése befejeződik.',
             'running' => 'Előbb állítsd le a szervert.',

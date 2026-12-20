@@ -323,6 +323,12 @@ return [
         'installing' => 'Den nye software installeres.',
         'wrong_name' => 'Skriv servernavnet præcist.',
         'failed' => 'Softwaren kunne ikke skiftes. De gamle indstillinger er tilbage.',
+        'toolkit' => [
+            'needed' => 'Opdatering eller skift af denne servers software sker i Simplify Toolkit.',
+            'only_new' => 'Server Maker laver kun nye servere.',
+            'install' => 'Installér Simplify Toolkit',
+            'ask' => 'Bed din administrator om at installere Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Vent, til serveren er færdig med at installere.',
             'running' => 'Stop serveren først.',

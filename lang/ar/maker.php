@@ -323,6 +323,12 @@ return [
         'installing' => 'يجري تثبيت البرنامج الجديد.',
         'wrong_name' => 'اكتب اسم الخادم كما هو بالضبط.',
         'failed' => 'تعذر تغيير البرنامج. عادت الإعدادات القديمة.',
+        'toolkit' => [
+            'needed' => 'تحديث برنامج هذا الخادم أو تغييره يتم في Simplify Toolkit.',
+            'only_new' => 'Server Maker ينشئ خوادم جديدة فقط.',
+            'install' => 'تثبيت Simplify Toolkit',
+            'ask' => 'اطلب من المسؤول تثبيت Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'انتظر حتى ينتهي تثبيت الخادم.',
             'running' => 'أوقف الخادم أولًا.',

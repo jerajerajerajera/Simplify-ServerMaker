@@ -323,6 +323,12 @@ return [
         'installing' => 'Yeni yazılım kuruluyor.',
         'wrong_name' => 'Sunucu adını tam olarak yazın.',
         'failed' => 'Yazılım değiştirilemedi. Eski ayarlar geri yüklendi.',
+        'toolkit' => [
+            'needed' => 'Bu sunucunun yazılımını güncellemek veya değiştirmek Simplify Toolkit\'te yapılır.',
+            'only_new' => 'Server Maker yalnızca yeni sunucular oluşturur.',
+            'install' => 'Simplify Toolkit\'i kur',
+            'ask' => 'Yöneticinizden Simplify Toolkit\'i kurmasını isteyin.',
+        ],
         'blocked' => [
             'installing' => 'Sunucunun kurulumu bitirmesini bekleyin.',
             'running' => 'Önce sunucuyu durdurun.',

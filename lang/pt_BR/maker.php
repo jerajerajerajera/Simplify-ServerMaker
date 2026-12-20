@@ -323,6 +323,12 @@ return [
         'installing' => 'O novo software está sendo instalado.',
         'wrong_name' => 'Digite o nome exato do servidor.',
         'failed' => 'Não foi possível trocar o software. As configurações antigas voltaram.',
+        'toolkit' => [
+            'needed' => 'Atualizar ou trocar o software deste servidor é feito no Simplify Toolkit.',
+            'only_new' => 'O Server Maker só cria servidores novos.',
+            'install' => 'Instalar Simplify Toolkit',
+            'ask' => 'Peça ao seu administrador para instalar o Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Espere o servidor terminar a instalação.',
             'running' => 'Pare o servidor primeiro.',

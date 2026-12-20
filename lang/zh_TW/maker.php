@@ -323,6 +323,12 @@ return [
         'installing' => '正在安裝新軟體。',
         'wrong_name' => '請準確輸入伺服器名稱。',
         'failed' => '無法更換軟體。已還原原本的設定。',
+        'toolkit' => [
+            'needed' => '更新或更換此伺服器的軟體請在 Simplify Toolkit 中進行。',
+            'only_new' => 'Server Maker 只用於建立新伺服器。',
+            'install' => '安裝 Simplify Toolkit',
+            'ask' => '請要求管理員安裝 Simplify Toolkit。',
+        ],
         'blocked' => [
             'installing' => '請等候伺服器安裝完成。',
             'running' => '請先停止伺服器。',

@@ -21,9 +21,11 @@ use Simplify\ServerMaker\Filament\Server\Pages\ServerSoftware;
 use Simplify\ServerMaker\Games\BundledEggs;
 use Simplify\ServerMaker\Modpacks\CurseForge;
 use Simplify\ServerMaker\Modpacks\Remote;
+use Simplify\ServerMaker\ServerSettings\SoftwareSection;
 use Simplify\ServerMaker\ServerSettings\ToolkitSections;
 use Simplify\ServerMaker\Settings;
 use Simplify\ServerMaker\Software\Startup;
+use Simplify\ServerMaker\Toolkit;
 use Simplify\Toolkit\Filament\Server\Pages\ServerSettings;
 use Simplify\Toolkit\Services\AutomaticBackups;
 use Simplify\Toolkit\Services\Keys;
@@ -68,12 +70,14 @@ step('the Resources step offers an own backup schedule with the panel\'s values'
         ->assertSet('data.backup_keep', (int) $panel->keep);
 });
 
-step('Server software and Performance are sections of Toolkit\'s server settings, with its one Save, not pages of their own', function () use ($admin) {
+step('Performance is a section of Toolkit\'s server settings; Server software is Toolkit\'s own, never twice', function () use ($admin) {
     $ours = array_filter(iterator_to_array(app()->tagged(SettingsSections::TAG)), fn ($sections) => $sections instanceof ToolkitSections);
     if (count($ours) !== 1) {
         throw new RuntimeException('Toolkit does not see the Server Maker\'s sections');
     }
     $sections = reset($ours);
+    // A Toolkit with its own Server software: Server Maker leaves its own out. An older one keeps Server Maker's.
+    $own = Toolkit::has(Toolkit::SERVER_SOFTWARE);
     $paper = Egg::query()->where('name', 'Paper')->firstOrFail();
     // The smoke's node has no memory limit, so new limits fit.
     $node = Node::query()->where('name', 'smoke-maker')->firstOrFail();
@@ -86,53 +90,58 @@ step('Server software and Performance are sections of Toolkit\'s server settings
         throw new RuntimeException('the Server software or Performance page still opens next to the sections');
     }
     $headings = array_map(fn ($section) => (string) $section->getHeading(), $sections->serverSettingsSections($server));
-    if ($headings !== ['Server software', 'Performance']) {
-        throw new RuntimeException('the sections are not Server software and Performance: '.json_encode($headings));
+    if ($headings !== ($own ? ['Performance'] : ['Server software', 'Performance'])) {
+        throw new RuntimeException('the sections are not as expected: '.json_encode($headings));
     }
-    // On Toolkit's page, after its own sections: the head with what runs now, the limits.
+    // On Toolkit's page, after its own sections: Server software once (Toolkit's or ours), the limits.
     $html = Livewire::actingAs($admin)->test(ServerSettings::class)->html();
-    foreach (['Server software', 'Now: Paper 1.21.1', 'Type smoke-settings to confirm', 'Performance', 'New limits apply after the next restart.'] as $text) {
+    foreach (['Server software', 'Type smoke-settings to confirm', 'Performance', 'New limits apply after the next restart.'] as $text) {
         if (! str_contains($html, $text)) {
             throw new RuntimeException("Toolkit's server settings do not show: $text");
         }
     }
+    if (substr_count($html, 'Type smoke-settings to confirm') !== 1) {
+        throw new RuntimeException('Server software shows twice');
+    }
     $state = $sections->serverSettingsFill($server);
-    if ([$state['type'], $state['software'], $state['version'], $state['ram']] !== ['plugins', 'paper', '1.21.1', '4']) {
+    if ((string) $state['ram'] !== '4' || ($own && array_key_exists('type', $state))) {
         throw new RuntimeException('the sections do not start at the server: '.json_encode($state));
     }
-    // New limits save; the software stays, because its name was not typed.
+    // New limits save.
     if (! $sections->serverSettingsSave($server, [...$state, 'ram' => 'custom', 'ram_custom' => 6]) || (int) $server->fresh()->memory !== 6144) {
         throw new RuntimeException('Save did not apply the new RAM: '.$server->fresh()->memory);
     }
-    // Other software with a wrong name: an error on the confirm field of this part of the page, nothing reinstalls.
+
+    // Server Maker's own Server software, for an older Toolkit: it starts at the server and checks the name.
+    $fill = SoftwareSection::fill($server->fresh());
+    if ([$fill['type'], $fill['software'], $fill['version']] !== ['plugins', 'paper', '1.21.1']) {
+        throw new RuntimeException('Server software does not start at the server: '.json_encode($fill));
+    }
     try {
-        $sections->serverSettingsSave($server->fresh(), [...$sections->serverSettingsFill($server->fresh()), 'type' => 'vanilla', 'software' => null, 'confirm' => 'smoke']);
+        SoftwareSection::install($server->fresh(), [...$fill, 'type' => 'vanilla', 'software' => null, 'confirm' => 'smoke']);
         throw new LogicException('a wrong name was accepted');
     } catch (ValidationException $exception) {
-        if (! array_key_exists('data.sections.simplify-servermaker.confirm', $exception->errors())) {
+        if (! array_key_exists('data.confirm', $exception->errors())) {
             throw new RuntimeException('the error is not on the confirm field: '.json_encode($exception->errors()));
         }
     }
-    // SM-B25: the name as people see it is accepted: other capitals and a space at the end are no wrong name. The
-    // server has no recent backup, so nothing reinstalls.
+    // SM-B25: the name as people see it is accepted. The server has no recent backup, so nothing reinstalls.
     try {
-        $sections->serverSettingsSave($server->fresh(), [...$sections->serverSettingsFill($server->fresh()), 'type' => 'vanilla', 'software' => null, 'confirm' => 'Smoke-Settings ']);
+        SoftwareSection::install($server->fresh(), [...$fill, 'type' => 'vanilla', 'software' => null, 'confirm' => 'Smoke-Settings ']);
     } catch (ValidationException $exception) {
         throw new RuntimeException('the name with other capitals and a space was refused: '.json_encode($exception->errors()));
     }
     // SM-B26: a modpack server starts at the pack and version it runs.
     $ftb = BundledEggs::import('egg-ftb-server.json', fn () => Egg::query()->where('name', 'FTB Server')->first());
     Startup::write($server, ['egg_id' => $ftb->id, 'image' => (string) $server->image, 'startup' => (string) $ftb->startup, 'environment' => ['FTB_MODPACK_ID' => '135', 'FTB_MODPACK_VERSION_ID' => '100577']]);
-    $pack = $sections->serverSettingsFill($server->fresh());
+    $pack = SoftwareSection::fill($server->fresh());
     if ([$pack['type'], $pack['modpack'] ?? null, $pack['modpack_version'] ?? null] !== ['modpack', 'ftb:135', '100577']) {
         throw new RuntimeException('the modpack server does not start at its pack: '.json_encode($pack));
     }
-    // SM-B27: Save on a modpack server without a change does not ask for the name. The version list sends the FTB
-    // version id back as a number and the empty name field as null.
-    try {
-        $sections->serverSettingsSave($server->fresh(), [...$pack, 'modpack_version' => 100577, 'confirm' => null]);
-    } catch (ValidationException $exception) {
-        throw new RuntimeException('Save on an unchanged modpack server asks for the name: '.json_encode($exception->errors()));
+    // SM-B27: an unchanged modpack server is no change. The version list sends the FTB version id back as a number
+    // and the empty name field as null.
+    if (SoftwareSection::changed($server->fresh(), [...$pack, 'modpack_version' => 100577, 'confirm' => null])) {
+        throw new RuntimeException('Save on an unchanged modpack server asks for the name');
     }
     $server->delete();
 });

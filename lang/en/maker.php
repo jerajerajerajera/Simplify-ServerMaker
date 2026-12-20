@@ -323,6 +323,12 @@ return [
         'installing' => 'The new software is being installed.',
         'wrong_name' => 'Type the exact server name.',
         'failed' => 'The software could not be changed. The old settings are back.',
+        'toolkit' => [
+            'needed' => 'Updating or changing the software of this server is in Simplify Toolkit.',
+            'only_new' => 'Server Maker only makes new servers.',
+            'install' => 'Install Simplify Toolkit',
+            'ask' => 'Ask your administrator to install Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Wait until the server has finished installing.',
             'running' => 'Stop the server first.',

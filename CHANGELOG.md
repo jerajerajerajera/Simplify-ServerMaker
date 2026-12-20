@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- Server software for existing servers is in Simplify Toolkit now: Server Maker only makes new servers. With a Toolkit
+  that has it, Server Maker's own section is left out, so it never shows twice. Without Toolkit, the Server software
+  page says it is in Toolkit, with a button to Plugins for an administrator. An older Toolkit keeps Server Maker's.
+
 ## 2.0.0-rc.7
 
 - Fixed: updating a modpack under a server's Settings no longer refuses the server name you typed to confirm with "Type the exact server name." Spaces at the ends, double spaces and capitals no longer count. Thanks to Jeroen for the report.

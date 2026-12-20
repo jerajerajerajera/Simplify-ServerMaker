@@ -323,6 +323,12 @@ return [
         'installing' => 'Phần mềm mới đang được cài.',
         'wrong_name' => 'Nhập chính xác tên máy chủ.',
         'failed' => 'Không thể đổi phần mềm. Cài đặt cũ đã được khôi phục.',
+        'toolkit' => [
+            'needed' => 'Cập nhật hoặc đổi phần mềm của máy chủ này được làm trong Simplify Toolkit.',
+            'only_new' => 'Server Maker chỉ tạo máy chủ mới.',
+            'install' => 'Cài Simplify Toolkit',
+            'ask' => 'Hãy nhờ quản trị viên cài Simplify Toolkit.',
+        ],
         'blocked' => [
             'installing' => 'Chờ máy chủ cài đặt xong.',
             'running' => 'Hãy dừng máy chủ trước.',

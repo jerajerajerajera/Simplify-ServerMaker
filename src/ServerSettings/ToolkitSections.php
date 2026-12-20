@@ -22,6 +22,15 @@ final class ToolkitSections
         return Toolkit::has(Toolkit::SETTINGS_SECTIONS);
     }
 
+    /**
+     * Server software for existing servers belongs to Toolkit. An older Toolkit without its own keeps Server Maker's
+     * section, so nobody loses it while the two are updated one after the other.
+     */
+    private static function software(Server $server): bool
+    {
+        return ! Toolkit::has(Toolkit::SERVER_SOFTWARE) && SoftwareSection::canUse($server);
+    }
+
     public function serverSettingsKey(): string
     {
         return self::KEY;
@@ -31,7 +40,7 @@ final class ToolkitSections
     public function serverSettingsSections(Server $server): array
     {
         return array_values(array_filter([
-            SoftwareSection::canUse($server) ? SoftwareSection::make($server) : null,
+            self::software($server) ? SoftwareSection::make($server) : null,
             user() !== null ? PerformanceSection::make($server) : null,
         ]));
     }
@@ -40,7 +49,7 @@ final class ToolkitSections
     public function serverSettingsFill(Server $server): array
     {
         return [
-            ...(SoftwareSection::canUse($server) ? SoftwareSection::fill($server) : []),
+            ...(self::software($server) ? SoftwareSection::fill($server) : []),
             ...PerformanceSection::fill($server),
         ];
     }
@@ -57,7 +66,7 @@ final class ToolkitSections
             if (PerformanceSection::canChange($server) && PerformanceSection::changed($server, $state)) {
                 PerformanceSection::save($server, $state);
             }
-            if (SoftwareSection::canUse($server) && SoftwareSection::changed($server, $state)) {
+            if (self::software($server) && SoftwareSection::changed($server, $state)) {
                 return SoftwareSection::install($server, $state);
             }
         } catch (ValidationException $exception) {

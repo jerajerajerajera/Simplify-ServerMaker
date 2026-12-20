@@ -36,8 +36,8 @@ give it a name, choose the resources and press Create. It works on its own, and 
 
 ### After a server is made
 
-- Server software: switch the Minecraft type, version or modpack. It needs a recent backup and the server's name to
-  confirm, and the old settings come back when it fails.
+- Server software (other type, version or modpack) is in Simplify Toolkit. Without Toolkit, the Server software page
+  says so; with an older Toolkit, Server Maker's own section stays on its Settings page.
 - Performance: change CPU, RAM and disk within the limits, and the number of extra ports.
 
 ### Servers made by users

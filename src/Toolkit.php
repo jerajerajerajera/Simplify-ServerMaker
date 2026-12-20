@@ -22,6 +22,9 @@ final class Toolkit
 
     public const SETTINGS_SECTIONS = 'Simplify\\Toolkit\\Services\\SettingsSections';
 
+    /** Toolkit's own Server software for existing servers; Server Maker then leaves its own out. */
+    public const SERVER_SOFTWARE = 'Simplify\\Toolkit\\Services\\ServerSoftware';
+
     private const VIEWS = 'simplify-toolkit';
 
     /**
