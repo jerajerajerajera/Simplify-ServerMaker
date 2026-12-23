@@ -580,6 +580,26 @@ step('a game from the egg index is offered, checked and added on Next', function
     $egg->delete();
 });
 
+step('a Minecraft type whose egg is not on the panel says so, instead of a Next that does nothing (SM-B32)', function () {
+    $customer = User::factory()->create();
+    $before = ['self_service' => (bool) Settings::get('self_service', false), 'import_eggs' => (bool) Settings::get('import_eggs', false)];
+    Settings::put(['self_service' => true, 'import_eggs' => false]);
+    $missing = Egg::query()->whereRaw('LOWER(name) like ?', ['%velocity%'])->exists() ? null : 'velocity';
+    if ($missing === null) {
+        throw new RuntimeException('this panel has the Velocity egg, so the check has nothing to miss');
+    }
+    try {
+        Livewire\Livewire::actingAs($customer)->test(ServerMaker::class)
+            ->call('pickGame', 'minecraft', 'proxy')->set('data.software', $missing)
+            ->call('prepareEgg')
+            ->assertHasErrors('data.type')
+            ->assertNotified(__('simplify-servermaker::maker.minecraft.egg_missing'));
+    } finally {
+        Settings::put($before);
+        User::withoutEvents(fn () => $customer->delete());
+    }
+});
+
 step('a draft is only saved with Save, and opened again on the next step (SM-B24)', function () use ($admin) {
     Draft::query()->where('user_id', $admin->id)->delete();
     $maker = Livewire\Livewire::actingAs($admin)->test(ServerMaker::class)
