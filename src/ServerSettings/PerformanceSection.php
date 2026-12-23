@@ -28,6 +28,9 @@ final class PerformanceSection
 {
     private const FIELDS = ['ram', 'ram_custom', 'cpu', 'cpu_custom', 'disk', 'disk_custom', 'extra_ports'];
 
+    /** The form's fields and the server's columns. */
+    private const LIMITS = ['ram' => 'memory', 'cpu' => 'cpu', 'disk' => 'disk'];
+
     /** Administrators, and the owner when they may make servers themselves. */
     public static function canChange(Server $server): bool
     {
@@ -131,7 +134,7 @@ final class PerformanceSection
     }
 
     /**
-     * The new limits (checked against the allowance again when they are applied) and extra ports. What the server has
+     * The changed limits (checked against the allowance again when they are applied) and extra ports. What the server has
      * now may stay when it is over the allowance; any other amount has to fit in it. Errors are on data.<field>.
      *
      * @param  array<string, mixed>  $state
@@ -139,13 +142,19 @@ final class PerformanceSection
     public static function save(Server $server, array $state): void
     {
         abort_unless(self::canChange($server), 403);
-        $check = function () use ($state, $server): array {
-            return Resources::payload($state, Access::resourceLimits($server), self::keep($server));
-        };
+        // SM-B31: only what someone changed. The form shows 1.5 GB as 1 GB and an unlimited server with the usual
+        // amount, so saving what it shows would give the server other limits.
+        $fill = self::fill($server);
+        $changed = array_filter(self::LIMITS, fn (string $resource) => (string) ($state[$resource] ?? '') !== $fill[$resource], ARRAY_FILTER_USE_KEY);
+        $same = array_diff_key(self::current($server), $changed);
+        $check = fn (): array => Resources::payload([...$state, ...$same], Access::resourceLimits($server), [...self::keep($server), ...$same]);
         $recheck = function () use ($check): void {
             $check();
         };
-        ChangeResources::apply($server, $check(), Access::admin() ? null : $recheck);
+        $resources = array_intersect_key($check(), array_flip($changed));
+        if ($resources !== []) {
+            ChangeResources::apply($server, $resources, Access::admin() ? null : $recheck);
+        }
         $ports = (int) $state['extra_ports'];
         if ($ports !== ExtraPorts::count($server)) {
             abort_unless($ports >= 0 && $ports <= self::maxPorts(), 422);
