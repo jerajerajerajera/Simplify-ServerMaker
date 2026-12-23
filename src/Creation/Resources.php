@@ -45,6 +45,20 @@ final class Resources
         return array_values(array_filter($values, fn (int $value) => $value >= 1 && $value <= $limit));
     }
 
+    /**
+     * The presets for an existing server: the usual ones up to the limit, and always the amount it has now, also when
+     * that is over the limit. Without it a form with this field could not save anything (SM-B29).
+     *
+     * @return list<int>
+     */
+    public static function presetsFor(string $resource, int $current, ?int $limit = null): array
+    {
+        $values = array_values(array_unique([...self::presets($resource, $current, $limit), $current]));
+        sort($values);
+
+        return $values;
+    }
+
     /** The form value for a starting amount: the preset itself, or "custom" when it is not one. */
     public static function choice(int $value, array $presets): string
     {
@@ -56,21 +70,22 @@ final class Resources
      *
      * @param  array<string, mixed>  $state
      * @param  array{ram: int, cpu: int, disk: int}|null  $limits  null for administrators
+     * @param  array<string, int>  $keep  amounts an existing server may keep although they are over the limits
      * @return array{memory: int, cpu: int, disk: int}
      */
-    public static function payload(array $state, ?array $limits = null): array
+    public static function payload(array $state, ?array $limits = null, array $keep = []): array
     {
         $ram = self::amount($state, 'ram');
         $cpu = self::amount($state, 'cpu');
         $disk = self::amount($state, 'disk');
         $limits ??= self::MAX;
-        if ($ram < 1 || $ram > $limits['ram']) {
+        if ($ram < 1 || ($ram > $limits['ram'] && $ram !== ($keep['ram'] ?? null))) {
             self::fail('ram', __('simplify-servermaker::maker.resources.ram_range', ['max' => $limits['ram']]));
         }
-        if ($cpu < 1 || $cpu > $limits['cpu']) {
+        if ($cpu < 1 || ($cpu > $limits['cpu'] && $cpu !== ($keep['cpu'] ?? null))) {
             self::fail('cpu', __('simplify-servermaker::maker.resources.cpu_range', ['max' => $limits['cpu']]));
         }
-        if ($disk < 1024 || $disk > $limits['disk']) {
+        if ($disk < 1024 || ($disk > $limits['disk'] && $disk !== ($keep['disk'] ?? null))) {
             self::fail('disk', __('simplify-servermaker::maker.resources.disk_range', ['max' => self::gb($limits['disk'])]));
         }
 

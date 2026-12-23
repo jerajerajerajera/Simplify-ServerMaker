@@ -154,6 +154,34 @@ step('CurseForge modpacks use Toolkit\'s CurseForge key, so the panel has one ke
     if ($key !== 'ci-toolkit-curseforge-key') {
         throw new RuntimeException('the Server Maker does not use Toolkit\'s key');
     }
+    // SM-B30: without a key an administrator is sent to where the field is: Toolkit's settings, not Server Maker's.
+    if (CurseForge::missingKeyLine() !== 'curseforge_off_toolkit' || ! str_contains(__('simplify-servermaker::maker.modpack.curseforge_off_toolkit'), 'in the Toolkit settings')) {
+        throw new RuntimeException('the line about the CurseForge key names the wrong page: '.json_encode(CurseForge::missingKeyLine()));
+    }
+});
+
+step("someone over their allowance can still save the other fields of a server's settings", function () use ($admin) {
+    $owner = User::where('email', 'smoke-maker-over@example.com')->first() ?? User::factory()->create(['email' => 'smoke-maker-over@example.com']);
+    $owner->syncRoles([]);
+    $server = Server::factory()->create(['owner_id' => $owner->id, 'node_id' => Node::query()->firstOrFail()->id, 'name' => 'smoke-over', 'memory' => 4096, 'cpu' => 200, 'disk' => 20480]);
+    Settings::put(['self_service' => true, 'role_ids' => [], 'node_ids' => [], 'max_ram' => 2, 'max_disk' => 5, 'max_cpu' => 100]);
+    Filament::setCurrentPanel(Filament::getPanel('server'));
+    Filament::setTenant($server);
+    try {
+        $test = Livewire::actingAs($owner)->test(ServerSettings::class)->set('data.server.name', 'smoke-over-renamed')->call('save');
+        if ($test->errors()->isNotEmpty() || $server->fresh()->name !== 'smoke-over-renamed') {
+            throw new RuntimeException('SM-B29: the name does not save: '.json_encode($test->errors()->toArray()));
+        }
+        if ([(int) $server->fresh()->memory, (int) $server->fresh()->cpu, (int) $server->fresh()->disk] !== [4096, 200, 20480]) {
+            throw new RuntimeException('SM-B29: the limits changed');
+        }
+    } finally {
+        Settings::put(['self_service' => false, 'node_ids' => null, 'max_ram' => null, 'max_disk' => null, 'max_cpu' => null]);
+        Filament::setTenant(null);
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        auth()->setUser($admin);
+        $server->delete();
+    }
 });
 
 step("someone who is no administrator makes a CurseForge server only with a key of their own, never with the panel's", function () use ($admin) {

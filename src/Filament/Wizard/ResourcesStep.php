@@ -69,9 +69,10 @@ final class ResourcesStep
      *
      * @param  Closure(Get, string): int  $start
      * @param  Closure(string): ?int  $limit
+     * @param  bool  $keep  the starting amount is what a server has now: it stays a choice, also over the limit
      * @return list<Component>
      */
-    public static function amountFields(Closure $start, Closure $limit, Closure $t): array
+    public static function amountFields(Closure $start, Closure $limit, Closure $t, bool $keep = false): array
     {
         $fields = [];
         foreach (['ram', 'cpu', 'disk'] as $resource) {
@@ -79,9 +80,10 @@ final class ResourcesStep
                 ->label($t('resources.'.$resource))
                 ->view('simplify-servermaker::wizard.resources')
                 ->viewData(['resource' => $resource])
-                ->options(function (Get $get) use ($resource, $start, $limit, $t): array {
+                ->options(function (Get $get) use ($resource, $start, $limit, $t, $keep): array {
                     $options = [];
-                    foreach (Resources::presets($resource, $start($get, $resource), $limit($resource)) as $value) {
+                    $amounts = $keep ? Resources::presetsFor(...) : Resources::presets(...);
+                    foreach ($amounts($resource, $start($get, $resource), $limit($resource)) as $value) {
                         $options[(string) $value] = self::label($resource, $value, $t);
                     }
 
