@@ -25,6 +25,27 @@ final class MinecraftEggs
         return null;
     }
 
+    /**
+     * Whether a person can pick this type: its egg is on the panel for one of its software choices (for a modpack: for
+     * one of the pack sites), or they may add missing eggs. Otherwise it would only fail on the next step (SM-B32).
+     */
+    public static function available(string $type): bool
+    {
+        if (Access::mayImportEggs()) {
+            return true;
+        }
+        if ($type === 'modpack') {
+            return Sources::anyEgg();
+        }
+        foreach (array_keys(Minecraft::SOFTWARE[$type] ?? ['' => '']) as $software) {
+            if (self::find($type, (string) $software) !== null) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function ensure(string $type, ?string $software): ?Egg
     {
         $egg = self::find($type, $software);

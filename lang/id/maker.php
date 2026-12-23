@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Server Bedrock terbaru dipasang. Pemain di ponsel, konsol, dan Windows bergabung dengan alamat dan port. Pemain Java tidak bisa bergabung ke server Bedrock.',
         'proxy_help' => 'Versi terbaru dipasang. Tambahkan server-servermu ke konfigurasinya setelah instalasi.',
         'egg_missing' => 'Egg untuk jenis server ini belum ada di panel. Minta administrator membuat server jenis ini sekali.',
+        'not_here' => 'Tidak tersedia di sini',
         'egg_failed' => 'Egg untuk jenis server ini tidak bisa ditambahkan. Lihat log panel, atau impor di bagian Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Pilih versi modpack.',
         'curseforge_off' => 'Paket CurseForge muncul di sini setelah administrator menambahkan kunci API CurseForge di pengaturan Server Maker.',
         'curseforge_off_toolkit' => 'Paket CurseForge muncul di sini setelah administrator menambahkan kunci API CurseForge di pengaturan Toolkit.',
+        'curseforge_off_page' => 'Paket CurseForge muncul di sini setelah administrator menambahkan kunci API CurseForge. :page',
         'curseforge_own' => 'Paket CurseForge memerlukan kunci CurseForge milik Anda sendiri. Tambahkan di Koneksi pada menu akun Anda.',
         'invalid' => 'Pilih modpack dan salah satu versinya.',
         'wrong_egg' => 'Egg untuk modpack ini tidak punya variabel :name. Gunakan egg yang disertakan dengan Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Simpan',
         'saved' => 'Pengaturan disimpan',
         'who' => 'Siapa yang boleh membuat server',
+        'who_can' => 'Siapa yang boleh membuat server',
         'who_help' => 'Administrator selalu bisa membuat server. Aktifkan ini agar pengguna bisa membuat server sendiri, dalam batas di bawah.',
         'self_service' => 'Pengguna bisa membuat server',
         'roles' => 'Peran',

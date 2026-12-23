@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'A legújabb Bedrock szerver települ. A telefonos, konzolos és Windowsos játékosok a címmel és a porttal csatlakoznak. Java-játékosok nem tudnak Bedrock szerverre csatlakozni.',
         'proxy_help' => 'A legújabb verzió települ. A telepítés után add hozzá a szervereidet a konfigurációjához.',
         'egg_missing' => 'Az ehhez a szervertípushoz tartozó egg még nincs a panelen. Kérj meg egy adminisztrátort, hogy egyszer hozzon létre egy ilyen típusú szervert.',
+        'not_here' => 'Itt nem érhető el',
         'egg_failed' => 'Az ehhez a szervertípushoz tartozó egget nem sikerült hozzáadni. Nézd meg a panel naplóját, vagy importáld az Eggs alatt.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Válassz egy verziót a modpackből.',
         'curseforge_off' => 'A CurseForge-csomagok akkor jelennek meg itt, ha egy adminisztrátor megad egy CurseForge API-kulcsot a Server Maker beállításaiban.',
         'curseforge_off_toolkit' => 'A CurseForge-csomagok akkor jelennek meg itt, ha egy adminisztrátor megad egy CurseForge API-kulcsot a Toolkit beállításaiban.',
+        'curseforge_off_page' => 'A CurseForge-csomagok akkor jelennek meg itt, ha egy adminisztrátor megad egy CurseForge API-kulcsot. :page',
         'curseforge_own' => 'A CurseForge-csomagokhoz saját CurseForge-kulcs kell. Add meg a fiókmenü Kapcsolatok pontjában.',
         'invalid' => 'Válassz egy modpacket és annak egyik verzióját.',
         'wrong_egg' => 'A modpackhez tartozó eggből hiányzik a :name változó. Használd a Server Makerrel érkező egget.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Mentés',
         'saved' => 'Beállítások mentve',
         'who' => 'Ki hozhat létre szervert',
+        'who_can' => 'Ki hozhat létre szervert',
         'who_help' => 'Az adminisztrátorok mindig készíthetnek szervert. Kapcsold be, hogy a felhasználók saját szervereket készíthessenek az alábbi kereten belül.',
         'self_service' => 'A felhasználók készíthetnek szervert',
         'roles' => 'Szerepkörök',

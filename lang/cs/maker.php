@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Nainstaluje se nejnovější Bedrock server. Hráči na telefonech, konzolích a Windows se připojí pomocí adresy a portu. Hráči Java se na Bedrock server připojit nemohou.',
         'proxy_help' => 'Nainstaluje se nejnovější verze. Po instalaci přidej své servery do její konfigurace.',
         'egg_missing' => 'Egg pro tento typ serveru na panelu zatím není. Požádej administrátora, aby jednou vytvořil server tohoto typu.',
+        'not_here' => 'Tady není k dispozici',
         'egg_failed' => 'Egg pro tento typ serveru se nepodařilo přidat. Podívej se do logu panelu nebo ho importuj v sekci Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Vyber verzi modpacku.',
         'curseforge_off' => 'Balíčky z CurseForge se tu objeví, jakmile administrátor přidá CurseForge API klíč v nastavení Server Maker.',
         'curseforge_off_toolkit' => 'Balíčky z CurseForge se tu objeví, jakmile administrátor přidá CurseForge API klíč v nastavení Toolkit.',
+        'curseforge_off_page' => 'Balíčky z CurseForge se tu objeví, jakmile administrátor přidá CurseForge API klíč. :page',
         'curseforge_own' => 'Balíčky z CurseForge potřebují váš vlastní klíč CurseForge. Přidejte ho v části Propojení v nabídce účtu.',
         'invalid' => 'Vyber modpack a jednu z jeho verzí.',
         'wrong_egg' => 'Eggu pro tento modpack chybí proměnná :name. Použij egg, který je součástí Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Uložit',
         'saved' => 'Nastavení uloženo',
         'who' => 'Kdo smí vytvářet servery',
+        'who_can' => 'Kdo smí vytvářet servery',
         'who_help' => 'Správci mohou vždy vytvářet servery. Zapněte toto, aby si uživatelé mohli vytvářet vlastní servery v rámci limitu níže.',
         'self_service' => 'Uživatelé mohou vytvářet servery',
         'roles' => 'Role',

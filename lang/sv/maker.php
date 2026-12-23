@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Den senaste Bedrock-servern installeras. Spelare på mobiler, konsoler och Windows ansluter med adressen och porten. Java-spelare kan inte gå med i en Bedrock-server.',
         'proxy_help' => 'Den senaste versionen installeras. Lägg till dina servrar i dess konfiguration efter installationen.',
         'egg_missing' => 'Egget för den här servertypen finns inte på panelen än. Be en administratör att skapa en server av den här typen en gång.',
+        'not_here' => 'Inte tillgängligt här',
         'egg_failed' => 'Egget för den här servertypen kunde inte läggas till. Se panelloggen eller importera det under Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Välj en version av modpacket.',
         'curseforge_off' => 'CurseForge-paket visas här när en administratör har lagt till en CurseForge-API-nyckel i inställningarna för Server Maker.',
         'curseforge_off_toolkit' => 'CurseForge-paket visas här när en administratör har lagt till en CurseForge-API-nyckel i inställningarna för Toolkit.',
+        'curseforge_off_page' => 'CurseForge-paket visas här när en administratör har lagt till en CurseForge-API-nyckel. :page',
         'curseforge_own' => 'CurseForge-paket kräver din egen CurseForge-nyckel. Lägg till den under Anslutningar i din kontomeny.',
         'invalid' => 'Välj ett modpack och en av dess versioner.',
         'wrong_egg' => 'Egget för det här modpacket saknar variabeln :name. Använd egget som följer med Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Spara',
         'saved' => 'Inställningarna har sparats',
         'who' => 'Vem som får skapa servrar',
+        'who_can' => 'Vem som får skapa servrar',
         'who_help' => 'Administratörer kan alltid skapa servrar. Slå på detta för att låta användare skapa egna servrar inom gränsen nedan.',
         'self_service' => 'Användare kan skapa servrar',
         'roles' => 'Roller',

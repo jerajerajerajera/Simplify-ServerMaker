@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Se instala el servidor Bedrock más reciente. Los jugadores en móviles, consolas y Windows se unen con la dirección y el puerto. Los jugadores de Java no pueden unirse a un servidor Bedrock.',
         'proxy_help' => 'Se instala la versión más reciente. Añade tus servidores a su configuración después de la instalación.',
         'egg_missing' => 'El egg de este tipo de servidor aún no está en el panel. Pide a un administrador que cree una vez un servidor de este tipo.',
+        'not_here' => 'No disponible aquí',
         'egg_failed' => 'No se pudo añadir el egg de este tipo de servidor. Revisa el registro del panel o impórtalo en Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Elige una versión del modpack.',
         'curseforge_off' => 'Los packs de CurseForge aparecen aquí cuando un administrador añade una clave API de CurseForge en los ajustes de Server Maker.',
         'curseforge_off_toolkit' => 'Los packs de CurseForge aparecen aquí cuando un administrador añade una clave API de CurseForge en los ajustes de Toolkit.',
+        'curseforge_off_page' => 'Los packs de CurseForge aparecen aquí cuando un administrador añade una clave API de CurseForge. :page',
         'curseforge_own' => 'Los packs de CurseForge necesitan tu propia clave de CurseForge. Añádela en Conexiones, en el menú de tu cuenta.',
         'invalid' => 'Elige un modpack y una de sus versiones.',
         'wrong_egg' => 'Al egg de este modpack le falta la variable :name. Usa el egg que viene con Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Guardar',
         'saved' => 'Ajustes guardados',
         'who' => 'Quién puede crear servidores',
+        'who_can' => 'Quién puede crear servidores',
         'who_help' => 'Los administradores siempre pueden crear servidores. Actívalo para que los usuarios creen sus propios servidores, dentro del límite de abajo.',
         'self_service' => 'Los usuarios pueden crear servidores',
         'roles' => 'Roles',

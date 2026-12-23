@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Der neueste Bedrock-Server wird installiert. Spieler auf Handys, Konsolen und Windows verbinden sich mit Adresse und Port. Java-Spieler können keinem Bedrock-Server beitreten.',
         'proxy_help' => 'Die neueste Version wird installiert. Füge nach der Installation deine Server zu ihrer Konfiguration hinzu.',
         'egg_missing' => 'Das Egg für diesen Servertyp ist noch nicht im Panel. Bitte einen Administrator, einmal einen Server dieses Typs zu erstellen.',
+        'not_here' => 'Hier nicht verfügbar',
         'egg_failed' => 'Das Egg für diesen Servertyp konnte nicht hinzugefügt werden. Sieh im Panel-Log nach oder importiere es unter Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Wähle eine Version des Modpacks.',
         'curseforge_off' => 'CurseForge-Packs erscheinen hier, sobald ein Administrator in den Einstellungen von Server Maker einen CurseForge-API-Schlüssel hinterlegt.',
         'curseforge_off_toolkit' => 'CurseForge-Packs erscheinen hier, sobald ein Administrator in den Einstellungen von Toolkit einen CurseForge-API-Schlüssel hinterlegt.',
+        'curseforge_off_page' => 'CurseForge-Packs erscheinen hier, sobald ein Administrator einen CurseForge-API-Schlüssel hinterlegt. :page',
         'curseforge_own' => 'CurseForge-Packs brauchen deinen eigenen CurseForge-Schlüssel. Füge ihn unter Verbindungen in deinem Kontomenü hinzu.',
         'invalid' => 'Wähle ein Modpack und eine seiner Versionen.',
         'wrong_egg' => 'Dem Egg für dieses Modpack fehlt die Variable :name. Nutze das Egg, das mit Server Maker mitgeliefert wird.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Speichern',
         'saved' => 'Einstellungen gespeichert',
         'who' => 'Wer Server erstellen darf',
+        'who_can' => 'Wer Server erstellen darf',
         'who_help' => 'Administratoren können immer Server erstellen. Schalte dies ein, damit Benutzer eigene Server erstellen können, innerhalb des Kontingents unten.',
         'self_service' => 'Benutzer können Server erstellen',
         'roles' => 'Rollen',

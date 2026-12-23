@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Changed: a Minecraft type whose egg is not on the panel says "Not available here" on its card and cannot be picked. Someone who has no servers left sees that at once, instead of after five steps.
+- Changed: Create server has one blue button. The draft is kept with Keep draft when you leave with answers filled in; there is no Save next to Create server any more.
+- Changed: with the newest Simplify, its settings stand at their subject in the Admin menu: Who can create servers and Defaults for new servers under Servers, and the CurseForge key and Steam under Connections.
 - Fixed: someone whose server has more RAM, CPU, disk or extra ports than they may have now (for example because an administrator gave it more) could not save anything in that server's Settings, not even its name ("The selected RAM is invalid."). What the server has now stays as it is; a new amount still has to fit in what they may have.
 - Fixed: with Simplify Toolkit, the line about CurseForge packs in Create server now names the Toolkit settings, where the CurseForge key is, instead of the Server Maker settings.
 - Fixed: someone who may make servers but not add eggs could pick a Minecraft type whose egg is not on the panel yet, and Next on the following step then did nothing, without a word. It now says that the egg is missing and what to ask an administrator.

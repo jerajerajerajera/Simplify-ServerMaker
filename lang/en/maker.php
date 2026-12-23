@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'The newest Bedrock server is installed. Players on phones, consoles and Windows join with the address and port. Java players cannot join a Bedrock server.',
         'proxy_help' => 'The newest version is installed. Add your servers to its configuration after installation.',
         'egg_missing' => 'The egg for this server type is not on the panel yet. Ask an administrator to create a server of this type once.',
+        'not_here' => 'Not available here',
         'egg_failed' => 'The egg for this server type could not be added. See the panel log, or import it under Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Choose a version of the modpack.',
         'curseforge_off' => 'CurseForge packs appear here once an administrator adds a CurseForge API key in the Server Maker settings.',
         'curseforge_off_toolkit' => 'CurseForge packs appear here once an administrator adds a CurseForge API key in the Toolkit settings.',
+        'curseforge_off_page' => 'CurseForge packs appear here once an administrator adds a CurseForge API key. :page',
         'curseforge_own' => 'CurseForge packs need your own CurseForge key. Add it under Connections in your account menu.',
         'invalid' => 'Choose a modpack and one of its versions.',
         'wrong_egg' => 'The egg for this modpack misses the variable :name. Use the egg that comes with the Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Save',
         'saved' => 'Settings saved',
         'who' => 'Who may make servers',
+        'who_can' => 'Who can create servers',
         'who_help' => 'Administrators can always make servers. Turn this on to let users make their own servers, within the allowance below.',
         'self_service' => 'Users can make servers',
         'roles' => 'Roles',

@@ -32,9 +32,9 @@
                     @foreach ($front as $type)
                         @php($picked = ($data['game'] ?? null) === 'minecraft' && ($data['type'] ?? null) === $type)
                         <button type="button" class="smk-minecraft-type" aria-pressed="{{ $picked ? 'true' : 'false' }}"
-                            x-on:click="pick(@js($type))" :disabled="busy">
+                            @if (in_array($type, $missing, true)) disabled @else x-on:click="pick(@js($type))" :disabled="busy" @endif>
                             <strong>{{ $t('minecraft.types.' . $type . '.label') }}</strong>
-                            <small>{{ $t('minecraft.types.' . $type . '.help') }}</small>
+                            <small>{{ $t(in_array($type, $missing, true) ? 'minecraft.not_here' : 'minecraft.types.' . $type . '.help') }}</small>
                         </button>
                     @endforeach
                 </div>

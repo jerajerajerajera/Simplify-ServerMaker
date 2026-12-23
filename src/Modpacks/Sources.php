@@ -6,8 +6,10 @@ namespace Simplify\ServerMaker\Modpacks;
 
 use App\Models\Egg;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Simplify\ServerMaker\Games\BundledEggs;
+use Simplify\ServerMaker\Games\Minecraft;
 
 /** Every modpack site in one list: search, versions, Java and the egg. Answers are cached for a few minutes. */
 final class Sources
@@ -115,6 +117,19 @@ final class Sources
             600,
             fn () => self::get($source)->runtime($id, $version),
         );
+    }
+
+    /** Whether the panel has the egg of any pack site; the sites' packs all use one of the bundled eggs. */
+    public static function anyEgg(): bool
+    {
+        $names = [];
+        foreach (BundledEggs::manifest() as $file => $entry) {
+            if (! in_array($file, array_column(Minecraft::EGGS, 1), true)) {
+                $names[] = mb_strtolower((string) $entry['name']);
+            }
+        }
+
+        return Egg::query()->whereIn(DB::raw('LOWER(name)'), $names)->exists();
     }
 
     /** The egg for a pack: found by its name on the panel, else added from the bundled eggs. */

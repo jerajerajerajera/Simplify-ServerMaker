@@ -4,6 +4,12 @@
         $labels = $this->stepLabels();
         $t = fn (string $key, array $replace = []) => __('simplify-servermaker::maker.'.$key, $replace);
     @endphp
+    @if ($this->full())
+        <div class="smk smk-full" role="status">
+            <x-tabler-server-off aria-hidden="true" />
+            <p>{{ $t('access.no_servers_left') }}</p>
+        </div>
+    @else
     {{-- The steps in the bar follow Filament's wizard (its Alpine data on .fi-sc-wizard): read on clicks and every second,
          as Livewire may replace the wizard element. Inline, so it works after wire:navigate too. --}}
     {{-- The Minecraft versions come from Mojang (kept six hours). When they have to be asked, the step shows first and
@@ -43,9 +49,9 @@
             },
             destroy() { clearInterval(this.timer); },
         }">
-        {{-- Nothing is saved by itself (P-38): a change shows "Changes made", and Save keeps the answers as a draft
-             (saveDraft). Closing the popup or leaving with changes asks Save or Discard first. --}}
-        <form wire:submit="create" data-simplify-unsaved="data" data-simplify-save="saveDraft">
+        {{-- Nothing is saved by itself (P-38). Create server is the only blue button: there is no bar with a second one
+             (data-simplify-keep). Closing the popup or leaving with changes asks Keep draft or Discard first. --}}
+        <form wire:submit="create" data-simplify-unsaved="data" data-simplify-save="saveDraft" data-simplify-keep="{{ $t('draft.keep') }}">
             {{ $this->form }}
         </form>
         {{-- One bar at the bottom: Back and Next (the wizard footer underneath), with the steps and the draft in between. --}}
@@ -88,5 +94,6 @@
         </div>
     </div>
     {{-- Without Simplify: the same "Changes made" bar and the question before leaving. --}}
-    @include('simplify-servermaker::partials.unsaved', ['watch' => 'data', 'save' => 'saveDraft'])
+    @include('simplify-servermaker::partials.unsaved', ['watch' => 'data', 'save' => 'saveDraft', 'keep' => $t('draft.keep')])
+    @endif
 </x-filament-panels::page>

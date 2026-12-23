@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Máy chủ Bedrock mới nhất sẽ được cài. Người chơi trên điện thoại, máy chơi game và Windows vào bằng địa chỉ và cổng. Người chơi Java không thể vào máy chủ Bedrock.',
         'proxy_help' => 'Phiên bản mới nhất sẽ được cài. Sau khi cài, hãy thêm các máy chủ của bạn vào cấu hình của nó.',
         'egg_missing' => 'Egg cho loại máy chủ này chưa có trên panel. Hãy nhờ quản trị viên tạo một máy chủ loại này một lần.',
+        'not_here' => 'Không có ở đây',
         'egg_failed' => 'Không thể thêm egg cho loại máy chủ này. Xem nhật ký panel, hoặc nhập nó trong mục Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Chọn một phiên bản của modpack.',
         'curseforge_off' => 'Các gói CurseForge sẽ hiện ở đây khi quản trị viên thêm khóa API CurseForge trong cài đặt Server Maker.',
         'curseforge_off_toolkit' => 'Các gói CurseForge sẽ hiện ở đây khi quản trị viên thêm khóa API CurseForge trong cài đặt Toolkit.',
+        'curseforge_off_page' => 'Các gói CurseForge sẽ hiện ở đây khi quản trị viên thêm khóa API CurseForge. :page',
         'curseforge_own' => 'Các gói CurseForge cần khóa CurseForge của riêng bạn. Hãy thêm khóa trong mục Kết nối ở menu tài khoản.',
         'invalid' => 'Chọn một modpack và một phiên bản của nó.',
         'wrong_egg' => 'Egg của modpack này thiếu biến :name. Hãy dùng egg đi kèm với Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Lưu',
         'saved' => 'Đã lưu cài đặt',
         'who' => 'Ai được tạo máy chủ',
+        'who_can' => 'Ai được tạo máy chủ',
         'who_help' => 'Quản trị viên luôn có thể tạo máy chủ. Bật mục này để người dùng tự tạo máy chủ, trong giới hạn bên dưới.',
         'self_service' => 'Người dùng có thể tạo máy chủ',
         'roles' => 'Vai trò',

@@ -19,6 +19,7 @@ use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Wizard\Step;
+use Simplify\ServerMaker\CoreApi;
 use Simplify\ServerMaker\Creation\FirstSettings;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
 use Simplify\ServerMaker\Games\Minecraft;
@@ -191,7 +192,7 @@ final class SetupStep
                 ->native(false)
                 ->visible(fn (Get $get) => $get('type') === 'modpack' && filled($get('modpack')))
                 ->required(fn (Get $get) => $get('type') === 'modpack'),
-            Text::make(fn () => $t('modpack.'.CurseForge::missingKeyLine()))
+            Text::make(fn () => $t('modpack.'.CurseForge::missingKeyLine(), ['page' => CoreApi::menuPath('connections', 'game_sites')]))
                 ->visible(fn (Get $get) => $get('type') === 'modpack' && CurseForge::missingKeyLine() !== null),
         ];
     }

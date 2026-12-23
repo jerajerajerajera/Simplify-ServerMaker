@@ -93,6 +93,7 @@ return [
         'bedrock_help' => '将安装最新的 Bedrock 服务器。手机、主机和 Windows 玩家通过地址和端口加入。Java 玩家无法加入 Bedrock 服务器。',
         'proxy_help' => '将安装最新版本。安装完成后，把你的服务器添加到它的配置中。',
         'egg_missing' => '此服务器类型的 egg 还不在面板上。请让管理员先创建一次此类型的服务器。',
+        'not_here' => '此处不可用',
         'egg_failed' => '无法添加此服务器类型的 egg。请查看面板日志，或在 Eggs 中导入。',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => '请选择整合包的一个版本。',
         'curseforge_off' => '管理员在 Server Maker 设置中添加 CurseForge API 密钥后,CurseForge 整合包会显示在这里。',
         'curseforge_off_toolkit' => '管理员在 Toolkit 设置中添加 CurseForge API 密钥后,CurseForge 整合包会显示在这里。',
+        'curseforge_off_page' => '管理员添加 CurseForge API 密钥后,CurseForge 整合包会显示在这里。 :page',
         'curseforge_own' => 'CurseForge 整合包需要你自己的 CurseForge 密钥。请在账户菜单的“连接”中添加。',
         'invalid' => '请选择一个整合包及其一个版本。',
         'wrong_egg' => '此整合包的 egg 缺少变量 :name。请使用 Server Maker 自带的 egg。',
@@ -280,6 +282,7 @@ return [
         'save' => '保存',
         'saved' => '设置已保存',
         'who' => '谁可以创建服务器',
+        'who_can' => '谁可以创建服务器',
         'who_help' => '管理员始终可以创建服务器。开启后，用户可以在下方额度内创建自己的服务器。',
         'self_service' => '用户可以创建服务器',
         'roles' => '角色',

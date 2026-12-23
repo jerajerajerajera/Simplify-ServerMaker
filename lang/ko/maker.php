@@ -93,6 +93,7 @@ return [
         'bedrock_help' => '최신 Bedrock 서버가 설치됩니다. 휴대폰, 콘솔, Windows 플레이어는 주소와 포트로 접속합니다. Java 플레이어는 Bedrock 서버에 접속할 수 없습니다.',
         'proxy_help' => '최신 버전이 설치됩니다. 설치 후 설정에 서버를 추가하세요.',
         'egg_missing' => '이 서버 유형의 egg가 아직 패널에 없습니다. 관리자에게 이 유형의 서버를 한 번 만들어 달라고 요청하세요.',
+        'not_here' => '여기서는 사용할 수 없음',
         'egg_failed' => '이 서버 유형의 egg를 추가하지 못했습니다. 패널 로그를 확인하거나 Eggs에서 가져오세요.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => '모드팩 버전을 선택하세요.',
         'curseforge_off' => '관리자가 Server Maker 설정에서 CurseForge API 키를 추가하면 CurseForge 팩이 여기에 표시됩니다.',
         'curseforge_off_toolkit' => '관리자가 Toolkit 설정에서 CurseForge API 키를 추가하면 CurseForge 팩이 여기에 표시됩니다.',
+        'curseforge_off_page' => '관리자가 CurseForge API 키를 추가하면 CurseForge 팩이 여기에 표시됩니다. :page',
         'curseforge_own' => 'CurseForge 팩에는 본인의 CurseForge 키가 필요합니다. 계정 메뉴의 연결에서 추가하세요.',
         'invalid' => '모드팩과 그 버전 중 하나를 선택하세요.',
         'wrong_egg' => '이 모드팩의 egg에 :name 변수가 없습니다. Server Maker에 포함된 egg를 사용하세요.',
@@ -280,6 +282,7 @@ return [
         'save' => '저장',
         'saved' => '설정을 저장했습니다',
         'who' => '서버를 만들 수 있는 사람',
+        'who_can' => '서버를 만들 수 있는 사람',
         'who_help' => '관리자는 언제든 서버를 만들 수 있습니다. 켜면 사용자가 아래 한도 안에서 자신의 서버를 만들 수 있습니다.',
         'self_service' => '사용자가 서버를 만들 수 있음',
         'roles' => '역할',

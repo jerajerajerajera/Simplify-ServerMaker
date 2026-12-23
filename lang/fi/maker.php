@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Uusin Bedrock-palvelin asennetaan. Puhelimilla, konsoleilla ja Windowsilla pelaavat liittyvät osoitteella ja portilla. Java-pelaajat eivät voi liittyä Bedrock-palvelimelle.',
         'proxy_help' => 'Uusin versio asennetaan. Lisää palvelimesi sen asetuksiin asennuksen jälkeen.',
         'egg_missing' => 'Tämän palvelintyypin egg ei ole vielä paneelissa. Pyydä ylläpitäjää luomaan kerran tämän tyyppinen palvelin.',
+        'not_here' => 'Ei saatavilla täällä',
         'egg_failed' => 'Tämän palvelintyypin eggiä ei voitu lisätä. Katso paneelin loki tai tuo se kohdassa Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Valitse modipaketin versio.',
         'curseforge_off' => 'CurseForge-paketit näkyvät tässä, kun ylläpitäjä lisää CurseForge-API-avaimen Server Makerin asetuksiin.',
         'curseforge_off_toolkit' => 'CurseForge-paketit näkyvät tässä, kun ylläpitäjä lisää CurseForge-API-avaimen Toolkitin asetuksiin.',
+        'curseforge_off_page' => 'CurseForge-paketit näkyvät tässä, kun ylläpitäjä lisää CurseForge-API-avaimen. :page',
         'curseforge_own' => 'CurseForge-paketit tarvitsevat oman CurseForge-avaimesi. Lisää se tilivalikon kohdassa Yhteydet.',
         'invalid' => 'Valitse modipaketti ja jokin sen versioista.',
         'wrong_egg' => 'Tämän modipaketin eggistä puuttuu muuttuja :name. Käytä Server Makerin mukana tulevaa eggiä.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Tallenna',
         'saved' => 'Asetukset tallennettu',
         'who' => 'Kuka saa luoda palvelimia',
+        'who_can' => 'Kuka saa luoda palvelimia',
         'who_help' => 'Ylläpitäjät voivat aina luoda palvelimia. Ota tämä käyttöön, jotta käyttäjät voivat luoda omia palvelimia alla olevan rajan puitteissa.',
         'self_service' => 'Käyttäjät voivat luoda palvelimia',
         'roles' => 'Roolit',

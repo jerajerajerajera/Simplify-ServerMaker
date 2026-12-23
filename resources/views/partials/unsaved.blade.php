@@ -3,11 +3,12 @@
     V57). With Simplify installed, Simplify draws both itself for every element with data-simplify-unsaved, and this
     stays hidden. Include it inside the Livewire component, after the form:
     @include('simplify-servermaker::partials.unsaved', ['watch' => 'data', 'save' => 'save'])
+    With 'keep' (the name of the saving button) there is no bar while you work, only the question.
 --}}
 @php($u = fn (string $key) => __('simplify-servermaker::unsaved.'.$key))
-<div class="s-addon-unsaved" role="status" x-cloak x-show="!window.SimplifyUnsaved && (changed() || asking)" x-data="{
+<div class="s-addon-unsaved" role="status" x-cloak x-show="!window.SimplifyUnsaved && (asking || (changed() && !keepLabel))" x-data="{
     base: null, asking: false, go: null, leaving: false,
-    watch: @js($watch ?? 'data'), method: @js($save ?? 'save'),
+    keepLabel: @js($keep ?? null), watch: @js($watch ?? 'data'), method: @js($save ?? 'save'),
     now() { try { return JSON.stringify($wire.$get(this.watch) ?? null); } catch { return null; } },
     changed() { return this.base !== null && this.now() !== this.base; },
     init() {
@@ -50,7 +51,7 @@
     <span x-text="asking ? @js($u('leave')) : @js($u('changes_made'))"></span>
     <button type="button" x-show="asking" x-on:click="stay()">{{ $u('cancel') }}</button>
     <button type="button" x-on:click="discard()">{{ $u('discard') }}</button>
-    <button type="button" class="is-primary" x-on:click="keep()">{{ $u('save') }}</button>
+    <button type="button" class="is-primary" x-on:click="keep()">{{ $keep ?? $u('save') }}</button>
     @once
         <style>
             .s-addon-unsaved { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px);

@@ -63,6 +63,7 @@
     .smk .smk-minecraft-type:hover:not(:disabled) { border-color: var(--smk-accent); background: color-mix(in srgb, var(--smk-ink) 8%, var(--smk-surface)); transform: translateY(-1px); }
     .smk .smk-minecraft-type[aria-pressed="true"] { border-color: var(--smk-accent); background: color-mix(in srgb, var(--smk-accent) 9%, var(--smk-surface)); box-shadow: 0 0 0 1px var(--smk-accent); }
     .smk .smk-minecraft-type:disabled { cursor: progress; }
+    .smk .smk-minecraft-type[disabled]:not([x-on\:click]) { opacity: .55; cursor: not-allowed; }
     .smk .smk-minecraft-type strong { font-size: 15px; font-weight: 650; }
     .smk .smk-minecraft-type small { color: var(--smk-muted); font-size: 12px; line-height: 1.45; }
 
@@ -106,6 +107,8 @@
     .smk .smk-install-spinner { width: 40px; height: 40px; border: 3px solid color-mix(in srgb, var(--smk-accent) 25%, transparent); border-top-color: var(--smk-accent); border-radius: 50%; animation: smk-spin .9s linear infinite; }
     @keyframes smk-spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .smk .smk-install-spinner, .smk .smk-install li.is-now::before { animation-duration: 3s; } }
+    .smk-full { display: grid; justify-items: center; gap: 12px; padding: 48px 16px; color: var(--smk-muted); text-align: center; }
+    .smk-full svg { width: 32px; height: 32px; }
     .smk .smk-empty { color: var(--smk-muted); font-size: 13px; }
     .smk .smk-empty a, .smk .smk-notice a { color: var(--smk-accent); text-decoration: underline; }
     .smk .smk-more { justify-self: center; min-height: 36px; padding: 0 16px; border: 1px solid var(--smk-line); border-radius: var(--smk-radius); background: var(--smk-surface); color: var(--smk-ink); font-size: 13px; font-weight: 600; }

@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'De nieuwste Bedrock-server wordt geïnstalleerd. Spelers op telefoons, consoles en Windows verbinden met het adres en de poort. Java-spelers kunnen niet op een Bedrock-server.',
         'proxy_help' => 'De nieuwste versie wordt geïnstalleerd. Voeg na de installatie je servers toe aan de configuratie.',
         'egg_missing' => 'De egg voor dit servertype staat nog niet op het paneel. Vraag een beheerder om één keer een server van dit type te maken.',
+        'not_here' => 'Hier niet beschikbaar',
         'egg_failed' => 'De egg voor dit servertype kon niet worden toegevoegd. Bekijk het paneellog of importeer de egg onder Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Kies een versie van de modpack.',
         'curseforge_off' => 'CurseForge-pakketten verschijnen hier zodra een beheerder een CurseForge-API-sleutel toevoegt in de instellingen van Server Maker.',
         'curseforge_off_toolkit' => 'CurseForge-pakketten verschijnen hier zodra een beheerder een CurseForge-API-sleutel toevoegt in de instellingen van Toolkit.',
+        'curseforge_off_page' => 'CurseForge-pakketten verschijnen hier zodra een beheerder een CurseForge-API-sleutel toevoegt. :page',
         'curseforge_own' => 'CurseForge-pakketten hebben je eigen CurseForge-sleutel nodig. Voeg die toe onder Koppelingen in je accountmenu.',
         'invalid' => 'Kies een modpack en een van de versies.',
         'wrong_egg' => 'De egg voor deze modpack mist de variabele :name. Gebruik de egg die bij Server Maker hoort.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Opslaan',
         'saved' => 'Instellingen opgeslagen',
         'who' => 'Wie servers mag maken',
+        'who_can' => 'Wie servers mag maken',
         'who_help' => 'Beheerders kunnen altijd servers maken. Zet dit aan om gebruikers hun eigen servers te laten maken, binnen de limiet hieronder.',
         'self_service' => 'Gebruikers kunnen servers maken',
         'roles' => 'Rollen',

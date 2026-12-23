@@ -14,9 +14,10 @@ const check = (label, ok, detail) => {
 const start = blade.indexOf('x-data="{');
 const expr = blade.slice(start + 'x-data="'.length, blade.indexOf('}">', start) + 1)
   .replace(/@js\(\$watch \?\? 'data'\)/g, "'data'")
-  .replace(/@js\(\$save \?\? 'save'\)/g, "'save'");
+  .replace(/@js\(\$save \?\? 'save'\)/g, "'save'")
+  .replace(/@js\(\$keep \?\? null\)/g, 'null');
 check('the partial watches what it is given and calls its save method', /@js\(\$watch \?\? 'data'\)/.test(blade) && /@js\(\$save \?\? 'save'\)/.test(blade));
-check('it stays hidden with Simplify installed', /x-show="!window\.SimplifyUnsaved && \(changed\(\) \|\| asking\)"/.test(blade));
+check('it stays hidden with Simplify installed', /x-show="!window\.SimplifyUnsaved && \(asking \|\| \(changed\(\) && !keepLabel\)\)"/.test(blade));
 
 const run = async (withCore) => {
   const listeners = {}, docListeners = {}, hooks = [];

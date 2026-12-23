@@ -9,6 +9,7 @@ use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Simplify\ServerMaker\Filament\Admin\Pages\MakerSettings;
@@ -26,6 +27,10 @@ final class MakerSettingsForm extends Component implements HasForms
     /** The settings page's Save, sent to this form. */
     public const SAVE = 'simplify-servermaker-settings-save';
 
+    /** The one part Simplify's admin menu asked for: who, starting or keys (ServerMakerAddon::adminPages); null for all. */
+    #[Locked]
+    public ?string $part = null;
+
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 
@@ -40,7 +45,7 @@ final class MakerSettingsForm extends Component implements HasForms
         return $schema
             ->statePath('data')
             ->disabled(fn () => ! MakerSettings::mayChange())
-            ->components(MakerSettings::formComponents());
+            ->components(MakerSettings::formComponents($this->part));
     }
 
     #[On(self::SAVE)]

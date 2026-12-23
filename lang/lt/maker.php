@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Įdiegiamas naujausias Bedrock serveris. Žaidėjai telefonuose, konsolėse ir Windows jungiasi naudodami adresą ir prievadą. Java žaidėjai negali prisijungti prie Bedrock serverio.',
         'proxy_help' => 'Įdiegiama naujausia versija. Po diegimo pridėkite savo serverius į jos konfigūraciją.',
         'egg_missing' => 'Šio serverio tipo egg dar nėra skydelyje. Paprašykite administratoriaus vieną kartą sukurti šio tipo serverį.',
+        'not_here' => 'Čia nepasiekiama',
         'egg_failed' => 'Nepavyko pridėti šio serverio tipo egg. Peržiūrėkite skydelio žurnalą arba importuokite jį skiltyje Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Pasirinkite modpack versiją.',
         'curseforge_off' => 'CurseForge paketai atsiras čia, kai administratorius Server Maker nustatymuose pridės CurseForge API raktą.',
         'curseforge_off_toolkit' => 'CurseForge paketai atsiras čia, kai administratorius Toolkit nustatymuose pridės CurseForge API raktą.',
+        'curseforge_off_page' => 'CurseForge paketai atsiras čia, kai administratorius pridės CurseForge API raktą. :page',
         'curseforge_own' => 'CurseForge paketams reikia jūsų paties CurseForge rakto. Pridėkite jį paskyros meniu skiltyje „Ryšiai“.',
         'invalid' => 'Pasirinkite modpack ir vieną iš jo versijų.',
         'wrong_egg' => 'Šio modpack egg trūksta kintamojo :name. Naudokite egg, kuris pateikiamas su Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Išsaugoti',
         'saved' => 'Nustatymai išsaugoti',
         'who' => 'Kas gali kurti serverius',
+        'who_can' => 'Kas gali kurti serverius',
         'who_help' => 'Administratoriai visada gali kurti serverius. Įjunkite, kad naudotojai galėtų kurti savo serverius pagal žemiau nurodytą limitą.',
         'self_service' => 'Naudotojai gali kurti serverius',
         'roles' => 'Vaidmenys',

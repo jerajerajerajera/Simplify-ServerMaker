@@ -589,6 +589,18 @@ step('a Minecraft type whose egg is not on the panel says so, instead of a Next 
         throw new RuntimeException('this panel has the Velocity egg, so the check has nothing to miss');
     }
     try {
+        // V71: a type without any egg says so on its card and cannot be picked.
+        $names = Egg::query()->get()->mapWithKeys(fn (Egg $egg) => [$egg->id => $egg->name])->all();
+        auth()->setUser($customer);
+        foreach (['bedrock', 'proxy', 'vanilla'] as $type) {
+            $has = array_filter($names, fn (string $name) => $type === 'proxy' ? preg_match('/^(velocity|bungeecord)$/i', $name) : in_array(mb_strtolower($name), Minecraft::eggNames($type, null), true)) !== [];
+            if (MinecraftEggs::available($type) !== $has) {
+                throw new RuntimeException("$type says it is ".($has ? 'not here while its egg is' : 'here without an egg'));
+            }
+        }
+        if (! MinecraftEggs::available('proxy') && ! str_contains(Livewire\Livewire::actingAs($customer)->test(ServerMaker::class)->html(), __('simplify-servermaker::maker.minecraft.not_here'))) {
+            throw new RuntimeException('the card of a type without an egg does not say so');
+        }
         Livewire\Livewire::actingAs($customer)->test(ServerMaker::class)
             ->call('pickGame', 'minecraft', 'proxy')->set('data.software', $missing)
             ->call('prepareEgg')
@@ -1159,6 +1171,11 @@ step('a user without servers left is stopped, and the Review step says why (SM-B
     } catch (Throwable) {
         throw new RuntimeException('Create stopped on a field of another step without a message on Review');
     }
+    // V71: with no servers left the page says so at once, without five steps that end in an error.
+    $html = Livewire\Livewire::actingAs($user)->test(AppServerMaker::class)->html();
+    if (! str_contains($html, 'class="smk smk-full"') || str_contains($html, 'class="smk-navbar"')) {
+        throw new RuntimeException('someone without servers left still gets the steps');
+    }
 });
 
 step('only the step of the wizard scrolls, also past a file field or a hidden input (SM-B5)', function () {
@@ -1378,6 +1395,22 @@ step("Simplify's setup asks who may make servers and saves it", function () use 
         throw new RuntimeException('not saved: '.json_encode($addon->setupState()));
     }
     Settings::put(['self_service' => false, 'node_ids' => null, 'max_servers' => null]);
+});
+
+step('with the newest Simplify the settings stand at their subject, each page saves only its own part (V71)', function () use ($admin) {
+    auth()->login($admin);
+    $parts = array_column(app(ServerMakerAddon::class)->adminPages(), 'part', 'key');
+    if ($parts !== ['create-servers' => 'who', 'new-servers' => 'starting', 'game-sites' => 'keys']) {
+        throw new RuntimeException('the pages of the settings are not there: '.json_encode($parts));
+    }
+    Settings::put(['self_service' => true, 'max_servers' => 3]);
+    foreach ($parts as $part) {
+        Livewire\Livewire::actingAs($admin)->test(MakerSettingsForm::class, ['part' => $part])->call('save')->assertHasNoErrors();
+        if (! Settings::get('self_service') || Settings::get('max_servers') !== 3) {
+            throw new RuntimeException("saving the part $part changed who may create servers");
+        }
+    }
+    Settings::put(['self_service' => false, 'max_servers' => null]);
 });
 
 require dirname(__DIR__).'/stubs/subdomains.php';

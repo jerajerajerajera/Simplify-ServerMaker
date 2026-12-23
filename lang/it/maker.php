@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Viene installato il server Bedrock più recente. I giocatori su telefoni, console e Windows entrano con indirizzo e porta. I giocatori Java non possono entrare in un server Bedrock.',
         'proxy_help' => 'Viene installata la versione più recente. Dopo l\'installazione aggiungi i tuoi server alla sua configurazione.',
         'egg_missing' => 'L\'egg per questo tipo di server non è ancora nel pannello. Chiedi a un amministratore di creare una volta un server di questo tipo.',
+        'not_here' => 'Non disponibile qui',
         'egg_failed' => 'Non è stato possibile aggiungere l\'egg per questo tipo di server. Controlla il log del pannello o importalo in Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Scegli una versione del modpack.',
         'curseforge_off' => 'I pacchetti CurseForge compaiono qui quando un amministratore aggiunge una chiave API di CurseForge nelle impostazioni di Server Maker.',
         'curseforge_off_toolkit' => 'I pacchetti CurseForge compaiono qui quando un amministratore aggiunge una chiave API di CurseForge nelle impostazioni di Toolkit.',
+        'curseforge_off_page' => 'I pacchetti CurseForge compaiono qui quando un amministratore aggiunge una chiave API di CurseForge. :page',
         'curseforge_own' => 'I pacchetti CurseForge richiedono la tua chiave CurseForge. Aggiungila in Connessioni, nel menu del tuo account.',
         'invalid' => 'Scegli un modpack e una delle sue versioni.',
         'wrong_egg' => 'All\'egg di questo modpack manca la variabile :name. Usa l\'egg incluso in Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Salva',
         'saved' => 'Impostazioni salvate',
         'who' => 'Chi può creare server',
+        'who_can' => 'Chi può creare server',
         'who_help' => 'Gli amministratori possono sempre creare server. Attiva questa opzione per permettere agli utenti di creare i propri server, entro il limite qui sotto.',
         'self_service' => 'Gli utenti possono creare server',
         'roles' => 'Ruoli',

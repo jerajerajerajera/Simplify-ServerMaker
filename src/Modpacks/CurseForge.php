@@ -44,6 +44,11 @@ final class CurseForge implements Source
             return null;
         }
         if (Access::admin()) {
+            // With Simplify's menu by subject the key is on one page, whichever add-on has the field (V71).
+            if (CoreApi::atLeast(19)) {
+                return 'curseforge_off_page';
+            }
+
             // Toolkit's settings hold the key while Toolkit runs, and Server Maker's field is hidden then (SM-B30).
             return Toolkit::has(Toolkit::KEYS) ? 'curseforge_off_toolkit' : 'curseforge_off';
         }
