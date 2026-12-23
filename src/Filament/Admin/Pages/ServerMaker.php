@@ -386,7 +386,17 @@ class ServerMaker extends Page implements HasForms
         if (($this->data['game'] ?? null) !== 'minecraft') {
             return;
         }
-        $this->data['egg_id'] = MinecraftEggs::forChoice($this->data)->id;
+        try {
+            $this->data['egg_id'] = MinecraftEggs::forChoice($this->data)->id;
+        } catch (ValidationException $exception) {
+            // The type is picked on the step before this one, so an error about it has no field here and Next would
+            // seem to do nothing. The message says it; an error about a field of this step already shows there.
+            if (isset($exception->errors()['data.type'])) {
+                Notification::make()->title(implode(' ', $exception->errors()['data.type']))->danger()->send();
+            }
+
+            throw $exception;
+        }
     }
 
     /** The chosen egg. For people who are not administrators only an egg they may use, whatever the browser sends. */
