@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'O servidor Bedrock mais recente é instalado. Jogadores em celulares, consoles e Windows entram com o endereço e a porta. Jogadores de Java não podem entrar em um servidor Bedrock.',
         'proxy_help' => 'A versão mais recente é instalada. Adicione seus servidores à configuração depois da instalação.',
         'egg_missing' => 'O egg para este tipo de servidor ainda não está no painel. Peça a um administrador para criar uma vez um servidor deste tipo.',
+        'not_here' => 'Não disponível aqui',
         'egg_failed' => 'Não foi possível adicionar o egg para este tipo de servidor. Veja o log do painel ou importe-o em Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Escolha uma versão do modpack.',
         'curseforge_off' => 'Os pacotes do CurseForge aparecem aqui assim que um administrador adicionar uma chave de API do CurseForge nas configurações do Server Maker.',
         'curseforge_off_toolkit' => 'Os pacotes do CurseForge aparecem aqui assim que um administrador adicionar uma chave de API do CurseForge nas configurações do Toolkit.',
+        'curseforge_off_page' => 'Os pacotes do CurseForge aparecem aqui assim que um administrador adicionar uma chave de API do CurseForge. :page',
         'curseforge_own' => 'Os pacotes do CurseForge precisam da sua própria chave do CurseForge. Adicione-a em Conexões, no menu da sua conta.',
         'invalid' => 'Escolha um modpack e uma das versões dele.',
         'wrong_egg' => 'O egg deste modpack não tem a variável :name. Use o egg que vem com o Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Salvar',
         'saved' => 'Configurações salvas',
         'who' => 'Quem pode criar servidores',
+        'who_can' => 'Quem pode criar servidores',
         'who_help' => 'Os administradores sempre podem criar servidores. Ative isto para que os usuários criem os próprios servidores, dentro do limite abaixo.',
         'self_service' => 'Usuários podem criar servidores',
         'roles' => 'Funções',

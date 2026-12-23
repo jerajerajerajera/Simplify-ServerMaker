@@ -176,13 +176,12 @@ class ServerMaker extends Page implements HasForms
             }
         }
         $this->form->fill($fresh);
-        if (! $this->isAdmin() && Access::remaining(user())['servers'] < 1) {
-            Notification::make()
-                ->title(__('simplify-servermaker::maker.access.no_servers_left'))
-                ->warning()
-                ->persistent()
-                ->send();
-        }
+    }
+
+    /** No servers left: the page says so instead of five steps that end in an error. */
+    public function full(): bool
+    {
+        return ! $this->isAdmin() && Access::remaining(user())['servers'] < 1;
     }
 
     protected function getHeaderActions(): array

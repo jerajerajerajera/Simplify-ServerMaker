@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Se instalează cel mai nou server Bedrock. Jucătorii de pe telefoane, console și Windows intră cu adresa și portul. Jucătorii Java nu pot intra pe un server Bedrock.',
         'proxy_help' => 'Se instalează cea mai nouă versiune. După instalare, adaugă serverele tale în configurația lui.',
         'egg_missing' => 'Egg-ul pentru acest tip de server nu este încă pe panou. Roagă un administrator să creeze o dată un server de acest tip.',
+        'not_here' => 'Indisponibil aici',
         'egg_failed' => 'Egg-ul pentru acest tip de server nu a putut fi adăugat. Vezi jurnalul panoului sau importă-l la Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Alege o versiune a modpack-ului.',
         'curseforge_off' => 'Pachetele CurseForge apar aici după ce un administrator adaugă o cheie API CurseForge în setările Server Maker.',
         'curseforge_off_toolkit' => 'Pachetele CurseForge apar aici după ce un administrator adaugă o cheie API CurseForge în setările Toolkit.',
+        'curseforge_off_page' => 'Pachetele CurseForge apar aici după ce un administrator adaugă o cheie API CurseForge. :page',
         'curseforge_own' => 'Pachetele CurseForge au nevoie de propria ta cheie CurseForge. Adaug-o la Conexiuni, în meniul contului tău.',
         'invalid' => 'Alege un modpack și una dintre versiunile lui.',
         'wrong_egg' => 'Egg-ului pentru acest modpack îi lipsește variabila :name. Folosește egg-ul care vine cu Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Salvează',
         'saved' => 'Setări salvate',
         'who' => 'Cine poate crea servere',
+        'who_can' => 'Cine poate crea servere',
         'who_help' => 'Administratorii pot crea oricând servere. Activează asta ca utilizatorii să-și creeze propriile servere, în limita de mai jos.',
         'self_service' => 'Utilizatorii pot crea servere',
         'roles' => 'Roluri',

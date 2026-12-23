@@ -93,6 +93,7 @@ return [
         'bedrock_help' => '最新の Bedrock サーバーがインストールされます。スマホ、ゲーム機、Windows のプレイヤーはアドレスとポートで参加します。Java のプレイヤーは Bedrock サーバーに参加できません。',
         'proxy_help' => '最新バージョンがインストールされます。インストール後、設定にサーバーを追加してください。',
         'egg_missing' => 'このサーバータイプの egg はまだパネルにありません。管理者に、このタイプのサーバーを一度作成するよう依頼してください。',
+        'not_here' => 'ここでは利用できません',
         'egg_failed' => 'このサーバータイプの egg を追加できませんでした。パネルのログを確認するか、Eggs からインポートしてください。',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Modpack のバージョンを選んでください。',
         'curseforge_off' => '管理者が Server Maker の設定で CurseForge API キーを追加すると、CurseForge のパックがここに表示されます。',
         'curseforge_off_toolkit' => '管理者が Toolkit の設定で CurseForge API キーを追加すると、CurseForge のパックがここに表示されます。',
+        'curseforge_off_page' => '管理者が CurseForge API キーを追加すると、CurseForge のパックがここに表示されます。 :page',
         'curseforge_own' => 'CurseForge のパックには、あなた自身の CurseForge キーが必要です。アカウントメニューの「接続」で追加してください。',
         'invalid' => 'Modpack とそのバージョンを選んでください。',
         'wrong_egg' => 'この Modpack の egg には変数 :name がありません。Server Maker に付属の egg を使ってください。',
@@ -280,6 +282,7 @@ return [
         'save' => '保存',
         'saved' => '設定を保存しました',
         'who' => 'サーバーを作成できる人',
+        'who_can' => 'サーバーを作成できる人',
         'who_help' => '管理者はいつでもサーバーを作成できます。オンにすると、ユーザーが下の上限内で自分のサーバーを作成できます。',
         'self_service' => 'ユーザーがサーバーを作成できる',
         'roles' => 'ロール',

@@ -155,7 +155,9 @@ step('CurseForge modpacks use Toolkit\'s CurseForge key, so the panel has one ke
         throw new RuntimeException('the Server Maker does not use Toolkit\'s key');
     }
     // SM-B30: without a key an administrator is sent to where the field is: Toolkit's settings, not Server Maker's.
-    if (CurseForge::missingKeyLine() !== 'curseforge_off_toolkit' || ! str_contains(__('simplify-servermaker::maker.modpack.curseforge_off_toolkit'), 'in the Toolkit settings')) {
+    // From add-on API 19 it names the page both add-ons share: Connections › CurseForge & Steam (V71).
+    $line = CoreApi::atLeast(19) ? ['curseforge_off_page', CoreApi::menuPath('connections', 'game_sites')] : ['curseforge_off_toolkit', 'in the Toolkit settings'];
+    if (CurseForge::missingKeyLine() !== $line[0] || $line[1] === '' || ! str_contains(__('simplify-servermaker::maker.modpack.'.$line[0], ['page' => CoreApi::menuPath('connections', 'game_sites')]), $line[1])) {
         throw new RuntimeException('the line about the CurseForge key names the wrong page: '.json_encode(CurseForge::missingKeyLine()));
     }
 });

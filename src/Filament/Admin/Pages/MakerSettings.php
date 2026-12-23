@@ -7,6 +7,7 @@ namespace Simplify\ServerMaker\Filament\Admin\Pages;
 use App\Models\Egg;
 use App\Models\Node;
 use App\Models\Role;
+use Closure;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
@@ -73,15 +74,22 @@ class MakerSettings extends Page
         ];
     }
 
-    /** Everything on the settings, here and in Simplify settings › Add-ons (MakerSettingsForm). */
-    public static function formComponents(): array
+    /** Everything on the settings, or one part of it as a page of Simplify's admin menu (MakerSettingsForm::$part). */
+    public static function formComponents(?string $part = null): array
     {
         $t = fn (string $key, array $replace = []) => __('simplify-servermaker::maker.settings.'.$key, $replace);
 
         return [
-            self::whoSection(),
-            self::allowanceSection(),
-            self::startingSection(),
+            ...(in_array($part, [null, 'who'], true) ? [self::whoSection(), self::allowanceSection()] : []),
+            ...(in_array($part, [null, 'starting'], true) ? [self::startingSection()] : []),
+            ...(in_array($part, [null, 'keys'], true) ? self::keySections($t) : []),
+        ];
+    }
+
+    /** @return list<Section> Steam's art and the CurseForge key */
+    private static function keySections(Closure $t): array
+    {
+        return [
             Section::make($t('steam'))
                 ->schema([
                     Toggle::make('steam_art')->label($t('steam_art'))->helperText($t('steam_art_help')),
@@ -253,13 +261,14 @@ class MakerSettings extends Page
      */
     public static function values(array $state): array
     {
-        $values = [
-            'self_service' => (bool) ($state['self_service'] ?? false),
+        // A page with another part of the settings does not send who may make servers: that stays as it is.
+        $values = array_key_exists('self_service', $state) ? [
+            'self_service' => (bool) $state['self_service'],
             'role_ids' => array_values(array_map('intval', (array) ($state['role_ids'] ?? []))),
             'node_ids' => array_values(array_map('intval', (array) ($state['node_ids'] ?? []))),
             'eggs' => Access::eggList((array) ($state['eggs'] ?? [])),
             'import_eggs' => (bool) ($state['import_eggs'] ?? false),
-        ];
+        ] : [];
         if (array_key_exists('starting', $state)) {
             $values['starting_resources'] = StartingResources::fromTable((array) $state['starting']);
         }

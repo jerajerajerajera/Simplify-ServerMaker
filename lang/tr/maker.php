@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'En yeni Bedrock sunucusu kurulur. Telefon, konsol ve Windows oyuncuları adres ve portla bağlanır. Java oyuncuları bir Bedrock sunucusuna katılamaz.',
         'proxy_help' => 'En yeni sürüm kurulur. Kurulumdan sonra sunucularınızı yapılandırmasına ekleyin.',
         'egg_missing' => 'Bu sunucu türünün egg\'i henüz panelde yok. Bir yöneticiden bu türde bir kez sunucu oluşturmasını isteyin.',
+        'not_here' => 'Burada kullanılamıyor',
         'egg_failed' => 'Bu sunucu türünün egg\'i eklenemedi. Panel günlüğüne bakın veya Eggs altında içe aktarın.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Mod paketinin bir sürümünü seçin.',
         'curseforge_off' => 'CurseForge paketleri, bir yönetici Server Maker ayarlarına bir CurseForge API anahtarı eklediğinde burada görünür.',
         'curseforge_off_toolkit' => 'CurseForge paketleri, bir yönetici Toolkit ayarlarına bir CurseForge API anahtarı eklediğinde burada görünür.',
+        'curseforge_off_page' => 'CurseForge paketleri, bir yönetici bir CurseForge API anahtarı eklediğinde burada görünür. :page',
         'curseforge_own' => 'CurseForge paketleri için kendi CurseForge anahtarın gerekir. Hesap menündeki Bağlantılar bölümünden ekle.',
         'invalid' => 'Bir mod paketi ve onun sürümlerinden birini seçin.',
         'wrong_egg' => 'Bu mod paketinin egg\'inde :name değişkeni eksik. Server Maker ile gelen egg\'i kullanın.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Kaydet',
         'saved' => 'Ayarlar kaydedildi',
         'who' => 'Kimler sunucu oluşturabilir',
+        'who_can' => 'Kimler sunucu oluşturabilir',
         'who_help' => 'Yöneticiler her zaman sunucu oluşturabilir. Kullanıcıların aşağıdaki sınır içinde kendi sunucularını oluşturması için bunu açın.',
         'self_service' => 'Kullanıcılar sunucu oluşturabilir',
         'roles' => 'Roller',

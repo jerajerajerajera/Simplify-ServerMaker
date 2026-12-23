@@ -93,6 +93,7 @@ return [
         'bedrock_help' => 'Zostanie zainstalowany najnowszy serwer Bedrock. Gracze na telefonach, konsolach i Windows dołączają przez adres i port. Gracze Java nie mogą dołączyć do serwera Bedrock.',
         'proxy_help' => 'Zostanie zainstalowana najnowsza wersja. Po instalacji dodaj swoje serwery do jej konfiguracji.',
         'egg_missing' => 'Egga dla tego typu serwera nie ma jeszcze w panelu. Poproś administratora, aby raz utworzył serwer tego typu.',
+        'not_here' => 'Niedostępne tutaj',
         'egg_failed' => 'Nie udało się dodać egga dla tego typu serwera. Sprawdź log panelu lub zaimportuj go w sekcji Eggs.',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => 'Wybierz wersję modpacka.',
         'curseforge_off' => 'Paczki z CurseForge pojawią się tutaj, gdy administrator doda klucz API CurseForge w ustawieniach Server Maker.',
         'curseforge_off_toolkit' => 'Paczki z CurseForge pojawią się tutaj, gdy administrator doda klucz API CurseForge w ustawieniach Toolkit.',
+        'curseforge_off_page' => 'Paczki z CurseForge pojawią się tutaj, gdy administrator doda klucz API CurseForge. :page',
         'curseforge_own' => 'Paczki z CurseForge wymagają twojego własnego klucza CurseForge. Dodaj go w sekcji Połączenia w menu konta.',
         'invalid' => 'Wybierz modpack i jedną z jego wersji.',
         'wrong_egg' => 'W eggu dla tego modpacka brakuje zmiennej :name. Użyj egga dołączonego do Server Maker.',
@@ -280,6 +282,7 @@ return [
         'save' => 'Zapisz',
         'saved' => 'Ustawienia zapisane',
         'who' => 'Kto może tworzyć serwery',
+        'who_can' => 'Kto może tworzyć serwery',
         'who_help' => 'Administratorzy zawsze mogą tworzyć serwery. Włącz to, aby użytkownicy mogli tworzyć własne serwery w ramach limitu poniżej.',
         'self_service' => 'Użytkownicy mogą tworzyć serwery',
         'roles' => 'Role',

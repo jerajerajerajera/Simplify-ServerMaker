@@ -10,6 +10,7 @@ use Filament\Schemas\Components\Wizard\Step;
 use Simplify\ServerMaker\Access;
 use Simplify\ServerMaker\Filament\Admin\Pages\ServerMaker;
 use Simplify\ServerMaker\Games\Minecraft;
+use Simplify\ServerMaker\Games\MinecraftEggs;
 use Simplify\ServerMaker\Games\OtherGames;
 
 /** Step 1: Minecraft with its server types on top, every other game below. A pick calls pickGame(). */
@@ -25,6 +26,7 @@ final class GameStep
                     ->view('simplify-servermaker::wizard.game-picker')
                     ->viewData(fn () => [
                         'types' => Access::minecraft() ? Minecraft::TYPES : [],
+                        'missing' => array_values(array_filter(Minecraft::TYPES, fn (string $type) => ! MinecraftEggs::available($type))),
                         'games' => OtherGames::cards(),
                     ])
                     ->required()

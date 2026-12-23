@@ -24,7 +24,7 @@ $maker = $read('src/Filament/Admin/Pages/ServerMaker.php');
 $done = substr($maker, (int) strpos($maker, 'public function stepDone'), 300);
 $page = $read('resources/views/pages/server-maker.blade.php');
 check('a finished step saves nothing by itself (SM-B24)', ! str_contains($done, 'Draft::') && str_contains($maker, 'public function saveDraft'));
-check('the wizard shows Changes made, and Save keeps a draft (SM-B24)', str_contains($page, 'data-simplify-unsaved="data" data-simplify-save="saveDraft"') && str_contains($page, "@include('simplify-servermaker::partials.unsaved', ['watch' => 'data', 'save' => 'saveDraft'])"));
+check('leaving the wizard with answers offers to keep a draft (SM-B24), and Create server is the only blue button (V71)', str_contains($page, 'data-simplify-unsaved="data" data-simplify-save="saveDraft" data-simplify-keep=') && str_contains($page, "['watch' => 'data', 'save' => 'saveDraft', 'keep' => "));
 check('the bar no longer says Draft saved (SM-B24)', ! str_contains($page, 'draft.saved'));
 check('after Create leaving asks nothing (SM-B24)', str_contains($maker, 'unsaved.done()') && str_contains($maker, 'simplify-unsaved-done'));
 echo "PASS stable menus\n";

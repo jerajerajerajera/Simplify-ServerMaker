@@ -93,6 +93,7 @@ return [
         'bedrock_help' => '將安裝最新的 Bedrock 伺服器。手機、主機和 Windows 玩家透過位址和連接埠加入。Java 玩家無法加入 Bedrock 伺服器。',
         'proxy_help' => '將安裝最新版本。安裝完成後，把你的伺服器新增到它的設定中。',
         'egg_missing' => '此伺服器類型的 egg 還不在面板上。請管理員先建立一次此類型的伺服器。',
+        'not_here' => '此處無法使用',
         'egg_failed' => '無法新增此伺服器類型的 egg。請查看面板日誌，或在 Eggs 中匯入。',
     ],
     'modpack' => [
@@ -107,6 +108,7 @@ return [
         'version_required' => '請選擇模組包的一個版本。',
         'curseforge_off' => '管理員在 Server Maker 設定中新增 CurseForge API 金鑰後,CurseForge 模組包會顯示在這裡。',
         'curseforge_off_toolkit' => '管理員在 Toolkit 設定中新增 CurseForge API 金鑰後,CurseForge 模組包會顯示在這裡。',
+        'curseforge_off_page' => '管理員新增 CurseForge API 金鑰後,CurseForge 模組包會顯示在這裡。 :page',
         'curseforge_own' => 'CurseForge 模組包需要你自己的 CurseForge 金鑰。請在帳號選單的「連結」中新增。',
         'invalid' => '請選擇一個模組包及其一個版本。',
         'wrong_egg' => '此模組包的 egg 缺少變數 :name。請使用 Server Maker 隨附的 egg。',
@@ -280,6 +282,7 @@ return [
         'save' => '儲存',
         'saved' => '設定已儲存',
         'who' => '誰可以建立伺服器',
+        'who_can' => '誰可以建立伺服器',
         'who_help' => '管理員隨時都能建立伺服器。開啟後，使用者可以在下方額度內建立自己的伺服器。',
         'self_service' => '使用者可以建立伺服器',
         'roles' => '角色',
