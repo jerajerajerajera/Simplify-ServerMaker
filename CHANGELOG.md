@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.9
+
 - Changed: a Minecraft type whose egg is not on the panel says "Not available here" on its card and cannot be picked. Someone who has no servers left sees that at once, instead of after five steps.
 - Changed: Create server has one blue button. The draft is kept with Keep draft when you leave with answers filled in; there is no Save next to Create server any more.
 - Changed: with the newest Simplify, its settings stand at their subject in the Admin menu: Who can create servers and Defaults for new servers under Servers, and the CurseForge key and Steam under Connections.
