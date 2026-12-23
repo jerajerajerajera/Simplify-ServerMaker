@@ -21,7 +21,7 @@ use Throwable;
 final class ChangeResources
 {
     /**
-     * @param  array{memory: int, cpu: int, disk: int}  $resources  memory and disk in MB
+     * @param  array{memory?: int, cpu?: int, disk?: int}  $resources  the ones that change; memory and disk in MB
      * @param  callable(): void|null  $checkAllowance  throws when a user would go over their allowance
      */
     public static function apply(Server $server, array $resources, ?callable $checkAllowance = null): void
@@ -31,7 +31,7 @@ final class ChangeResources
                 DB::transaction(function () use ($server, $resources, $checkAllowance): void {
                     $server->refresh();
                     $node = Node::query()->whereKey($server->node_id)->lockForUpdate()->firstOrFail();
-                    $more = fn (string $key) => max(0, $resources[$key] - (int) $server->{$key});
+                    $more = fn (string $key) => max(0, ($resources[$key] ?? 0) - (int) $server->{$key});
                     NodeRoom::check($node, ['memory' => $more('memory'), 'cpu' => $more('cpu'), 'disk' => $more('disk')], warn: true);
                     if ($checkAllowance) {
                         $checkAllowance();

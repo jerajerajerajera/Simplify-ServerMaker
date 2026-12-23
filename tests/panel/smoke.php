@@ -821,6 +821,25 @@ step('Performance gives a server extra ports from the free ports of its node, an
     if ($test->errors()->isNotEmpty() || $ports() !== [30000, 30001, 30002]) {
         throw new RuntimeException('the extra ports were not given: '.json_encode($test->errors()->toArray()).' '.json_encode($ports()));
     }
+    // SM-B31: only the ports changed, so the limits stay as they are, also ones the form shows otherwise: 1.5 GB as
+    // 1 GB, an unlimited server (0) with the usual amount.
+    foreach ([['memory' => 1536, 'cpu' => 150, 'disk' => 7000], ['memory' => 0, 'cpu' => 0, 'disk' => 0]] as $limits) {
+        $server->forceFill($limits)->save();
+        $kept = fn () => $server->fresh()->only(['memory', 'cpu', 'disk']);
+        foreach ([1, 2] as $count) {
+            $only = Livewire\Livewire::actingAs($admin)->test(Performance::class)->set('data.extra_ports', $count)->call('save');
+            if ($only->errors()->isNotEmpty() || count($ports()) !== $count + 1 || $kept() != $limits) {
+                throw new RuntimeException('SM-B31: only the ports changed, the limits did too: '.json_encode([$limits, $kept(), $only->errors()->toArray()]));
+            }
+        }
+        // One limit changes, the others stay; the amount the form shows for an unlimited server can be set as a custom one.
+        $one = Livewire\Livewire::actingAs($admin)->test(Performance::class);
+        $one->set('data.ram_custom', (int) $one->get('data.ram'))->set('data.ram', 'custom')->call('save');
+        if ($one->errors()->isNotEmpty() || $kept() != [...$limits, 'memory' => (int) $one->get('data.ram_custom') * 1024]) {
+            throw new RuntimeException('SM-B31: changing the RAM changed something else: '.json_encode([$limits, $kept(), $one->errors()->toArray()]));
+        }
+    }
+    $server->forceFill(['memory' => 4096, 'cpu' => 100, 'disk' => 10240])->save();
     // More than the node has free: refused, nothing changes.
     $test->set('data.extra_ports', ExtraPorts::MAX)->call('save');
     if (! $test->errors()->has('data.extra_ports') || $ports() !== [30000, 30001, 30002]) {
