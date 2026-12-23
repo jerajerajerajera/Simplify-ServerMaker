@@ -44,7 +44,8 @@ final class CurseForge implements Source
             return null;
         }
         if (Access::admin()) {
-            return 'curseforge_off';
+            // Toolkit's settings hold the key while Toolkit runs, and Server Maker's field is hidden then (SM-B30).
+            return Toolkit::has(Toolkit::KEYS) ? 'curseforge_off_toolkit' : 'curseforge_off';
         }
 
         return self::hasOwnKeys() && CoreApi::atLeast(6) ? 'curseforge_own' : null;

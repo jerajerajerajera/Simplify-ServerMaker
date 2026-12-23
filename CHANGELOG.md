@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed: someone whose server has more RAM, CPU, disk or extra ports than they may have now (for example because an administrator gave it more) could not save anything in that server's Settings, not even its name ("The selected RAM is invalid."). What the server has now stays as it is; a new amount still has to fit in what they may have.
+- Fixed: with Simplify Toolkit, the line about CurseForge packs in Create server now names the Toolkit settings, where the CurseForge key is, instead of the Server Maker settings.
+
 ## 2.0.0-rc.8
 
 ### Changed

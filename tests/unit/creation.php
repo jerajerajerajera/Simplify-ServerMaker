@@ -18,6 +18,15 @@ check('presets include the starting value', Resources::presets('ram', 6) === [2,
 check('presets add an unusual start', in_array(3, Resources::presets('ram', 3), true));
 check('presets stop at the limit', Resources::presets('cpu', 200, 150) === [100, 150]);
 check('a start above the limit is cut to it', Resources::presets('ram', 8, 5) === [2, 4, 5]);
+check('SM-B29 a server over the limit keeps its amount as a choice', Resources::presetsFor('ram', 24, 8) === [2, 4, 6, 8, 24]);
+check('SM-B29 with nothing left only its own amount is a choice', Resources::presetsFor('disk', 20480, 0) === [20480]);
+check('SM-B29 within the limit nothing changes', Resources::presetsFor('ram', 4, 8) === Resources::presets('ram', 4, 8));
+$over = ['ram' => '24', 'cpu' => '100', 'disk' => '5120'];
+$left = ['ram' => 8, 'cpu' => 200, 'disk' => 10240];
+check('SM-B29 the amount it has may stay over the limit', Resources::payload($over, $left, ['ram' => 24])['memory'] === 24576);
+check('SM-B29 more than it has is refused', failsOn(fn () => Resources::payload([...$over, 'ram' => 'custom', 'ram_custom' => 25], $left, ['ram' => 24])) === 'data.ram');
+check('SM-B29 less than it has but over the limit is refused', failsOn(fn () => Resources::payload([...$over, 'ram' => '12'], $left, ['ram' => 24])) === 'data.ram');
+check('SM-B29 a new server gets no exception', failsOn(fn () => Resources::payload($over, $left)) === 'data.ram');
 check('a preset stays a preset', Resources::choice(4, [2, 4]) === '4');
 check('another amount is custom', Resources::choice(5, [2, 4]) === 'custom');
 check('the custom amount counts', Resources::amount(['ram' => 'custom', 'ram_custom' => '10'], 'ram') === 10);

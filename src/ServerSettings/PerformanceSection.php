@@ -68,6 +68,7 @@ final class PerformanceSection
                         fn (Get $get, string $resource): int => self::current($server)[$resource],
                         fn (string $resource): ?int => $limits()[$resource] ?? null,
                         $t,
+                        keep: true,
                     ))->visible($canChange),
                     Text::make(fn () => ResourcesStep::left($limits(), $t))
                         ->color('gray')
@@ -78,7 +79,8 @@ final class PerformanceSection
                         ->helperText(fn () => $t('performance.ports_help', ['count' => self::maxPorts()]))
                         ->integer()
                         ->minValue(0)
-                        ->maxValue(fn () => self::maxPorts())
+                        // SM-B29: the ports it has now may stay, also above the maximum.
+                        ->maxValue(fn (Get $get) => (int) $get('extra_ports') === ExtraPorts::count($server) ? null : self::maxPorts())
                         ->required()
                         ->visible($canChange),
                     Text::make($t('performance.ask_admin'))->color('gray')->visible(fn () => ! $canChange()),
@@ -86,12 +88,29 @@ final class PerformanceSection
             ]);
     }
 
+    /**
+     * The amounts the server may keep over the limits: what it has now, never more than that (an amount below 1 GB
+     * shows as 1 GB).
+     *
+     * @return array<string, int>
+     */
+    private static function keep(Server $server): array
+    {
+        $has = ['ram' => (int) $server->memory, 'cpu' => (int) $server->cpu, 'disk' => (int) $server->disk];
+
+        return array_filter(
+            self::current($server),
+            fn (int $amount, string $resource) => $has[$resource] <= 0 || ($resource === 'ram' ? $amount * 1024 : $amount) <= $has[$resource],
+            ARRAY_FILTER_USE_BOTH,
+        );
+    }
+
     /** @return array<string, mixed> */
     public static function fill(Server $server): array
     {
         $state = [];
         foreach (self::current($server) as $resource => $amount) {
-            $state[$resource] = Resources::choice($amount, Resources::presets($resource, $amount));
+            $state[$resource] = (string) $amount;
             $state[$resource.'_custom'] = Resources::custom($resource, $amount);
         }
 
@@ -112,8 +131,8 @@ final class PerformanceSection
     }
 
     /**
-     * The new limits (checked against the allowance again when they are applied) and extra ports. Errors are on
-     * data.<field>.
+     * The new limits (checked against the allowance again when they are applied) and extra ports. What the server has
+     * now may stay when it is over the allowance; any other amount has to fit in it. Errors are on data.<field>.
      *
      * @param  array<string, mixed>  $state
      */
@@ -121,7 +140,7 @@ final class PerformanceSection
     {
         abort_unless(self::canChange($server), 403);
         $check = function () use ($state, $server): array {
-            return Resources::payload($state, Access::resourceLimits($server));
+            return Resources::payload($state, Access::resourceLimits($server), self::keep($server));
         };
         $recheck = function () use ($check): void {
             $check();

@@ -749,6 +749,19 @@ step('Performance shows the limits; administrators change them freely, owners wi
     if ($test->errors()->isEmpty() || (int) $server->fresh()->memory !== 24576) {
         throw new RuntimeException('more than the allowance was saved');
     }
+    // SM-B29: over the allowance the other fields save, with the RAM as it is; more RAM is still refused.
+    $test = Livewire\Livewire::actingAs($owner)->test(Performance::class);
+    if ($test->get('data.ram') !== '24') {
+        throw new RuntimeException('a server over the allowance does not start at its own RAM: '.json_encode($test->get('data.ram')));
+    }
+    $test->set('data.disk', '5120')->call('save');
+    if ($test->errors()->isNotEmpty() || (int) $server->fresh()->memory !== 24576 || (int) $server->fresh()->disk !== 5120) {
+        throw new RuntimeException('over the allowance another field does not save: '.json_encode($test->errors()->toArray()));
+    }
+    $test->set('data.ram', 'custom')->set('data.ram_custom', 25)->call('save');
+    if ($test->errors()->isEmpty() || (int) $server->fresh()->memory !== 24576) {
+        throw new RuntimeException('over the allowance more RAM was saved');
+    }
     $test->set('data.ram', '8')->call('save');
     if ($test->errors()->isNotEmpty() || (int) $server->fresh()->memory !== 8192) {
         throw new RuntimeException('the owner could not change the RAM within the allowance: '.json_encode($test->errors()->toArray()));
@@ -814,11 +827,16 @@ step('Performance gives a server extra ports from the free ports of its node, an
         throw new RuntimeException('more ports than free were accepted: '.json_encode($ports()));
     }
 
-    // The owner may have one extra port: two is refused, one takes the newest away, the main port stays.
+    // The owner may have one extra port and the server has two: three is refused, one takes the newest away, the main port stays.
     Settings::put(['self_service' => true, 'role_ids' => [], 'node_ids' => [$node->id], 'max_ports' => 1]);
-    $test = Livewire\Livewire::actingAs($owner)->test(Performance::class)->set('data.extra_ports', 2)->call('save');
+    $test = Livewire\Livewire::actingAs($owner)->test(Performance::class)->set('data.extra_ports', 3)->call('save');
     if ($test->errors()->isEmpty()) {
         throw new RuntimeException('more ports than the allowance were accepted');
+    }
+    // SM-B29: it has two extra ports, one more than the setting: another field still saves and the ports stay.
+    $over = Livewire\Livewire::actingAs($owner)->test(Performance::class)->set('data.disk', '5120')->call('save');
+    if ($over->errors()->isNotEmpty() || count($ports()) !== 3 || (int) $server->fresh()->disk !== 5120) {
+        throw new RuntimeException('over the number of ports another field does not save: '.json_encode($over->errors()->toArray()));
     }
     $test->set('data.extra_ports', 1)->call('save');
     if ($test->errors()->isNotEmpty() || count($ports()) !== 2 || ! in_array(30000, $ports(), true)) {
