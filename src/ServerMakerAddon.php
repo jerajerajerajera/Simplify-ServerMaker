@@ -80,25 +80,6 @@ final class ServerMakerAddon extends Addon
             : MakerSettings::getUrl(panel: 'admin');
     }
 
-    /**
-     * Where the settings are in Simplify's admin menu, by what someone looks for (add-on API 19). New servers and the
-     * game sites are lines Simplify Toolkit fills too.
-     *
-     * @return list<array{group: string, key: string, label: string, part: string}>
-     */
-    public function adminPages(): array
-    {
-        if (! MakerSettings::canAccess()) {
-            return [];
-        }
-
-        return [
-            ['group' => 'servers', 'key' => 'create-servers', 'label' => __('simplify-servermaker::maker.settings.who_can'), 'part' => 'who'],
-            ['group' => 'servers', 'key' => 'new-servers', 'label' => '', 'part' => 'starting'],
-            ['group' => 'connections', 'key' => 'game-sites', 'label' => '', 'part' => 'keys'],
-        ];
-    }
-
     /** In Simplify's setup (Simplify 1.3+, add-on API 3): who may make servers and how much. */
     public function setupFields(): array
     {

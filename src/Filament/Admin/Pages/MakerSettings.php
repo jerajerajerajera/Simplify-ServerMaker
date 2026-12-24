@@ -74,15 +74,16 @@ class MakerSettings extends Page
         ];
     }
 
-    /** Everything on the settings, or one part of it as a page of Simplify's admin menu (MakerSettingsForm::$part). */
-    public static function formComponents(?string $part = null): array
+    /** Everything on the settings; what is set once and seldom looked at is folded (V72). */
+    public static function formComponents(): array
     {
         $t = fn (string $key, array $replace = []) => __('simplify-servermaker::maker.settings.'.$key, $replace);
 
         return [
-            ...(in_array($part, [null, 'who'], true) ? [self::whoSection(), self::allowanceSection()] : []),
-            ...(in_array($part, [null, 'starting'], true) ? [self::startingSection()] : []),
-            ...(in_array($part, [null, 'keys'], true) ? self::keySections($t) : []),
+            self::whoSection(),
+            self::allowanceSection()->collapsible()->collapsed(),
+            self::startingSection()->collapsible()->collapsed(),
+            ...self::keySections($t),
         ];
     }
 

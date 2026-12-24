@@ -1397,22 +1397,6 @@ step("Simplify's setup asks who may make servers and saves it", function () use 
     Settings::put(['self_service' => false, 'node_ids' => null, 'max_servers' => null]);
 });
 
-step('with the newest Simplify the settings stand at their subject, each page saves only its own part (V71)', function () use ($admin) {
-    auth()->login($admin);
-    $parts = array_column(app(ServerMakerAddon::class)->adminPages(), 'part', 'key');
-    if ($parts !== ['create-servers' => 'who', 'new-servers' => 'starting', 'game-sites' => 'keys']) {
-        throw new RuntimeException('the pages of the settings are not there: '.json_encode($parts));
-    }
-    Settings::put(['self_service' => true, 'max_servers' => 3]);
-    foreach ($parts as $part) {
-        Livewire\Livewire::actingAs($admin)->test(MakerSettingsForm::class, ['part' => $part])->call('save')->assertHasNoErrors();
-        if (! Settings::get('self_service') || Settings::get('max_servers') !== 3) {
-            throw new RuntimeException("saving the part $part changed who may create servers");
-        }
-    }
-    Settings::put(['self_service' => false, 'max_servers' => null]);
-});
-
 require dirname(__DIR__).'/stubs/subdomains.php';
 $forwarded = Allocation::query()->where('node_id', $node->id)->where('port', 25566)->value('id');
 Subdomains::$allocation = (int) $forwarded;

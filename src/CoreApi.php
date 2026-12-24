@@ -9,12 +9,12 @@ final class CoreApi
 {
     private const ADDON = 'Simplify\\Core\\Addons\\Addon';
 
-    /** "Connections › CurseForge & Steam": a page of Simplify's admin menu in its own words (add-on API 19), or ''. */
-    public static function menuPath(string $group, string $page): string
+    /** "Settings › Plugins › Toolkit": where an add-on's settings are in Simplify's admin menu (add-on API 20); before that its name. */
+    public static function settingsPath(string $addon): string
     {
         $path = 'Simplify\\Core\\Support\\MenuPath';
 
-        return self::atLeast(19) && method_exists($path, 'to') ? $path::to($group, $page) : '';
+        return self::atLeast(20) && method_exists($path, 'settings') ? $path::settings($addon) : $addon;
     }
 
     /** Whether Simplify is installed with at least this add-on API; older versions have no API constant at all. */
