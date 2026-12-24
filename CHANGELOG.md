@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.10
+
 - Changed: with the newest Simplify, its settings are one page in the Admin menu, Settings › Plugins › Server Maker, with the allowance and the starting resources folded. The line about CurseForge packs names the page the key is on.
 
 ## 2.0.0-rc.9
