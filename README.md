@@ -49,8 +49,8 @@ give it a name, choose the resources and press Create. It works on its own, and 
 ### With Simplify
 
 - Create server opens the Server Maker in a Simplify popup from every entry point: the overview, the server menu and
-  Admin › Servers. Its settings are in the Admin menu: Servers › Who can create servers and
-  Defaults for new servers, and Connections › CurseForge & Steam.
+  Admin › Servers. Its settings are in the Admin menu under Settings › Plugins ›
+  Server Maker.
 - A colour for the new server, from Simplify's colours.
 - A subdomain for the new server, suggested from its name, when Simplify's subdomains are set up.
 - With Simplify Toolkit also installed: the MOTD maker with colours and a preview, and the new server's own automatic
@@ -60,7 +60,7 @@ give it a name, choose the resources and press Create. It works on its own, and 
 
 Install the plugin from the [Pelican Hub](https://pelican.dev). Administrators find **Server Maker** in the
 admin area. The gear button on that page opens the settings; with Simplify installed they are in the
-Admin menu, under Servers and Connections.
+Admin menu under Settings › Plugins › Server Maker.
 
 ### Letting people make their own servers
 

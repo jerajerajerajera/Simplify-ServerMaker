@@ -192,7 +192,7 @@ final class SetupStep
                 ->native(false)
                 ->visible(fn (Get $get) => $get('type') === 'modpack' && filled($get('modpack')))
                 ->required(fn (Get $get) => $get('type') === 'modpack'),
-            Text::make(fn () => $t('modpack.'.CurseForge::missingKeyLine(), ['page' => CoreApi::menuPath('connections', 'game_sites')]))
+            Text::make(fn () => $t('modpack.'.CurseForge::missingKeyLine(), ['page' => CoreApi::settingsPath(Toolkit::has(Toolkit::KEYS) ? 'Toolkit' : 'Server Maker')]))
                 ->visible(fn (Get $get) => $get('type') === 'modpack' && CurseForge::missingKeyLine() !== null),
         ];
     }

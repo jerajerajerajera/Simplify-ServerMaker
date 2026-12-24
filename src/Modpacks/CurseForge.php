@@ -44,8 +44,8 @@ final class CurseForge implements Source
             return null;
         }
         if (Access::admin()) {
-            // With Simplify's menu by subject the key is on one page, whichever add-on has the field (V71).
-            if (CoreApi::atLeast(19)) {
+            // Simplify's menu names the page itself, so the line does too (add-on API 20, V72).
+            if (CoreApi::atLeast(20)) {
                 return 'curseforge_off_page';
             }
 

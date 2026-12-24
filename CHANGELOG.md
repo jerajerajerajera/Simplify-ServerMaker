@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed: with the newest Simplify, its settings are one page in the Admin menu, Settings › Plugins › Server Maker, with the allowance and the starting resources folded. The line about CurseForge packs names the page the key is on.
+
 ## 2.0.0-rc.9
 
 - Changed: a Minecraft type whose egg is not on the panel says "Not available here" on its card and cannot be picked. Someone who has no servers left sees that at once, instead of after five steps.
